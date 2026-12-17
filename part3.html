@@ -8,25 +8,1581 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Noto+Serif+Myanmar:wght@600;700&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #f4f7fa;
+      --surface: #ffffff;
+      --ink: #16202a;
+      --muted: #4a5968;
+      --slate: #355070;
+      --slate-mid: #4a6fa5;
+      --slate-dark: #22354c;
+      --slate-soft: #eaf0f6;
+      --slate-tint: #f2f6fa;
+      --amber: #8a5a00;
+      --amber-soft: #fdf4e4;
+      --jade: #0f5c4d;
+      --jade-soft: #e6f2ef;
+      --crimson: #8b2635;
+      --crimson-soft: #f8ecee;
+      --border: #d7e0ea;
+      --shadow: 0 6px 24px rgba(53, 80, 112, 0.07);
+      --radius: 16px;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { min-height: 100vh; background: #f6f8f7; color: #141918; font-family: 'Noto Sans Myanmar', sans-serif; line-height: 1.7; }
-    header { background: #ffffff; border-bottom: 1px solid #dce4e1; padding: 16px 24px; }
-    .header-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .back-link { color: #355070; text-decoration: none; font-size: 14px; font-weight: 600; }
-    .back-link:hover { text-decoration: underline; }
-    h1 { font-family: 'Noto Serif Myanmar', serif; font-size: 19px; font-weight: 700; }
-    main { max-width: 980px; margin: 0 auto; padding: 40px 24px; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Noto Sans Myanmar', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.82;
+    }
+
+    /* Sticky Top Navigation */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--slate);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--slate-soft);
+      transition: background 0.15s ease;
+    }
+    .back-link:hover { background: #dce6f2; }
+
+    .site-title {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--slate-dark);
+    }
+
+    nav.header-nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--muted);
+      background: #edf2f7;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .nav-pill:hover, .nav-pill.active {
+      color: #ffffff;
+      background: var(--slate);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #243b55 0%, #355070 55%, #4a6fa5 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: clamp(24px, 3.6vw, 34px);
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      max-width: 760px;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 15px;
+      margin-bottom: 22px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat-card .num {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .stat-card .lbl {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Diagram Card */
+    .diagram-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .diagram-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--slate);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 600px;
+    }
+
+    /* Chapter Section */
+    section.chapter {
+      margin-bottom: 42px;
+      scroll-margin-top: 78px;
+    }
+
+    .chapter-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--slate);
+    }
+
+    .chapter-tag {
+      display: inline-block;
+      background: var(--slate);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .chapter-head h2 {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: clamp(20px, 2.6vw, 25px);
+      color: var(--slate-dark);
+      line-height: 1.45;
+    }
+
+    .page-badge {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--slate);
+      background: var(--slate-soft);
+      border: 1px solid #c9d6e5;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      align-self: flex-end;
+    }
+
+    /* Lesson Cards */
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .lesson-card h3 {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 18.5px;
+      color: var(--slate-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lesson-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--slate-soft);
+      color: var(--slate);
+      font-family: 'Noto Sans Myanmar', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .lesson-card p {
+      margin-bottom: 12px;
+      color: #24303c;
+    }
+
+    /* Quote Box */
+    .quote-box {
+      background: var(--slate-tint);
+      border-left: 4px solid var(--slate);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+      margin: 14px 0 18px;
+    }
+
+    .quote-box .q-text {
+      font-size: 15px;
+      color: var(--slate-dark);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .quote-box .q-author {
+      font-size: 13px;
+      color: var(--slate);
+      font-weight: 700;
+    }
+
+    /* Callout Boxes */
+    .callout {
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 14px 0;
+      font-size: 14.5px;
+    }
+    .callout.amber {
+      background: var(--amber-soft);
+      border: 1px solid #efd8b0;
+      color: #523600;
+    }
+    .callout.jade {
+      background: var(--jade-soft);
+      border: 1px solid #bddfd7;
+      color: #0e3f35;
+    }
+    .callout.crimson {
+      background: var(--crimson-soft);
+      border: 1px solid #e7c5ca;
+      color: #5b1822;
+    }
+    .callout strong { font-weight: 700; }
+
+    /* Interactive Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 14px 0 16px;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f5f8fb;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--slate-mid); color: var(--slate-dark); }
+    .tab-btn.active {
+      background: var(--slate);
+      border-color: var(--slate);
+      color: #ffffff;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Criteria Chips & Grids */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+
+    .mini-card {
+      background: var(--slate-tint);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .mini-card h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--slate-dark);
+      margin-bottom: 4px;
+    }
+    .mini-card p {
+      font-size: 13.8px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    /* Interactive Angle Chips */
+    .angle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .angle-chip {
+      text-align: left;
+      font-family: inherit;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .angle-chip:hover { border-color: var(--slate-mid); background: #f8fbfe; }
+    .angle-chip.active {
+      border-color: var(--slate);
+      background: var(--slate-soft);
+      box-shadow: 0 2px 10px rgba(53, 80, 112, 0.12);
+    }
+    .angle-chip .a-title {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--slate-dark);
+    }
+    .angle-chip .a-author {
+      display: block;
+      font-size: 12.5px;
+      color: var(--slate);
+      margin-top: 2px;
+    }
+
+    .detail-banner {
+      margin-top: 12px;
+      background: var(--slate-dark);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 14.2px;
+    }
+    .detail-banner strong { color: #ffd992; }
+
+    /* Before / After Comparison Box */
+    .compare-box {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      background: #fbfcfe;
+      margin: 14px 0 18px;
+    }
+    .compare-box.scrambled {
+      border-color: #dfbcc1;
+      background: #fdf6f7;
+    }
+    .compare-box.ordered {
+      border-color: #b5d9d0;
+      background: #f3faf8;
+    }
+    .order-steps {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+    .order-pill {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid var(--border);
+    }
+    .order-arrow {
+      align-self: center;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* Ordering Type Cards */
+    .order-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--slate);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .order-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--slate-dark);
+      margin-bottom: 6px;
+    }
+    .order-card .en-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate-mid);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .order-card p {
+      font-size: 13.8px;
+      color: #2f3d4a;
+      margin-bottom: 6px;
+      line-height: 1.65;
+    }
+    .order-card .ex-tag {
+      font-size: 12.8px;
+      color: var(--slate);
+      background: var(--slate-soft);
+      padding: 5px 10px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    /* Connector Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 10px 0 12px;
+    }
+    .word-chip {
+      background: var(--slate-soft);
+      color: var(--slate-dark);
+      border: 1px solid #c5d4e6;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Trait Cards (6 Traits) */
+    .trait-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      position: relative;
+    }
+    .trait-card.foundation {
+      border: 2px solid var(--slate);
+      background: linear-gradient(180deg, #eef4fa 0%, #ffffff 100%);
+    }
+    .trait-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--slate);
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .trait-card h4 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--slate-dark);
+      margin-bottom: 6px;
+    }
+    .trait-card p {
+      font-size: 13.8px;
+      color: #324150;
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    /* Style Compare Split */
+    .style-compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .author-box {
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid var(--border);
+    }
+    .author-box.hmaing {
+      background: #fdf6f6;
+      border-color: #e5c3c8;
+    }
+    .author-box.mgkyi {
+      background: #f2f8f6;
+      border-color: #c1ded7;
+    }
+    .author-box h4 {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .author-box.hmaing h4 { color: var(--crimson); }
+    .author-box.mgkyi h4 { color: var(--jade); }
+    .tempo-badge {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hmaing .tempo-badge { background: var(--crimson-soft); color: var(--crimson); }
+    .mgkyi .tempo-badge { background: var(--jade-soft); color: var(--jade); }
+
+    /* Exercises Section */
+    .ex-controls {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 14px;
+    }
+    .ex-toggle-all {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--slate);
+      background: #ffffff;
+      color: var(--slate);
+      cursor: pointer;
+    }
+    .ex-toggle-all:hover { background: var(--slate-soft); }
+
+    .ex-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(53, 80, 112, 0.04);
+    }
+
+    .ex-q {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      background: #ffffff;
+      border: none;
+      padding: 16px 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .ex-q:hover { background: #f8fafd; }
+
+    .ex-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--slate);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .ex-q-text { flex: 1; font-weight: 600; }
+
+    .ex-chevron {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate);
+      background: var(--slate-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      align-self: center;
+    }
+
+    .ex-hint {
+      display: none;
+      background: var(--slate-tint);
+      border-top: 1px solid var(--border);
+      padding: 14px 20px 16px 62px;
+      font-size: 14px;
+      color: #2c3a47;
+    }
+    .ex-item.open .ex-hint { display: block; }
+    .ex-hint ul { padding-left: 18px; margin-top: 4px; }
+    .ex-hint li { margin-bottom: 4px; }
+
+    /* Footer */
+    footer.page-footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .footer-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .footer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--slate-dark);
+      transition: all 0.15s ease;
+    }
+    .footer-btn:hover { border-color: var(--slate); background: var(--slate-soft); }
+    .footer-note {
+      font-size: 12.8px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 26px 20px; }
+      .lesson-card { padding: 18px 16px; }
+      .ex-hint { padding-left: 20px; }
+    }
   </style>
 </head>
 <body>
-  <header>
+  <header class="site-header">
     <div class="header-inner">
-      <a class="back-link" href="lesson.html">← သင်ခန်းစာများသို့</a>
-      <h1>အပိုင်း (၃) · အရေးသင်ခန်းစာ</h1>
+      <div class="header-left">
+        <a class="back-link" href="lesson.html">← သင်ခန်းစာများသို့</a>
+        <span class="site-title">အပိုင်း (၃) · အရေးသင်ခန်းစာ</span>
+      </div>
+      <nav class="header-nav" aria-label="အခန်းရွေးချယ်ရန်">
+        <a class="nav-pill" href="#ch1">အခန်း (၁)</a>
+        <a class="nav-pill" href="#ch2">အခန်း (၂)</a>
+        <a class="nav-pill" href="#ch3">အခန်း (၃)</a>
+        <a class="nav-pill" href="#exercises">လေ့ကျင့်ခန်း (၉)</a>
+      </nav>
     </div>
   </header>
+
   <main>
-    <!-- အပိုင်း (၃) အကြောင်းအရာကို ဤနေရာတွင် ထပ်မံထည့်သွင်းနိုင်ပါသည်။ -->
+    <!-- Hero -->
+    <section class="hero">
+      <span class="hero-badge">ဒွါဒသမတန်း မြန်မာစာ (၂၀၂၃–၂၀၂၄) · စာမျက်နှာ ၁၂၅–၁၄၅</span>
+      <h1>အပိုင်း (၃) အရေးသင်ခန်းစာ</h1>
+      <p>
+        ဆရာမောင်ခင်မင် (ဓနုဖြူ) ၏ <strong>“စကားပြေသဘောတရား စကားပြေအတတ်ပညာ”</strong> စာအုပ်ကို အခြေခံ၍
+        စာရေးရန် အကြောင်းအရာရွေးချယ်နည်း၊ စီစဉ်ဖွဲ့စည်းနည်းနှင့် ရေးဟန်အမျိုးမျိုးအသုံးပြုနည်းတို့ကို
+        အလွယ်တကူ နားလည်စေရန် Diagram များနှင့် အပြန်အလှန်လေ့လာမှုများဖြင့် စုစည်းထားပါသည်။
+      </p>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="num">၃ ခန်း</div>
+          <div class="lbl">ရွေးချယ်မှု · စီစဉ်မှု · ရေးဟန်</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">၆ ပုဒ်</div>
+          <div class="lbl">အဓိက သင်ခန်းစာခွဲများ</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">၉ ပုဒ်</div>
+          <div class="lbl">စာမျက်နှာ ၁၄၅ လေ့ကျင့်ခန်း</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">၆ ရပ်</div>
+          <div class="lbl">စကားပြေရေးဟန်ကောင်း လက္ခဏာ</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadmap Diagram -->
+    <div class="diagram-card">
+      <div class="diagram-title">အရေးသင်ခန်းစာ တစ်ပုဒ်လုံး၏ ဖွဲ့စည်းပုံလမ်းပြမြေပုံ</div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 880 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="အပိုင်း (၃) အရေးသင်ခန်းစာ အဆင့် ၃ ဆင့်">
+          <defs>
+            <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 1L10 5L0 9z" fill="#355070"/>
+            </marker>
+          </defs>
+          <!-- Step 1 -->
+          <rect x="10" y="14" width="260" height="92" rx="14" fill="#eaf0f6" stroke="#355070" stroke-width="2"/>
+          <circle cx="40" cy="44" r="16" fill="#355070"/>
+          <text x="40" y="49" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">၁</text>
+          <text x="66" y="48" fill="#16202a" font-size="15" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">အကြောင်းအရာရွေးချယ်မှု</text>
+          <text x="26" y="74" fill="#355070" font-size="12.5" font-family="Noto Sans Myanmar, sans-serif">• ရွေးချယ်မှုနှင့် ဆရာဇော်ဂျီအဆင့် ၆ ဆင့်</text>
+          <text x="26" y="93" fill="#355070" font-size="12.5" font-family="Noto Sans Myanmar, sans-serif">• နယ်နိမိတ်ကန့်သတ်မှု (စာမျက်နှာ ၁၂၅–၁၂၈)</text>
+
+          <line x1="276" y1="60" x2="304" y2="60" stroke="#355070" stroke-width="2.5" marker-end="url(#arrSlate)"/>
+
+          <!-- Step 2 -->
+          <rect x="310" y="14" width="260" height="92" rx="14" fill="#eaf0f6" stroke="#355070" stroke-width="2"/>
+          <circle cx="340" cy="44" r="16" fill="#355070"/>
+          <text x="340" y="49" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">၂</text>
+          <text x="366" y="48" fill="#16202a" font-size="15" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">အချက်အလက်စီစဉ်ဖွဲ့စည်းခြင်း</text>
+          <text x="326" y="74" fill="#355070" font-size="12.5" font-family="Noto Sans Myanmar, sans-serif">• စီစဉ်ပုံ ၅ မျိုး (ကာလ·အစိတ်အပိုင်း·ယုတ္တိ...)</text>
+          <text x="326" y="93" fill="#355070" font-size="12.5" font-family="Noto Sans Myanmar, sans-serif">• အစီအစဉ်ကောင်း လက္ခဏာ ၃ ရပ် (၁၂၉–၁၃၈)</text>
+
+          <line x1="576" y1="60" x2="604" y2="60" stroke="#355070" stroke-width="2.5" marker-end="url(#arrSlate)"/>
+
+          <!-- Step 3 -->
+          <rect x="610" y="14" width="260" height="92" rx="14" fill="#355070" stroke="#22354c" stroke-width="2"/>
+          <circle cx="640" cy="44" r="16" fill="#ffffff"/>
+          <text x="640" y="49" text-anchor="middle" fill="#355070" font-size="14" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">၃</text>
+          <text x="666" y="48" fill="#ffffff" font-size="15" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">ရေးဟန်အသုံးပြုခြင်း</text>
+          <text x="626" y="74" fill="#e6eef7" font-size="12.5" font-family="Noto Sans Myanmar, sans-serif">• ရေးဟန်သွင်ပြင် ၃ ရပ် (ခေတ်·ပင်ကို·စေတနာ)</text>
+          <text x="626" y="93" fill="#e6eef7" font-size="12.5" font-family="Noto Sans Myanmar, sans-serif">• စကားပြေကောင်း လက္ခဏာ ၆ ရပ် (၁၃၉–၁၄၅)</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- CHAPTER 1 -->
+    <section class="chapter" id="ch1">
+      <div class="chapter-head">
+        <div>
+          <span class="chapter-tag">အခန်း (၁)</span>
+          <h2>စာရေးသားရန် အကြောင်းအရာရွေးချယ်မှု</h2>
+        </div>
+        <span class="page-badge">စာမျက်နှာ ၁၂၅–၁၂၈</span>
+      </div>
+
+      <!-- Lesson 1.1 -->
+      <article class="lesson-card">
+        <h3><span class="lesson-num">၁</span> အကြောင်းအရာရွေးချယ်မှု</h3>
+        <p>
+          စာရေးသားရာတွင် ပထမဆုံးနှင့် အရေးအကြီးဆုံးအချက်မှာ <strong>“ဘာရေးမလဲ”</strong> ဟူသော အကြောင်းအရာကို
+          ခိုင်ခိုင်လုံလုံ ရွေးချယ်နိုင်ခြင်းဖြစ်သည်။
+        </p>
+
+        <div class="quote-box">
+          <div class="q-text">
+            “ရေးစရာရှိမှသာ၊ ရေးရမည့်အကြောင်း ခိုင်လုံစွာရှိမှသာ ထိုအကြောင်းကို မိမိနိုင်နင်းသော စာရေးနည်းဖြင့်ရေး၍
+            သရုပ်ပေါ်အောင်၊ လိုရင်းရောက်အောင် ဖော်ထုတ်ရေးသားနိုင်ပေလိမ့်မည်။ ထို့ကြောင့် စာရေးတတ်ခြင်း ပညာထက်
+            စာရေးရန်အကြောင်းမျိုးစုံကို ကုံလုံကြွယ်ဝအောင် စုဆောင်းတတ်သော ပညာက ပိုမိုခဲယဉ်းလေသည်။”
+          </div>
+          <div class="q-author">— ဆရာကြီးဦးဉာဏ</div>
+        </div>
+
+        <p><strong>ဆရာဇော်ဂျီ၏ စာတစ်ပုဒ်ဖြစ်ပေါ်လာပုံ အဆင့် (၆) ဆင့်</strong>ကို အောက်ပါ Diagram တွင် ကြည့်ရှုနိုင်ပါသည်။</p>
+        <div class="svg-wrap" style="margin: 12px 0 14px;">
+          <svg viewBox="0 0 920 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ဆရာဇော်ဂျီ၏ စာတစ်ပုဒ်ဖြစ်ပေါ်လာပုံ အဆင့် ၆ ဆင့်">
+            <defs>
+              <marker id="arrPipe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0 1L10 5L0 9z" fill="#4a6fa5"/>
+              </marker>
+            </defs>
+            <!-- Stage 1 -->
+            <rect x="6" y="24" width="134" height="104" rx="12" fill="#f2f6fa" stroke="#4a6fa5" stroke-width="1.6"/>
+            <text x="73" y="47" text-anchor="middle" fill="#355070" font-size="11.5" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">အဆင့် (၁)</text>
+            <text x="73" y="69" text-anchor="middle" fill="#16202a" font-size="12.5" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">မြင်မှု · ကြားမှု</text>
+            <text x="73" y="88" text-anchor="middle" fill="#16202a" font-size="12.5" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">ခံစားမှု · သိမှု</text>
+            <text x="73" y="110" text-anchor="middle" fill="#4a5968" font-size="11.5" font-family="Noto Sans Myanmar, sans-serif">(အတွေ့အကြုံ)</text>
+            <line x1="142" y1="76" x2="157" y2="76" stroke="#4a6fa5" stroke-width="2" marker-end="url(#arrPipe)"/>
+            <!-- Stage 2 -->
+            <rect x="160" y="24" width="134" height="104" rx="12" fill="#f2f6fa" stroke="#4a6fa5" stroke-width="1.6"/>
+            <text x="227" y="47" text-anchor="middle" fill="#355070" font-size="11.5" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">အဆင့် (၂)</text>
+            <text x="227" y="75" text-anchor="middle" fill="#16202a" font-size="13" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">ခံစားမှု</text>
+            <text x="227" y="99" text-anchor="middle" fill="#4a5968" font-size="11.5" font-family="Noto Sans Myanmar, sans-serif">(ဆင်းရဲ · ချမ်းသာ)</text>
+            <line x1="296" y1="76" x2="311" y2="76" stroke="#4a6fa5" stroke-width="2" marker-end="url(#arrPipe)"/>
+            <!-- Stage 3 -->
+            <rect x="314" y="24" width="134" height="104" rx="12" fill="#eaf0f6" stroke="#355070" stroke-width="1.8"/>
+            <text x="381" y="47" text-anchor="middle" fill="#355070" font-size="11.5" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">အဆင့် (၃)</text>
+            <text x="381" y="75" text-anchor="middle" fill="#16202a" font-size="12.8" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">ခံစားမှုအသိ</text>
+            <text x="381" y="99" text-anchor="middle" fill="#4a5968" font-size="11.5" font-family="Noto Sans Myanmar, sans-serif">(ဘဝအသိ)</text>
+            <line x1="450" y1="76" x2="465" y2="76" stroke="#4a6fa5" stroke-width="2" marker-end="url(#arrPipe)"/>
+            <!-- Stage 4 -->
+            <rect x="468" y="24" width="134" height="104" rx="12" fill="#eaf0f6" stroke="#355070" stroke-width="1.8"/>
+            <text x="535" y="47" text-anchor="middle" fill="#355070" font-size="11.5" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">အဆင့် (၄)</text>
+            <text x="535" y="72" text-anchor="middle" fill="#16202a" font-size="12" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">စိတ်ထောင့်တစ်နေရာ၌</text>
+            <text x="535" y="94" text-anchor="middle" fill="#16202a" font-size="12.5" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">ခိုအောင်းသိမ်းဆည်း</text>
+            <line x1="604" y1="76" x2="619" y2="76" stroke="#4a6fa5" stroke-width="2" marker-end="url(#arrPipe)"/>
+            <!-- Stage 5 -->
+            <rect x="622" y="24" width="134" height="104" rx="12" fill="#4a6fa5" stroke="#355070" stroke-width="1.8"/>
+            <text x="689" y="47" text-anchor="middle" fill="#e6eef7" font-size="11.5" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">အဆင့် (၅)</text>
+            <text x="689" y="75" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">စေတနာ</text>
+            <text x="689" y="97" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">လှုံ့ဆော်မှု</text>
+            <line x1="758" y1="76" x2="773" y2="76" stroke="#4a6fa5" stroke-width="2" marker-end="url(#arrPipe)"/>
+            <!-- Stage 6 -->
+            <rect x="776" y="24" width="138" height="104" rx="12" fill="#355070" stroke="#22354c" stroke-width="2"/>
+            <text x="845" y="47" text-anchor="middle" fill="#ffd992" font-size="11.5" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">အဆင့် (၆)</text>
+            <text x="845" y="73" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">ကလောင်စွမ်းရည်ဖြင့်</text>
+            <text x="845" y="96" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">စာတစ်ပုဒ်ဖြစ်လာ</text>
+          </svg>
+        </div>
+
+        <div class="callout amber">
+          <strong>ကျောင်းသုံးသာဓက —</strong> ဗိုလ်ချုပ်အောင်ဆန်းအမှူးရှိသော အာဇာနည်ခေါင်းဆောင်ကြီးများ ကျဆုံးမှုအဖြစ်အပျက်ကို
+          ကြားသိရသည့်အခါ ဖြစ်ပေါ်လာသော ခံစားမှုနှင့် ဘဝအသိသည် စိတ်ထဲ၌ ခိုအောင်းနေပြီး နောက်ပိုင်းတွင် စေတနာလှုံ့ဆော်မှုကြောင့်
+          စာတစ်ပုဒ်၊ ကဗျာတစ်ပုဒ်အဖြစ် မွေးဖွားလာပုံကို သာဓကပြထားပါသည်။
+        </div>
+      </article>
+
+      <!-- Lesson 1.2 -->
+      <article class="lesson-card">
+        <h3><span class="lesson-num">၂</span> အကြောင်းအရာ၏ နယ်နိမိတ်ကန့်သတ်မှု</h3>
+        <p>
+          အကြောင်းအရာတစ်ခုသည် အလွန်ကျယ်ပြန့်နိုင်သဖြင့် စာတစ်ပုဒ်တည်းဖြင့် အကုန်မရေးနိုင်ပါ။ ထို့ကြောင့်
+          အောက်ပါ <strong>အချက် (၄) ချက်</strong> ပေါ်မူတည်၍ မည်သည့်အပိုင်း၊ မည်သည့်ရှုထောင့်မှ ရေးမည်ကို
+          နယ်နိမိတ်ကန့်သတ်ရပါသည်။
+        </p>
+
+        <div class="grid-4">
+          <div class="mini-card">
+            <h4>၁. စေတနာ</h4>
+            <p>စာရေးသူက စာဖတ်သူအား မည်သည့်သဘောထားနှင့် ခံစားမှု ပေးလိုသနည်း။</p>
+          </div>
+          <div class="mini-card">
+            <h4>၂. ရည်ရွယ်ချက်</h4>
+            <p>သတင်းပေးလိုခြင်းလော၊ ပညာပေးလိုခြင်းလော၊ ဝေဖန်သုံးသပ်လိုခြင်းလော။</p>
+          </div>
+          <div class="mini-card">
+            <h4>၃. စာဖတ်ပရိသတ်</h4>
+            <p>ကျောင်းသား၊ သာမန်စာဖတ်သူ၊ သို့မဟုတ် ပညာရှင်များထဲမှ မည်သူ့အတွက် ရေးသနည်း။</p>
+          </div>
+          <div class="mini-card">
+            <h4>၄. စာ၏အတိုင်းအဆ</h4>
+            <p>ဆောင်းပါးတို၊ စာစီစာကုံး၊ သို့မဟုတ် စာအုပ်ရှည်အဖြစ် ရေးသားမည်လော။</p>
+          </div>
+        </div>
+
+        <p><strong>အပြန်အလှန်လေ့လာရန် နယ်နိမိတ်ကန့်သတ်ပုံ သာဓက (၂) မျိုး —</strong> အောက်ပါခလုတ်များကို နှိပ်၍ စာရေးဆရာများ၏ ရှုထောင့်ကွဲပြားပုံကို စမ်းသပ်ကြည့်ပါ။</p>
+
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" type="button" data-group="narrow" data-target="narrow-bogyoke">သာဓက (၁) ဗိုလ်ချုပ်အောင်ဆန်း (ရှုထောင့် ၈ မျိုး)</button>
+          <button class="tab-btn" type="button" data-group="narrow" data-target="narrow-first">သာဓက (၂) မင်းယုဝေ၏ “ပထမမြန်မာများ”</button>
+        </div>
+
+        <div class="tab-panel active" id="narrow-bogyoke">
+          <div class="angle-grid" id="bogyoke-grid">
+            <button class="angle-chip active" type="button" data-desc="ဗိုလ်ချုပ်အောင်ဆန်းအား နိုင်ငံရေးအတွေးအခေါ်နှင့် ဉာဏ်ပညာထက်မြက်သော နိုင်ငံရေးသုခမိန်တစ်ဦးအဖြစ် ရှုထောင့်ကန့်သတ်ရေးသားထားသည်။">
+              <span class="a-title">ဗမာ့နိုင်ငံရေးသုခမိန်</span>
+              <span class="a-author">မောင်ထင်</span>
+            </button>
+            <button class="angle-chip" type="button" data-desc="ဗိုလ်ချုပ်၏ ခေါင်းဆောင်မှုအရည်အသွေးနှင့် ခေါင်းဆောင်အင်္ဂါရပ်များကိုသာ ဦးတည်ကန့်သတ်ဖော်ပြထားသည်။">
+              <span class="a-title">ဗိုလ်ချုပ်၏ခေါင်းဆောင်အင်္ဂါ</span>
+              <span class="a-author">မောင်ထင်</span>
+            </button>
+            <button class="angle-chip" type="button" data-desc="စာရေးသူ ကိုယ်တိုင်မြင်တွေ့သိရှိခဲ့သော သခင်အောင်ဆန်း၏ ပုဂ္ဂိုလ်ရေးပုံရိပ်ကို ကန့်သတ်ရေးသားထားသည်။">
+              <span class="a-title">ကျွန်တော်သိသောသခင်အောင်ဆန်း</span>
+              <span class="a-author">ဗိုလ်ခွန်းဖြူ</span>
+            </button>
+            <button class="angle-chip" type="button" data-desc="ဘဝတစ်လျှောက်လုံးမဟုတ်ဘဲ ဗိုလ်ချုပ်ဒေါသထွက်ခဲ့သည့် တစ်နေ့တာအဖြစ်အပျက်ကိုသာ ရွေးချယ်ကန့်သတ်ထားသည်။">
+              <span class="a-title">ဗိုလ်ချုပ်ဒေါသထွက်သောနေ့</span>
+              <span class="a-author">ဗိုလ်တာရာ</span>
+            </button>
+            <button class="angle-chip" type="button" data-desc="ရဲဘော်တစ်ဦး၏ တန်ဖိုးကို ဗိုလ်ချုပ်မည်သို့ ဆုံးဖြတ်သနည်းဟူသော တစ်ခုတည်းသော ရှုထောင့်ကို ဦးတည်ထားသည်။">
+              <span class="a-title">ဗိုလ်ချုပ်ဆုံးဖြတ်သောရဲဘော်၏တန်ဖိုး</span>
+              <span class="a-author">မောင်ယဉ်ခန့်</span>
+            </button>
+            <button class="angle-chip" type="button" data-desc="စစ်ခေါင်းဆောင်၊ နိုင်ငံရေးခေါင်းဆောင်ဘက်ထက် စာပေရေးသားသော “စာရေးဆရာ” ရှုထောင့်ကိုသာ ရွေးထုတ်ထားသည်။">
+              <span class="a-title">စာရေးဆရာဦးအောင်ဆန်း</span>
+              <span class="a-author">မောင်ကျော်သာ</span>
+            </button>
+            <button class="angle-chip" type="button" data-desc="ဗိုလ်ချုပ်၏ ရိုးသားပွင့်လင်း၍ ဟန်ဆောင်မှုကင်းသော စရိုက်လက္ခဏာကို စာပေအနုပညာရှုထောင့်မှ ကန့်သတ်ပုံဖော်ထားသည်။">
+              <span class="a-title">အောင်ဆန်း သို့မဟုတ် အရိုင်း</span>
+              <span class="a-author">ဒဂုန်တာရာ</span>
+            </button>
+            <button class="angle-chip" type="button" data-desc="ကျဆုံးခါနီး နောက်ဆုံးတစ်နေ့တာ အဖြစ်အပျက်အချိန်ကာလကိုသာ တိတိကျကျ ကန့်သတ်ရေးသားထားသည်။">
+              <span class="a-title">ဦးအောင်ဆန်း၏ နောက်ဆုံးနေ့</span>
+              <span class="a-author">ဒဂုန်တာရာ</span>
+            </button>
+          </div>
+          <div class="detail-banner" id="bogyoke-detail">
+            <strong>ရှုထောင့်ကန့်သတ်ချက် —</strong> ဗိုလ်ချုပ်အောင်ဆန်းအား နိုင်ငံရေးအတွေးအခေါ်နှင့် ဉာဏ်ပညာထက်မြက်သော နိုင်ငံရေးသုခမိန်တစ်ဦးအဖြစ် ရှုထောင့်ကန့်သတ်ရေးသားထားသည်။
+          </div>
+        </div>
+
+        <div class="tab-panel" id="narrow-first">
+          <p>
+            မင်းယုဝေသည် ထင်ရှားသော မြန်မာပုဂ္ဂိုလ်များစွာထဲမှ <strong>“ပထမ”</strong> ဟူသော စကားလုံးတစ်လုံးတည်းဖြင့်
+            နယ်နိမိတ်ကန့်သတ်ကာ စွန့်ဦးတီထွင်သူ <strong>(၁၈) ဦး</strong> ကို ရွေးချယ်ရေးသားခဲ့သည်။
+          </p>
+          <div class="grid-3">
+            <div class="mini-card">
+              <h4>ပထမအင်္ဂလိပ်-မြန်မာအဘိဓာန်ဆရာ</h4>
+              <p>မက္ခရာမင်းသားကြီး</p>
+            </div>
+            <div class="mini-card">
+              <h4>ပထမဆရာဝန်</h4>
+              <p>ဒေါက်တာရှောလူး</p>
+            </div>
+            <div class="mini-card">
+              <h4>ပထမလူမှုဝန်ထမ်းအမျိုးသမီး</h4>
+              <p>ဒေါ်ဦးဇွန်း</p>
+            </div>
+            <div class="mini-card">
+              <h4>ပထမပါမောက္ခ</h4>
+              <p>ဦးဖေမောင်တင်</p>
+            </div>
+            <div class="mini-card">
+              <h4>ပထမရုပ်ရှင်ပညာရှင်</h4>
+              <p>ဦးအုန်းမောင်</p>
+            </div>
+            <div class="mini-card">
+              <h4>ပထမကာတွန်းဆရာ</h4>
+              <p>ဦးဘကလေး</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section class="chapter" id="ch2">
+      <div class="chapter-head">
+        <div>
+          <span class="chapter-tag">အခန်း (၂)</span>
+          <h2>စာရေးသားရန် အကြောင်းအရာစီစဉ်ဖွဲ့စည်းခြင်း</h2>
+        </div>
+        <span class="page-badge">စာမျက်နှာ ၁၂၉–၁၃၈</span>
+      </div>
+
+      <!-- Lesson 2.1 -->
+      <article class="lesson-card">
+        <h3><span class="lesson-num">၁</span> အချက်အလက်စီစဉ်မှု</h3>
+        <p>
+          ရွေးချယ်ထားသော အချက်အလက်များကို ပရမ်းပတာချရေးလျှင် စာဖတ်သူ နားမလည်နိုင်ပါ။
+          ကျောင်းသုံးစာအုပ်တွင် <strong>ပီမိုးနင်း၏ “ပီမိုးနင်း၏ပီမိုးနင်း”</strong> စာပိုဒ်ဖြင့်
+          အစီအစဉ်မကျသောပုံစံနှင့် မူရင်းအစီအစဉ်မှန်ပုံစံကို နှိုင်းယှဉ်ပြထားပါသည်။
+        </p>
+
+        <div class="tab-bar">
+          <button class="tab-btn active" type="button" data-group="orderdemo" data-target="demo-ordered">မူရင်း အစီအစဉ်မှန် ပုံစံ</button>
+          <button class="tab-btn" type="button" data-group="orderdemo" data-target="demo-scrambled">အစီအစဉ်မကျသော ပုံစံ (နှိုင်းယှဉ်ချက်)</button>
+        </div>
+
+        <div class="tab-panel active" id="demo-ordered">
+          <div class="compare-box ordered">
+            <strong>စာဖတ်သူ ချက်ချင်းနားလည်လွယ်သော မိသားစုဖော်ပြမှုအစဉ် —</strong>
+            <div class="order-steps">
+              <span class="order-pill">၁. ဖခင်</span>
+              <span class="order-arrow">→</span>
+              <span class="order-pill">၂. မိခင်</span>
+              <span class="order-arrow">→</span>
+              <span class="order-pill">၃. သားအကြီးဆုံး</span>
+            </div>
+            <p style="margin:0; font-size:14px;">
+              အကြီးမှ အငယ်သို့ သဘာဝကျကျ ဆက်စပ်စီစဉ်ထားသဖြင့် မိသားစုဝင်များ၏ ဆက်ဆံပုံနှင့် နောက်ခံအကြောင်းအရာကို
+              ရှင်းလင်းချောမွေ့စွာ သိမြင်နိုင်ပါသည်။
+            </p>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="demo-scrambled">
+          <div class="compare-box scrambled">
+            <strong>အစီအစဉ်ပြောင်းပြန်·ရောနှောထားသော ပုံစံ —</strong>
+            <div class="order-steps">
+              <span class="order-pill">သားအကြီးဆုံး</span>
+              <span class="order-arrow">⇄</span>
+              <span class="order-pill">ဖခင်</span>
+              <span class="order-arrow">⇄</span>
+              <span class="order-pill">မိခင်</span>
+            </div>
+            <p style="margin:0; font-size:14px;">
+              အချက်အလက်များ တူညီသော်လည်း အစီအစဉ်မကျလျှင် ရှေ့နောက်မဆက်စပ်ဘဲ စာဖတ်သူ၏ စိတ်ထဲတွင်
+              ရှုပ်ထွေးမှုဖြစ်စေကြောင်း သင်ခန်းစာတွင် သာဓကပြထားပါသည်။
+            </p>
+          </div>
+        </div>
+
+        <p style="margin-top:16px;"><strong>အချက်အလက်စီစဉ်ပုံ (၅) မျိုး</strong></p>
+        <div class="grid-3">
+          <div class="order-card">
+            <h4>၁. ကာလစဉ်</h4>
+            <span class="en-sub">Chronological Order</span>
+            <p>ဖြစ်ရပ်များ ဖြစ်ပေါ်လာသော အချိန်ကာလ အစီအစဉ်အတိုင်း ရေးသားခြင်း။</p>
+            <span class="ex-tag">သာဓက — ဝတ္ထုဇာတ်လမ်း၊ သမိုင်း၊ အတ္ထုပ္ပတ္တိ</span>
+          </div>
+          <div class="order-card">
+            <h4>၂. အစိတ်အပိုင်းစဉ်</h4>
+            <span class="en-sub">Spatial / Structural Order</span>
+            <p>တစ်ဖက်မှတစ်ဖက်၊ အထက်မှအောက်၊ အဝေးမှအနီးသို့ နေရာအစိတ်အပိုင်းအလိုက် စီစဉ်ခြင်း။</p>
+            <span class="ex-tag">သာဓက — ကချင်→တနင်္သာရီ၊ ရခိုင်→ရှမ်း၊ ရွှေတိဂုံစေတီ ငှက်မြတ်နား→ဖိနပ်တော်</span>
+          </div>
+          <div class="order-card">
+            <h4>၃. ယုတ္တိစဉ်</h4>
+            <span class="en-sub">Logical Order</span>
+            <p>အကြောင်း→အကျိုး၊ အကျိုး→အကြောင်း၊ ယေဘုယျ→ဝိသေသ၊ ဝိသေသ→ယေဘုယျ ဆင်ခြင်တုံတရားအလိုက် စီစဉ်ခြင်း။</p>
+            <span class="ex-tag">သာဓက — ဆင်ခြင်သုံးသပ်ချက်·ဆွေးနွေးစာတမ်းများ</span>
+          </div>
+          <div class="order-card">
+            <h4>၄. အရေးပါမှုအစဉ်</h4>
+            <span class="en-sub">Order of Importance</span>
+            <p>အရေးမကြီးဆုံးမှ အရေးအကြီးဆုံးသို့၊ မထင်ရှားရာမှ ထင်ရှားရာသို့ တိုးမြှင့်စီစဉ်ခြင်း။</p>
+            <span class="ex-tag">သာဓက — ဝမ်းရောဂါဖြစ်ရခြင်း → လက်တွေ့ကာကွယ်နည်း</span>
+          </div>
+          <div class="order-card">
+            <h4>၅. စိတ်ဝင်စားမှုအစဉ်</h4>
+            <span class="en-sub">Order of Interest</span>
+            <p>အရှင်းမှ အရှုပ်သို့၊ မရင်းနှီးရာမှ ရင်းနှီးရာသို့ စာဖတ်သူစိတ်ဝင်စားမှု တိုးလာအောင် စီစဉ်ခြင်း။</p>
+            <span class="ex-tag">သာဓက — မြို့ → ရပ်ကွက် → လမ်း → အိမ် → အခန်း → မိန်းမပျို</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Lesson 2.2 -->
+      <article class="lesson-card">
+        <h3><span class="lesson-num">၂</span> အစီအစဉ်ကောင်း၏ သဘောလက္ခဏာသုံးရပ်</h3>
+        <p>အချက်အလက်များကို စီစဉ်ဖွဲ့စည်းရာတွင် အောက်ပါ <strong>မဏ္ဍိုင် (၃) ရပ်</strong> နှင့် ပြည့်စုံမှသာ အစီအစဉ်ကောင်းတစ်ခု ဖြစ်လာပါသည်။</p>
+
+        <!-- SVG 3 Pillars -->
+        <div class="svg-wrap" style="margin: 12px 0 18px;">
+          <svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="အစီအစဉ်ကောင်း၏ သဘောလက္ခဏာသုံးရပ်">
+            <!-- Roof -->
+            <polygon points="410,12 40,56 780,56" fill="#355070"/>
+            <text x="410" y="45" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700" font-family="Noto Serif Myanmar, serif">အစီအစဉ်ကောင်း (Good Arrangement)</text>
+            <!-- Pillar 1 -->
+            <rect x="65" y="66" width="210" height="96" rx="10" fill="#eaf0f6" stroke="#355070" stroke-width="1.8"/>
+            <text x="170" y="96" text-anchor="middle" fill="#22354c" font-size="14.5" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">၁. စည်းလုံးညီညွတ်မှု</text>
+            <text x="170" y="118" text-anchor="middle" fill="#4a6fa5" font-size="12" font-weight="600" font-family="Noto Sans Myanmar, sans-serif">(Unity)</text>
+            <text x="170" y="142" text-anchor="middle" fill="#355070" font-size="12" font-family="Noto Sans Myanmar, sans-serif">အဓိကအချက်တစ်ခုတည်းသို့ စုစည်း</text>
+            <!-- Pillar 2 -->
+            <rect x="305" y="66" width="210" height="96" rx="10" fill="#eaf0f6" stroke="#355070" stroke-width="1.8"/>
+            <text x="410" y="96" text-anchor="middle" fill="#22354c" font-size="14.5" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">၂. အဆက်အစပ်ပြေပြစ်မှု</text>
+            <text x="410" y="118" text-anchor="middle" fill="#4a6fa5" font-size="12" font-weight="600" font-family="Noto Sans Myanmar, sans-serif">(Coherence)</text>
+            <text x="410" y="142" text-anchor="middle" fill="#355070" font-size="12" font-family="Noto Sans Myanmar, sans-serif">ဝါကျ·စာပိုဒ် ချောမွေ့စွာ ချိတ်ဆက်</text>
+            <!-- Pillar 3 -->
+            <rect x="545" y="66" width="210" height="96" rx="10" fill="#eaf0f6" stroke="#355070" stroke-width="1.8"/>
+            <text x="650" y="96" text-anchor="middle" fill="#22354c" font-size="14.5" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">၃. အနေအထားမှန်ကန်မှု</text>
+            <text x="650" y="118" text-anchor="middle" fill="#4a6fa5" font-size="12" font-weight="600" font-family="Noto Sans Myanmar, sans-serif">(Emphasis / Proportion)</text>
+            <text x="650" y="142" text-anchor="middle" fill="#355070" font-size="12" font-family="Noto Sans Myanmar, sans-serif">အရေးကြီးချက် လေးနက်ထင်ရှားစေ</text>
+            <!-- Base -->
+            <rect x="40" y="168" width="740" height="14" rx="5" fill="#22354c"/>
+          </svg>
+        </div>
+
+        <div class="grid-3">
+          <div class="mini-card">
+            <h4>၁. စည်းလုံးညီညွတ်မှုသဘော (Unity)</h4>
+            <p>
+              စာပိုဒ်အတွင်းရှိ အချက်အားလုံးသည် <strong>“မြစ်ကြီး ၅ သွယ် မြစ်ငယ် ၅၀၀ သမုဒ္ဒရာထဲစီးဝင်သကဲ့သို့”</strong>
+              အဓိကအာဘော်တစ်ခုတည်းသို့ စုစည်းဦးတည်ရမည်။<br/>
+              <strong>သာဓက —</strong> ဆီလိမ်းခြင်းအကျိုး၊ ကလေးကစားစရာများဖြင့် သင်ခန်းစာပေးပုံ (“ကစား” ဝါကျ ၆ ကြောင်းဖြင့် တစ်စုတည်း ဖွဲ့စည်းမှု)။
+            </p>
+          </div>
+          <div class="mini-card">
+            <h4>၂. အဆက်အစပ်ပြေပြစ်မှုသဘော (Coherence)</h4>
+            <p>
+              ဝါကျတစ်ခုနှင့်တစ်ခု၊ စာပိုဒ်တစ်ခုနှင့်တစ်ခု အထစ်အငေါ့မရှိ ချိတ်ဆက်နိုင်ရန် စကားလုံးပြန်လည်သုံးစွဲခြင်း၊
+              နာမ်စားများနှင့် ဆက်စပ်စကားလုံးများကို သုံးရသည်။
+            </p>
+            <div class="chip-row">
+              <span class="word-chip">ထို</span>
+              <span class="word-chip">မိမိ</span>
+              <span class="word-chip">သူတို့</span>
+              <span class="word-chip">ထိုအခါ</span>
+              <span class="word-chip">တစ်ဖန်</span>
+              <span class="word-chip">နောက်မှ</span>
+              <span class="word-chip">သို့သော်</span>
+              <span class="word-chip">ထို့ကြောင့်</span>
+            </div>
+            <p style="font-size:13px;"><strong>သာဓက —</strong> ဇူဇကာပုဏ္ဏားနှင့် အမိတ္တာပုံ၊ စာအုပ်သိမ်းဆည်းခြင်းအကြောင်း။</p>
+          </div>
+          <div class="mini-card">
+            <h4>၃. အနေအထားမှန်ကန်မှုသဘော (Emphasis)</h4>
+            <p>အရေးကြီးသောအချက်ကို စာဖတ်သူ သတိထားမိအောင် အောက်ပါ <strong>နည်းလမ်း (၃) သွယ်</strong> ဖြင့် လေးနက်ထင်ရှားစေသည်။</p>
+            <p style="margin-top:8px; font-size:13.3px;">
+              (က) အရေးကြီးကြောင်း အတိအလင်းဖော်ပြခြင်း<br/>
+              (ခ) နေရာအနေအထားအရ (ရှေ့ဆုံး သို့မဟုတ် နောက်ဆုံး) ထင်ရှားစေခြင်း<br/>
+              (ဂ) ဟန်ဖြင့် လေးနက်ထင်ရှားစေခြင်း (ဥပမာ — “ကြီးပွားရန် လမ်းအခွင့်ဖြစ်၏”)
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section class="chapter" id="ch3">
+      <div class="chapter-head">
+        <div>
+          <span class="chapter-tag">အခန်း (၃)</span>
+          <h2>ရေးဟန်အမျိုးမျိုးကို အသုံးပြုခြင်း</h2>
+        </div>
+        <span class="page-badge">စာမျက်နှာ ၁၃၉–၁၄၅</span>
+      </div>
+
+      <!-- Lesson 3.1 -->
+      <article class="lesson-card">
+        <h3><span class="lesson-num">၁</span> ရေးဟန်၏ သွင်ပြင်သုံးရပ်</h3>
+        <p>
+          စာရေးသားရာတွင် ရေးဟန်ကို သွင်ပြင် (၃) ရပ်ဖြင့် လေ့လာနိုင်ပါသည်။ ထိုအထဲတွင်
+          <strong>စာရေးသူ၏ စေတနာသွင်ပြင်</strong> သည် <strong>အရေးအကြီးဆုံး</strong> ဖြစ်သည်။
+        </p>
+
+        <!-- SVG 3 Dimensions -->
+        <div class="svg-wrap" style="margin: 12px 0 18px;">
+          <svg viewBox="0 0 820 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ရေးဟန်၏ သွင်ပြင်သုံးရပ်">
+            <rect x="20" y="34" width="236" height="145" rx="14" fill="#f2f6fa" stroke="#4a6fa5" stroke-width="1.8"/>
+            <text x="138" y="64" text-anchor="middle" fill="#355070" font-size="14.5" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">၁. ခေတ်၏သွင်ပြင်</text>
+            <text x="138" y="88" text-anchor="middle" fill="#4a5968" font-size="12" font-family="Noto Sans Myanmar, sans-serif">ခေတ်အလိုက် ဝေါဟာရ·ရေးထုံး</text>
+            <text x="138" y="114" text-anchor="middle" fill="#16202a" font-size="12" font-family="Noto Sans Myanmar, sans-serif">ပုဂံ · အင်းဝ · တောင်ငူ</text>
+            <text x="138" y="135" text-anchor="middle" fill="#16202a" font-size="12" font-family="Noto Sans Myanmar, sans-serif">ကုန်းဘောင် · ကိုလိုနီခေတ်</text>
+            <text x="138" y="160" text-anchor="middle" fill="#4a6fa5" font-size="11.5" font-weight="600" font-family="Noto Sans Myanmar, sans-serif">ဥပမာ — ပယ်မယား၊ အမတ်တျာ</text>
+
+            <rect x="292" y="14" width="236" height="175" rx="14" fill="#355070" stroke="#22354c" stroke-width="2.2"/>
+            <rect x="352" y="26" width="116" height="22" rx="11" fill="#ffd992"/>
+            <text x="410" y="41" text-anchor="middle" fill="#22354c" font-size="11.5" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">★ အရေးအကြီးဆုံး</text>
+            <text x="410" y="75" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">၃. စာရေးသူ၏</text>
+            <text x="410" y="96" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">စေတနာသွင်ပြင်</text>
+            <text x="410" y="124" text-anchor="middle" fill="#e6eef7" font-size="12" font-family="Noto Sans Myanmar, sans-serif">အကြောင်းအရာ · ရည်ရွယ်ချက်</text>
+            <text x="410" y="144" text-anchor="middle" fill="#e6eef7" font-size="12" font-family="Noto Sans Myanmar, sans-serif">စာဖတ်သူအလိုက် ရေးဟန်ပြောင်းလဲ</text>
+            <text x="410" y="168" text-anchor="middle" fill="#ffd992" font-size="11.5" font-weight="600" font-family="Noto Sans Myanmar, sans-serif">(လူကြီး vs မိတ်ဆွေ · ပညာရပ် vs ကိုယ်တွေ့)</text>
+
+            <rect x="564" y="34" width="236" height="145" rx="14" fill="#f2f6fa" stroke="#4a6fa5" stroke-width="1.8"/>
+            <text x="682" y="64" text-anchor="middle" fill="#355070" font-size="14.5" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">၂. စာရေးသူ၏</text>
+            <text x="682" y="85" text-anchor="middle" fill="#355070" font-size="14.5" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">ပင်ကိုစရိုက်သွင်ပြင်</text>
+            <text x="682" y="114" text-anchor="middle" fill="#4a5968" font-size="12" font-family="Noto Sans Myanmar, sans-serif">လူတစ်ဦးချင်း၏ ကိုယ်ပိုင်ဟန်</text>
+            <text x="682" y="138" text-anchor="middle" fill="#16202a" font-size="12" font-family="Noto Sans Myanmar, sans-serif">ထက်မြက်သွက်လက် vs နူးညံ့သာယာ</text>
+            <text x="682" y="160" text-anchor="middle" fill="#4a6fa5" font-size="11.5" font-weight="600" font-family="Noto Sans Myanmar, sans-serif">ဥပမာ — ဆရာကြီးမှိုင်း vs ဦးမောင်ကြီး</text>
+          </svg>
+        </div>
+
+        <p><strong>ခေတ်၏သွင်ပြင် သာဓက —</strong> ပုဂံခေတ် ရာဇကုမာရ်ကျောက်စာပါ <em>“ပယ်မယား”</em>၊ <em>“အမတ်တျာ”</em> ကဲ့သို့သော စကားလုံးများသည် ထိုခေတ်၏ ဘာသာစကားနှင့် ရေးဟန်သွင်ပြင်ကို ထင်ဟပ်စေသည်။</p>
+
+        <p style="margin-top:12px;"><strong>စာရေးသူ၏ ပင်ကိုစရိုက်သွင်ပြင် — သိပ္ပံမောင်ဝ၏ နှိုင်းယှဉ်ချက်</strong></p>
+        <div class="style-compare">
+          <div class="author-box hmaing">
+            <h4>သခင်ကိုယ်တော်မှိုင်း</h4>
+            <span class="tempo-badge">“ဒိုင်း ဒိုင်း ဒိုင်း”</span>
+            <p style="font-size:14px; margin:0;">
+              မြင်းဒုန်းစိုင်းသကဲ့သို့ ထက်မြက်သွက်လက်၍ အားမာန်အပြည့်ပါဝင်သော ပင်ကိုစရိုက်ရေးဟန်ဖြစ်သည်။
+            </p>
+          </div>
+          <div class="author-box mgkyi">
+            <h4>လယ်တီပဏ္ဍိတဦးမောင်ကြီး</h4>
+            <span class="tempo-badge">“သာယာညင်းပျောင်း”</span>
+            <p style="font-size:14px; margin:0;">
+              နူးညံ့သိမ်မွေ့၍ စိတ်ကိုဆွဲဆောင်နိုင်စွမ်းရှိသော သာယာချောမွေ့သည့် ပင်ကိုစရိုက်ရေးဟန်ဖြစ်သည်။
+            </p>
+          </div>
+        </div>
+
+        <div class="callout jade">
+          <strong>စာရေးသူ၏ စေတနာသွင်ပြင် (အရေးအကြီးဆုံး) —</strong> စာရေးသူတစ်ဦးတည်းဖြစ်သော်လည်း
+          ပညာရပ်ဆိုင်ရာအကြောင်းအရာနှင့် ကိုယ်တွေ့ဖြစ်ရပ်၊ အထက်လူကြီးထံရေးစာနှင့် ရင်းနှီးသောမိတ်ဆွေထံရေးစာတို့တွင်
+          စေတနာ၊ ရည်ရွယ်ချက်နှင့် စာဖတ်သူအပေါ်မူတည်၍ ရေးဟန်ကို သင့်လျော်သလို ပြောင်းလဲအသုံးပြုရပါသည်။
+        </div>
+      </article>
+
+      <!-- Lesson 3.2 -->
+      <article class="lesson-card">
+        <h3><span class="lesson-num">၂</span> စကားပြေရေးဟန်ကောင်း၏ အခြေခံလက္ခဏာ (၆) ရပ်</h3>
+
+        <div class="quote-box">
+          <div class="q-text">
+            “စကားပြေကောင်းဟူသည် စကားလုံးမှန်များကို သူ့နေရာနှင့်သူ မှန်မှန်ကန်ကန်ထားရှိခြင်းပင်ဖြစ်သည်”
+          </div>
+          <div class="q-author">— ကိုလာရစ်ချ် (Coleridge)</div>
+        </div>
+
+        <!-- SVG Foundation Pyramid -->
+        <div class="svg-wrap" style="margin: 12px 0 18px;">
+          <svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="စကားပြေရေးဟန်ကောင်း၏ အခြေခံလက္ခဏာ ၆ ရပ်">
+            <!-- Top Row: 5 Traits -->
+            <rect x="20" y="20" width="144" height="72" rx="12" fill="#eaf0f6" stroke="#4a6fa5" stroke-width="1.6"/>
+            <text x="92" y="52" text-anchor="middle" fill="#16202a" font-size="14" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">၂. ရှင်းလင်းမှု</text>
+            <text x="92" y="73" text-anchor="middle" fill="#4a6fa5" font-size="11.5" font-family="Noto Sans Myanmar, sans-serif">Clarity</text>
+
+            <rect x="179" y="20" width="144" height="72" rx="12" fill="#eaf0f6" stroke="#4a6fa5" stroke-width="1.6"/>
+            <text x="251" y="52" text-anchor="middle" fill="#16202a" font-size="14" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">၃. တိကျမှု</text>
+            <text x="251" y="73" text-anchor="middle" fill="#4a6fa5" font-size="11.5" font-family="Noto Sans Myanmar, sans-serif">Precision</text>
+
+            <rect x="338" y="20" width="144" height="72" rx="12" fill="#eaf0f6" stroke="#4a6fa5" stroke-width="1.6"/>
+            <text x="410" y="52" text-anchor="middle" fill="#16202a" font-size="14" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">၄. ကျစ်လျစ်မှု</text>
+            <text x="410" y="73" text-anchor="middle" fill="#4a6fa5" font-size="11.5" font-family="Noto Sans Myanmar, sans-serif">Conciseness</text>
+
+            <rect x="497" y="20" width="144" height="72" rx="12" fill="#eaf0f6" stroke="#4a6fa5" stroke-width="1.6"/>
+            <text x="569" y="52" text-anchor="middle" fill="#16202a" font-size="14" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">၅. ပြေပြစ်မှု</text>
+            <text x="569" y="73" text-anchor="middle" fill="#4a6fa5" font-size="11.5" font-family="Noto Sans Myanmar, sans-serif">Fluency</text>
+
+            <rect x="656" y="20" width="144" height="72" rx="12" fill="#eaf0f6" stroke="#4a6fa5" stroke-width="1.6"/>
+            <text x="728" y="52" text-anchor="middle" fill="#16202a" font-size="14" font-weight="700" font-family="Noto Sans Myanmar, sans-serif">၆. လိုက်ဖက်မှု</text>
+            <text x="728" y="73" text-anchor="middle" fill="#4a6fa5" font-size="11.5" font-family="Noto Sans Myanmar, sans-serif">Appropriateness</text>
+
+            <!-- Connectors -->
+            <line x1="92" y1="92" x2="92" y2="112" stroke="#355070" stroke-width="2"/>
+            <line x1="251" y1="92" x2="251" y2="112" stroke="#355070" stroke-width="2"/>
+            <line x1="410" y1="92" x2="410" y2="112" stroke="#355070" stroke-width="2"/>
+            <line x1="569" y1="92" x2="569" y2="112" stroke="#355070" stroke-width="2"/>
+            <line x1="728" y1="92" x2="728" y2="112" stroke="#355070" stroke-width="2"/>
+
+            <!-- Foundation -->
+            <rect x="20" y="112" width="780" height="62" rx="14" fill="#355070" stroke="#22354c" stroke-width="2"/>
+            <text x="410" y="139" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700" font-family="Noto Serif Myanmar, serif">၁. မှန်ကန်မှု (Correctness) — အခြေခံအကျဆုံး လက္ခဏာ</text>
+            <text x="410" y="160" text-anchor="middle" fill="#ffd992" font-size="12.5" font-family="Noto Sans Myanmar, sans-serif">သဒ္ဒါစည်းကမ်း၊ ဝါကျဖွဲ့ထုံးစည်းကမ်းနှင့်အညီ မှန်ကန်စွာဖွဲ့စည်းခြင်း</text>
+          </svg>
+        </div>
+
+        <div class="grid-3">
+          <div class="trait-card foundation">
+            <span class="trait-badge">အခြေခံအကျဆုံး</span>
+            <h4>၁. မှန်ကန်မှု (Correctness)</h4>
+            <p>သဒ္ဒါစည်းကမ်း၊ ဝါကျဖွဲ့ထုံးစည်းကမ်းနှင့်အညီ မှန်ကန်စွာ ဖွဲ့စည်းရေးသားခြင်း။</p>
+          </div>
+          <div class="trait-card">
+            <h4>၂. ရှင်းလင်းမှု (Clarity)</h4>
+            <p>ဆိုလိုချက်ကို စာဖတ်သူက ရှင်းရှင်းလင်းလင်း နားလည်သိရှိနိုင်ခြင်း။</p>
+          </div>
+          <div class="trait-card">
+            <h4>၃. တိကျမှု (Precision)</h4>
+            <p>ဆိုလိုရင်းအနက်ကို တစ်သဝေမတိမ်း တိတိကျကျ ဖော်ပြနိုင်ခြင်း။</p>
+          </div>
+          <div class="trait-card">
+            <h4>၄. ကျစ်လျစ်မှု (Conciseness)</h4>
+            <p>မလိုအပ်ဘဲ မရှည်စေဘဲ စာလုံးရေအနည်းဆုံးဖြင့် ကျစ်ကျစ်လျစ်လျစ် ဖော်ပြခြင်း။</p>
+          </div>
+          <div class="trait-card">
+            <h4>၅. ပြေပြစ်မှု (Fluency)</h4>
+            <p>ဖတ်ရှုရာတွင် အဖုအထစ် အဟန့်အတားမရှိဘဲ ချောမွေ့ပြေပြစ်ခြင်း။</p>
+          </div>
+          <div class="trait-card">
+            <h4>၆. လိုက်ဖက်မှု (Appropriateness)</h4>
+            <p>ရည်ရွယ်ချက်၊ အကြောင်းအရာနှင့် စာဖတ်သူတို့နှင့် သင့်လျော်လိုက်ဖက်ခြင်း။</p>
+          </div>
+        </div>
+
+        <div class="callout amber" style="margin-top:16px;">
+          <strong>စစ်တုရင် ဥပမာ —</strong> စစ်တုရင်အကွက်ရွှေ့နည်း သိရုံမျှဖြင့် စစ်တုရင်သမားကောင်း မဖြစ်နိုင်သကဲ့သို့၊
+          သဒ္ဒါမှန်ရုံမျှဖြင့်လည်း စကားပြေကောင်းမဟုတ်သေးပါ။ ကျန်သော ရေးဟန်လက္ခဏာများနှင့် ပညာခန်းကျွမ်းကျင်မှသာ
+          စကားပြေကောင်း ရေးသားနိုင်ပါသည်။
+        </div>
+      </article>
+    </section>
+
+    <!-- EXERCISES -->
+    <section class="chapter" id="exercises">
+      <div class="chapter-head">
+        <div>
+          <span class="chapter-tag">လေ့ကျင့်ခန်း</span>
+          <h2>အပိုင်း (၃) လေ့ကျင့်ခန်းမေးခွန်းများ (၉ ပုဒ်)</h2>
+        </div>
+        <span class="page-badge">စာမျက်နှာ ၁၄၅</span>
+      </div>
+
+      <div class="ex-controls">
+        <button class="ex-toggle-all" id="toggleAllEx" type="button">အဖြေလမ်းညွှန်အားလုံး ဖွင့်ရန်</button>
+      </div>
+
+      <div class="ex-item">
+        <button class="ex-q" type="button">
+          <span class="ex-num">၁</span>
+          <span class="ex-q-text">စာရေးရာတွင် အကြောင်းအရာရွေးချယ်မှု၏ သဘောကို ပေါ်လွင်အောင် ရှင်းပြပါ။</span>
+          <span class="ex-chevron">လမ်းညွှန်</span>
+        </button>
+        <div class="ex-hint">
+          <ul>
+            <li>ဆရာကြီးဦးဉာဏ၏ အဆိုအမိန့် (ရေးစရာရှိမှသာ သရုပ်ပေါ်·လိုရင်းရောက်)</li>
+            <li>ဆရာဇော်ဂျီ၏ စာတစ်ပုဒ်ဖြစ်ပေါ်လာပုံ အဆင့် (၆) ဆင့် (အတွေ့အကြုံ → ခံစားမှု → ဘဝအသိ → စိတ်ထောင့်ခိုအောင်း → စေတနာလှုံ့ဆော် → စာတစ်ပုဒ်)</li>
+            <li>အာဇာနည်ခေါင်းဆောင်ကြီးများ ကျဆုံးမှု သာဓကဖြင့် ချိတ်ဆက်ရှင်းပြပါ။</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ex-item">
+        <button class="ex-q" type="button">
+          <span class="ex-num">၂</span>
+          <span class="ex-q-text">စာရေးရာတွင် အကြောင်းအရာ၏နယ်နိမိတ်ကန့်သတ်မှုသဘောကို ပေါ်လွင်အောင် ရှင်းလင်းဖြေဆိုပါ။</span>
+          <span class="ex-chevron">လမ်းညွှန်</span>
+        </button>
+        <div class="ex-hint">
+          <ul>
+            <li>ကန့်သတ်ရန် အချက် (၄) ချက် — စေတနာ၊ ရည်ရွယ်ချက်၊ စာဖတ်ပရိသတ်၊ စာ၏အတိုင်းအဆ</li>
+            <li>သာဓက (၁) ဗိုလ်ချုပ်အောင်ဆန်းအကြောင်းကို မတူညီသော ရှုထောင့် (၈) မျိုးဖြင့် ကန့်သတ်ရေးသားပုံ</li>
+            <li>သာဓက (၂) မင်းယုဝေ၏ “ပထမမြန်မာများ” (“ပထမ” ဟူသော စကားလုံးဖြင့် ၁၈ ဦးကို ကန့်သတ်ပုံ)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ex-item">
+        <button class="ex-q" type="button">
+          <span class="ex-num">၃</span>
+          <span class="ex-q-text">စာရေးရာတွင် အချက်အလက်စီစဉ်မှုသဘောကိုသာဓကနှင့်တကွ ရှင်းပြပါ။</span>
+          <span class="ex-chevron">လမ်းညွှန်</span>
+        </button>
+        <div class="ex-hint">
+          <ul>
+            <li>ရွေးချယ်ထားသော အချက်အလက်များကို စာဖတ်သူနားလည်လွယ်အောင် ရှေ့နောက်စနစ်တကျ ဖွဲ့စည်းခြင်းသဘော</li>
+            <li>ပီမိုးနင်း၏ “ပီမိုးနင်း၏ပီမိုးနင်း” သာဓက — အစီအစဉ်မကျသောပုံစံနှင့် မူရင်းအစီအစဉ်မှန် (ဖခင် → မိခင် → သားအကြီးဆုံး) နှိုင်းယှဉ်ရှင်းပြပါ။</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ex-item">
+        <button class="ex-q" type="button">
+          <span class="ex-num">၄</span>
+          <span class="ex-q-text">စာရေးရာတွင် အချက်အလက်စီစဉ်ပုံအမျိုးမျိုးအကြောင်း ရှင်းပြပါ။</span>
+          <span class="ex-chevron">လမ်းညွှန်</span>
+        </button>
+        <div class="ex-hint">
+          <ul>
+            <li>(၁) ကာလစဉ် — ဝတ္ထု၊ သမိုင်း၊ အတ္ထုပ္ပတ္တိ</li>
+            <li>(၂) အစိတ်အပိုင်းစဉ် — ကချင်→တနင်္သာရီ၊ ရွှေတိဂုံစေတီ ငှက်မြတ်နား→ဖိနပ်တော်</li>
+            <li>(၃) ယုတ္တိစဉ် — အကြောင်း→အကျိုး၊ ယေဘုယျ→ဝိသေသ</li>
+            <li>(၄) အရေးပါမှုအစဉ် — ဝမ်းရောဂါဖြစ်ရခြင်း→လက်တွေ့ကာကွယ်နည်း</li>
+            <li>(၅) စိတ်ဝင်စားမှုအစဉ် — မြို့→ရပ်ကွက်→လမ်း→အိမ်→အခန်း→မိန်းမပျို</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ex-item">
+        <button class="ex-q" type="button">
+          <span class="ex-num">၅</span>
+          <span class="ex-q-text">စာရေးရာတွင် အစီအစဉ်ကောင်း၏ သဘောလက္ခဏာ ၃ ရပ်ကို ဖော်ပြ၍ နှစ်သက်ရာတစ်ခုကို ပုံစံသာဓကနှင့်တကွ ရှင်းပြပါ။</span>
+          <span class="ex-chevron">လမ်းညွှန်</span>
+        </button>
+        <div class="ex-hint">
+          <ul>
+            <li>၃ ရပ် — (၁) စည်းလုံးညီညွတ်မှုသဘော၊ (၂) အဆက်အစပ်ပြေပြစ်မှုသဘော၊ (၃) အနေအထားမှန်ကန်မှုသဘော</li>
+            <li>နှစ်သက်ရာတစ်ခုကို ရွေးချယ်၍ ဆိုင်ရာသာဓကဖြင့် ရှင်းပြပါ (ဥပမာ — Unity: ဆီလိမ်းခြင်း/ကစားစရာများ၊ Coherence: ဆက်စပ်စကားလုံးများနှင့် ဇူဇကာပုဏ္ဏားသာဓက၊ Emphasis: နည်းလမ်း ၃ သွယ်)။</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ex-item">
+        <button class="ex-q" type="button">
+          <span class="ex-num">၆</span>
+          <span class="ex-q-text">ရေးဟန်၏သွင်ပြင် ၃ ရပ်ဆိုသည်မှာ အဘယ်နည်း။ ခေတ်၏သွင်ပြင်အကြောင်းကို ရှင်းလင်းဖြေဆိုပါ။</span>
+          <span class="ex-chevron">လမ်းညွှန်</span>
+        </button>
+        <div class="ex-hint">
+          <ul>
+            <li>သွင်ပြင် ၃ ရပ် — ခေတ်၏သွင်ပြင်၊ စာရေးသူ၏ ပင်ကိုစရိုက်သွင်ပြင်၊ စာရေးသူ၏ စေတနာသွင်ပြင်</li>
+            <li>ခေတ်၏သွင်ပြင် — ပုဂံခေတ် (ရာဇကုမာရ်ကျောက်စာ — ပယ်မယား၊ အမတ်တျာ)၊ အင်းဝခေတ်၊ တောင်ငူခေတ်၊ ကုန်းဘောင်ခေတ်၊ ကိုလိုနီခေတ်တို့အလိုက် ရေးဟန်ကွဲပြားပုံ</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ex-item">
+        <button class="ex-q" type="button">
+          <span class="ex-num">၇</span>
+          <span class="ex-q-text">ရေးဟန်၏သွင်ပြင် ၃ ရပ်ဆိုသည်မှာ အဘယ်နည်း။ စာရေးသူ၏ ပင်ကိုစရိုက်သွင်ပြင်အကြောင်းကို ရှင်းလင်းဖြေဆိုပါ။</span>
+          <span class="ex-chevron">လမ်းညွှန်</span>
+        </button>
+        <div class="ex-hint">
+          <ul>
+            <li>သွင်ပြင် ၃ ရပ်ကို ဦးစွာဖော်ပြပါ။</li>
+            <li>သိပ္ပံမောင်ဝ၏ နှိုင်းယှဉ်ချက် — သခင်ကိုယ်တော်မှိုင်း (“ဒိုင်း ဒိုင်း ဒိုင်း” ထက်မြက်သွက်လက်) နှင့် လယ်တီပဏ္ဍိတဦးမောင်ကြီး (“သာယာညင်းပျောင်း” နူးညံ့သိမ်မွေ့)။</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ex-item">
+        <button class="ex-q" type="button">
+          <span class="ex-num">၈</span>
+          <span class="ex-q-text">ရေးဟန်၏သွင်ပြင် ၃ ရပ်ဆိုသည်မှာ အဘယ်နည်း။ စာရေးသူ၏စေတနာသွင်ပြင်အကြောင်းကို ရှင်းလင်းဖြေဆိုပါ။</span>
+          <span class="ex-chevron">လမ်းညွှန်</span>
+        </button>
+        <div class="ex-hint">
+          <ul>
+            <li>သွင်ပြင် ၃ ရပ်ကို ဖော်ပြပြီး <strong>စေတနာသွင်ပြင်သည် အရေးအကြီးဆုံး</strong> ဖြစ်ကြောင်း အလေးပေးပါ။</li>
+            <li>အကြောင်းအရာ (ပညာရပ်ဆိုင်ရာ vs ကိုယ်တွေ့)၊ ရည်ရွယ်ချက်နှင့် စာဖတ်သူ (အထက်လူကြီး vs ရင်းနှီးသောမိတ်ဆွေ) အလိုက် ရေးဟန်ပြောင်းလဲသုံးစွဲပုံကို ရှင်းပြပါ။</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ex-item">
+        <button class="ex-q" type="button">
+          <span class="ex-num">၉</span>
+          <span class="ex-q-text">စကားပြေရေးဟန်ကောင်း၏ အခြေခံလက္ခဏာ ၆ ရပ်ကိုဖော်ပြ၍ အခြေခံအကျဆုံး လက္ခဏာတစ်ရပ်ဖြစ်သည့် မှန်ကန်မှုအကြောင်းကို ရှင်းပြပါ။</span>
+          <span class="ex-chevron">လမ်းညွှန်</span>
+        </button>
+        <div class="ex-hint">
+          <ul>
+            <li>၆ ရပ် — မှန်ကန်မှု၊ ရှင်းလင်းမှု၊ တိကျမှု၊ ကျစ်လျစ်မှု၊ ပြေပြစ်မှု၊ လိုက်ဖက်မှု</li>
+            <li>ကိုလာရစ်ချ် (Coleridge) ၏ အဆိုအမိန့်ကို ကိုးကားပါ။</li>
+            <li>မှန်ကန်မှု (သဒ္ဒါ·ဝါကျဖွဲ့ထုံးမှန်ကန်ခြင်း) သည် အခြေခံအကျဆုံးဖြစ်သော်လည်း စစ်တုရင်အကွက်ရွှေ့နည်းသိရုံဖြင့် စစ်တုရင်သမားကောင်း မဖြစ်သကဲ့သို့ မှန်ကန်ရုံမျှဖြင့် စကားပြေကောင်းမဟုတ်သေးကြောင်း ရှင်းပြပါ။</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <div class="footer-nav">
+        <a class="footer-btn" href="part2.html">← အပိုင်း (၂) သို့ (စကားပြေ · ကဗျာ · ပြဇာတ်)</a>
+        <a class="footer-btn" href="lesson.html">သင်ခန်းစာများ မာတိကာ →</a>
+      </div>
+      <div class="footer-note">
+        ဒွါဒသမတန်း မြန်မာစာ (၂၀၂၃–၂၀၂၄) · မောင်ခင်မင် (ဓနုဖြူ) ၏ “စကားပြေသဘောတရား စကားပြေအတတ်ပညာ” ကို အခြေခံ၍ ဖန်တီးထားပါသည်။
+      </div>
+    </footer>
   </main>
+
+  <script>
+    // Generic Tab Switcher
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const group = btn.dataset.group;
+        const targetId = btn.dataset.target;
+        document.querySelectorAll(`.tab-btn[data-group="${group}"]`).forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const parent = btn.closest('.lesson-card');
+        parent.querySelectorAll('.tab-panel').forEach(p => {
+          if (p.id === targetId) p.classList.add('active');
+          else if ((group === 'narrow' && p.id.startsWith('narrow-')) || (group === 'orderdemo' && p.id.startsWith('demo-'))) {
+            p.classList.remove('active');
+          }
+        });
+      });
+    });
+
+    // Bogyoke Angle Chips
+    const bogyokeDetail = document.getElementById('bogyoke-detail');
+    document.querySelectorAll('#bogyoke-grid .angle-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#bogyoke-grid .angle-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        bogyokeDetail.innerHTML = '<strong>ရှုထောင့်ကန့်သတ်ချက် —</strong> ' + chip.dataset.desc;
+      });
+    });
+
+    // Exercise Accordions
+    document.querySelectorAll('.ex-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.ex-item');
+        item.classList.toggle('open');
+        const chev = btn.querySelector('.ex-chevron');
+        chev.textContent = item.classList.contains('open') ? 'ပိတ်ရန်' : 'လမ်းညွှန်';
+      });
+    });
+
+    // Toggle All Exercises
+    const toggleAllBtn = document.getElementById('toggleAllEx');
+    let allOpen = false;
+    toggleAllBtn.addEventListener('click', () => {
+      allOpen = !allOpen;
+      document.querySelectorAll('.ex-item').forEach(item => {
+        item.classList.toggle('open', allOpen);
+        item.querySelector('.ex-chevron').textContent = allOpen ? 'ပိတ်ရန်' : 'လမ်းညွှန်';
+      });
+      toggleAllBtn.textContent = allOpen ? 'အဖြေလမ်းညွှန်အားလုံး ပိတ်ရန်' : 'အဖြေလမ်းညွှန်အားလုံး ဖွင့်ရန်';
+    });
+  </script>
 </body>
 </html>

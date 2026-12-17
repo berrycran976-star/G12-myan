@@ -3,64 +3,1192 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>တစ်မှတ်တန်များ · Grade 12 မြန်မာစာ</title>
+  <title>တစ်မှတ်တန် Quiz Game · Grade 12 မြန်မာစာ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Noto+Serif+Myanmar:wght@600;700&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --ink: #141b1a;
+      --muted: #4b5957;
+      --jade: #0f5c4d;
+      --jade-soft: #e6f2ef;
+      --crimson: #8b2635;
+      --crimson-soft: #f8ecee;
+      --slate: #355070;
+      --slate-soft: #eaf0f6;
+      --amber: #8a5a00;
+      --amber-soft: #fdf4e4;
+      --ok: #137333;
+      --ok-soft: #e6f4ea;
+      --bad: #c5221f;
+      --bad-soft: #fce8e6;
+      --border: #d7e1de;
+      --shadow: 0 8px 28px rgba(15, 92, 77, 0.08);
+      --radius: 18px;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      background: #f6f8f7;
-      color: #141918;
+      background: var(--bg);
+      color: var(--ink);
       font-family: 'Noto Sans Myanmar', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.7;
+      font-size: 15.5px;
+      line-height: 1.75;
     }
-    header {
-      background: #ffffff;
-      border-bottom: 1px solid #dce4e1;
-      padding: 16px 24px;
+
+    /* Header */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
     .header-inner {
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .back-link {
+      color: var(--jade);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--jade-soft);
+      white-space: nowrap;
+    }
+    .back-link:hover { background: #d5eae4; }
+    .brand {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .mode-switch-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .mode-switch-btn:hover { background: #eef3f2; }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 26px 20px 64px;
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; animation: fadeUp 0.22s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0b463a 0%, #0f5c4d 55%, #1d7866 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -50px;
+      top: -50px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: clamp(23px, 3.5vw, 32px);
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      color: rgba(255,255,255,0.9);
+      max-width: 680px;
+      font-size: 14.8px;
+      margin-bottom: 18px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+    .hstat {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .hstat strong {
+      display: block;
+      font-size: 19px;
+      line-height: 1.3;
+    }
+    .hstat span {
+      font-size: 12px;
+      color: rgba(255,255,255,0.86);
+    }
+
+    /* Section Cards */
+    .step-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 22px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--jade);
+      color: #fff;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .part-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .part-card {
+      text-align: left;
+      font-family: inherit;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+      position: relative;
+    }
+    .part-card:hover { transform: translateY(-2px); }
+    .part-card.selected[data-part="speaking"] { border-color: var(--jade); background: var(--jade-soft); }
+    .part-card.selected[data-part="reading"] { border-color: var(--crimson); background: var(--crimson-soft); }
+    .part-card.selected[data-part="writing"] { border-color: var(--slate); background: var(--slate-soft); }
+
+    .part-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    [data-part="speaking"] .part-badge { background: var(--jade); }
+    [data-part="reading"] .part-badge { background: var(--crimson); }
+    [data-part="writing"] .part-badge { background: var(--slate); }
+
+    .part-card h3 {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 17.5px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .part-card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .best-score {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      opacity: 0.8;
+    }
+
+    /* Subfilter & Pill Rows */
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .pill-btn {
+      font-family: inherit;
+      font-size: 13.8px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .pill-btn:hover { border-color: var(--jade); color: var(--ink); }
+    .pill-btn.active {
+      background: var(--jade);
+      border-color: var(--jade);
+      color: #ffffff;
+    }
+    .sub-wrap {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--crimson-soft);
+      border: 1px solid #e6c6cb;
+      display: none;
+    }
+    .sub-wrap.show { display: block; }
+    .sub-wrap .pill-btn.active { background: var(--crimson); border-color: var(--crimson); }
+
+    .start-panel {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
     }
-    .back-link {
+    .start-info strong {
+      display: block;
+      font-size: 16px;
+      color: var(--ink);
+    }
+    .start-info span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .start-btn {
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      padding: 13px 30px;
+      border: none;
+      border-radius: 12px;
+      background: var(--jade);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(15, 92, 77, 0.25);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .start-btn:hover { background: #0c4b3f; transform: translateY(-1px); }
+    .start-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    /* QUIZ GAME STAGE */
+    .quiz-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .hud-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      color: #8b2635;
-      text-decoration: none;
-      font-size: 14px;
+    }
+    .hud-chip.streak { background: var(--amber-soft); border-color: #eed6a9; color: var(--amber); }
+    .hud-chip.score { background: var(--ok-soft); border-color: #b7dfc1; color: var(--ok); }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #dce5e3;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0f5c4d, #26907b);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+    }
+    .q-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .meta-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #edf3f2;
+      color: var(--muted);
+    }
+    .meta-tag.part-speaking { background: var(--jade-soft); color: var(--jade); }
+    .meta-tag.part-prose, .meta-tag.part-poetry, .meta-tag.part-drama { background: var(--crimson-soft); color: var(--crimson); }
+    .meta-tag.part-writing { background: var(--slate-soft); color: var(--slate); }
+
+    .q-text {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: clamp(18px, 2.5vw, 22px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.75;
+      margin-bottom: 22px;
+    }
+    .blank-mark {
+      display: inline-block;
+      min-width: 76px;
+      border-bottom: 3px dashed var(--jade);
+      color: var(--jade);
+      text-align: center;
+      padding: 0 8px;
+      margin: 0 3px;
+    }
+    .blank-mark.filled-ok { border-color: var(--ok); color: var(--ok); border-style: solid; }
+    .blank-mark.filled-bad { border-color: var(--bad); color: var(--bad); border-style: solid; }
+
+    /* Answer Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+    .options-grid.tf-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .options-grid.fill-grid {
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    }
+
+    .opt-btn {
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      text-align: left;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #fafcfb;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--jade);
+      background: var(--jade-soft);
+      transform: translateY(-1px);
+    }
+    .tf-grid .opt-btn {
+      justify-content: center;
+      font-size: 19px;
+      padding: 20px;
+    }
+    .opt-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #e7eeec;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .opt-btn.correct {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+      color: #0d5022;
+    }
+    .opt-btn.correct .opt-key { background: var(--ok); color: #fff; }
+    .opt-btn.wrong {
+      border-color: var(--bad);
+      background: var(--bad-soft);
+      color: #8c1715;
+    }
+    .opt-btn.wrong .opt-key { background: var(--bad); color: #fff; }
+    .opt-btn:disabled { cursor: default; }
+
+    .feedback-box {
+      display: none;
+      margin-top: 18px;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 14.8px;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .feedback-box.show { display: flex; }
+    .feedback-box.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid #b4dfc0; }
+    .feedback-box.bad { background: var(--bad-soft); color: var(--bad); border: 1px solid #f0c0bc; }
+
+    .next-btn {
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 10px 22px;
+      border: none;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .next-btn:hover { opacity: 0.9; }
+
+    .quit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+    }
+    .link-btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* RESULT SCREEN */
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .score-ring {
+      width: 128px;
+      height: 128px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 8px solid var(--jade);
+      background: var(--jade-soft);
+    }
+    .score-ring strong {
+      font-size: 32px;
+      line-height: 1.1;
+      color: var(--jade);
+    }
+    .score-ring span { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+    .result-card h2 {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+    .result-stats {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 18px 0 24px;
+    }
+    .rstat {
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: #f4f7f6;
+      border: 1px solid var(--border);
+      font-size: 13.5px;
       font-weight: 600;
     }
-    .back-link:hover { text-decoration: underline; }
-    h1 {
-      font-family: 'Noto Serif Myanmar', Georgia, serif;
-      font-size: 20px;
-      font-weight: 700;
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    main {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 40px 24px;
+    .btn-secondary {
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #eef3f2; }
+
+    .review-list {
+      text-align: left;
+      margin-top: 26px;
+      display: none;
+    }
+    .review-list.show { display: block; }
+    .review-item {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--bad);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      background: #fff9f9;
+      font-size: 14px;
+    }
+    .review-item .ans-ok { color: var(--ok); font-weight: 700; }
+    .review-item .ans-bad { color: var(--bad); text-decoration: line-through; }
+
+    /* STUDY MODE */
+    .study-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .study-search {
+      flex: 1;
+      min-width: 200px;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .study-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 9px;
+      font-size: 14.5px;
+    }
+    .study-ans {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 10px;
+      border-radius: 8px;
+      background: var(--jade-soft);
+      color: var(--jade);
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 24px 18px; }
+      .q-card { padding: 20px 16px; }
+      .options-grid.tf-grid { grid-template-columns: 1fr 1fr; }
+      .start-panel { flex-direction: column; align-items: stretch; text-align: center; }
     }
   </style>
 </head>
 <body>
-  <header>
+  <header class="site-header">
     <div class="header-inner">
-      <a class="back-link" href="index.html">← မူလစာမျက်နှာ</a>
-      <h1>တစ်မှတ်တန်များ</h1>
+      <a class="back-link" href="index.html">← ပင်မမီနူးသို့</a>
+      <span class="brand">တစ်မှတ်တန် Quiz Game</span>
+      <button class="mode-switch-btn" id="studyToggleBtn" type="button">📖 အဖြေမှတ်စုကြည့်ရန်</button>
     </div>
   </header>
 
   <main>
-    <!-- တစ်မှတ်တန်များ အကြောင်းအရာကို ဤနေရာတွင် ထပ်မံထည့်သွင်းနိုင်ပါသည်။ -->
+    <!-- LOBBY VIEW -->
+    <section class="view active" id="lobbyView">
+      <div class="hero">
+        <span class="hero-badge">ဒွါဒသမတန်း မြန်မာစာ · ဓမ္မဓိဋ္ဌာန် Quiz Game</span>
+        <h1>တစ်မှတ်တန် မေးခွန်းများ လေ့ကျင့်ကစားရန်</h1>
+        <p>
+          အပြောသင်ခန်းစာ၊ အဖတ်အရွတ်သင်ခန်းစာ (စကားပြေ · ကဗျာ · ရေသည်ပြဇာတ်) နှင့် အရေးသင်ခန်းစာတို့မှ
+          မှား/မှန်၊ ကွက်လပ်ဖြည့်နှင့် အဖြေမှန်ရွေး မေးခွန်းစစ်စစ်များကို ဂိမ်းပုံစံဖြင့် လေ့ကျင့်နိုင်ပါသည်။
+        </p>
+        <div class="hero-stats">
+          <div class="hstat"><strong id="statTotal">0</strong><span>စုစုပေါင်း မေးခွန်း</span></div>
+          <div class="hstat"><strong id="statSpeaking">0</strong><span>အပြောသင်ခန်းစာ</span></div>
+          <div class="hstat"><strong id="statReading">0</strong><span>အဖတ်အရွတ် (၃ မျိုး)</span></div>
+          <div class="hstat"><strong id="statWriting">0</strong><span>အရေးသင်ခန်းစာ</span></div>
+        </div>
+      </div>
+
+      <div class="step-label"><span class="step-num">၁</span> သင်ခန်းစာအပိုင်း ရွေးချယ်ပါ</div>
+      <div class="part-grid">
+        <button class="part-card selected" type="button" data-part="speaking">
+          <span class="part-badge">အပိုင်း (၁)</span>
+          <h3>အပြောသင်ခန်းစာ</h3>
+          <p>အသံအနိမ့်အမြင့်၊ စကားပြောနှုန်း၊ ကိုယ်ဟန်အမူအရာနှင့် လီချီလမ်းညွှန် ၆ ရပ်</p>
+          <div class="best-score" id="best-speaking"></div>
+        </button>
+
+        <button class="part-card" type="button" data-part="reading">
+          <span class="part-badge">အပိုင်း (၂)</span>
+          <h3>အဖတ်အရွတ်သင်ခန်းစာ</h3>
+          <p>စကားပြေ (၈ ပုဒ်)၊ ကဗျာ (၈ ပုဒ်) နှင့် ရေသည်ပြဇာတ်တို့ကို ရော၍ဖြစ်စေ၊ ခွဲ၍ဖြစ်စေ ဖြေနိုင်သည်။</p>
+          <div class="best-score" id="best-reading"></div>
+        </button>
+
+        <button class="part-card" type="button" data-part="writing">
+          <span class="part-badge">အပိုင်း (၃)</span>
+          <h3>အရေးသင်ခန်းစာ</h3>
+          <p>အကြောင်းအရာရွေးချယ်မှု၊ စီစဉ်ဖွဲ့စည်းမှု၊ ရေးဟန်သွင်ပြင် ၃ ရပ်နှင့် လက္ခဏာ ၆ ရပ်</p>
+          <div class="best-score" id="best-writing"></div>
+        </button>
+      </div>
+
+      <div class="sub-wrap" id="readingSubWrap">
+        <div style="font-size:13px; font-weight:700; color:var(--crimson); margin-bottom:4px;">အဖတ်အရွတ် ခေါင်းစဉ်ခွဲ ရွေးချယ်ပါ</div>
+        <div class="pill-row">
+          <button class="pill-btn active" type="button" data-sub="all">အားလုံး ရောမွှေ</button>
+          <button class="pill-btn" type="button" data-sub="prose">စကားပြေ</button>
+          <button class="pill-btn" type="button" data-sub="poetry">ကဗျာ</button>
+          <button class="pill-btn" type="button" data-sub="drama">ရေသည်ပြဇာတ်</button>
+        </div>
+      </div>
+
+      <div class="step-label"><span class="step-num">၂</span> မေးခွန်းအမျိုးအစား ရွေးချယ်ပါ</div>
+      <div class="pill-row" id="typeRow">
+        <button class="pill-btn active" type="button" data-type="all">အားလုံး ရောမွှေ</button>
+        <button class="pill-btn" type="button" data-type="tf">မှား / မှန်</button>
+        <button class="pill-btn" type="button" data-type="fill">ကွက်လပ်ဖြည့်</button>
+        <button class="pill-btn" type="button" data-type="mcq">အဖြေမှန်ရွေး</button>
+      </div>
+
+      <div class="step-label"><span class="step-num">၃</span> ဖြေဆိုမည့် ပုဒ်ရေ ရွေးချယ်ပါ</div>
+      <div class="pill-row" id="countRow">
+        <button class="pill-btn active" type="button" data-count="10">၁၀ ပုဒ်</button>
+        <button class="pill-btn" type="button" data-count="20">၂၀ ပုဒ်</button>
+        <button class="pill-btn" type="button" data-count="999">အားလုံး</button>
+      </div>
+
+      <div class="start-panel">
+        <div class="start-info">
+          <strong id="selectionSummary">အပြောသင်ခန်းစာ · အားလုံး ရောမွှေ</strong>
+          <span id="availableCount">ရနိုင်သော မေးခွန်း 0 ပုဒ်</span>
+        </div>
+        <button class="start-btn" id="startBtn" type="button">Quiz စတင်မည် →</button>
+      </div>
+    </section>
+
+    <!-- QUIZ STAGE VIEW -->
+    <section class="view" id="quizView">
+      <div class="quiz-hud">
+        <span class="hud-chip" id="hudProgress">၁ / ၁၀</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="hud-chip streak" id="hudStreak">🔥 0</span>
+          <span class="hud-chip score" id="hudScore">ရမှတ်: 0</span>
+        </div>
+      </div>
+
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="q-card">
+        <div class="q-meta">
+          <span class="meta-tag" id="metaPart"></span>
+          <span class="meta-tag" id="metaType"></span>
+        </div>
+        <div class="q-text" id="qText"></div>
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <div class="feedback-box" id="feedbackBox">
+          <span id="feedbackText"></span>
+          <button class="next-btn" id="nextBtn" type="button">နောက်တစ်ပုဒ် →</button>
+        </div>
+      </div>
+
+      <div class="quit-row">
+        <button class="link-btn" id="quitBtn" type="button">← ရွေးချယ်မှုစာမျက်နှာသို့ ပြန်သွားရန်</button>
+        <span style="font-size:12.5px; color:var(--muted);">ဖြေပြီးတိုင်း အဖြေမှန်ကို ချက်ချင်းပြပေးပါသည်</span>
+      </div>
+    </section>
+
+    <!-- RESULT VIEW -->
+    <section class="view" id="resultView">
+      <div class="result-card">
+        <div class="score-ring">
+          <strong id="resPercent">0%</strong>
+          <span id="resFraction">0/0</span>
+        </div>
+        <h2 id="resTitle">ကောင်းမွန်ပါတယ်!</h2>
+        <p id="resSub" style="color:var(--muted); font-size:14.5px;"></p>
+
+        <div class="result-stats">
+          <div class="rstat" id="resCorrect">မှန်: 0</div>
+          <div class="rstat" id="resWrong">မှား: 0</div>
+          <div class="rstat" id="resStreak">အများဆုံး ဆက်တိုက်မှန်: 0</div>
+        </div>
+
+        <div class="result-actions">
+          <button class="start-btn" id="retryAllBtn" type="button">ပြန်ကစားမည်</button>
+          <button class="btn-secondary" id="retryWrongBtn" type="button">မှားခဲ့တာတွေ ပြန်ဖြေမည်</button>
+          <button class="btn-secondary" id="toggleReviewBtn" type="button">အမှားများ ပြန်ကြည့်မည်</button>
+          <button class="btn-secondary" id="backLobbyBtn" type="button">ပင်မရွေးချယ်မှုသို့</button>
+        </div>
+
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </section>
+
+    <!-- STUDY SHEET VIEW -->
+    <section class="view" id="studyView">
+      <div class="study-controls">
+        <select class="study-search" id="studyPartFilter" style="max-width:210px;">
+          <option value="all">အားလုံး (အပြော·အဖတ်·အရေး)</option>
+          <option value="speaking">အပြောသင်ခန်းစာ</option>
+          <option value="prose">အဖတ် — စကားပြေ</option>
+          <option value="poetry">အဖတ် — ကဗျာ</option>
+          <option value="drama">အဖတ် — ရေသည်ပြဇာတ်</option>
+          <option value="writing">အရေးသင်ခန်းစာ</option>
+        </select>
+        <select class="study-search" id="studyTypeFilter" style="max-width:170px;">
+          <option value="all">ပုံစံအားလုံး</option>
+          <option value="tf">မှား / မှန်</option>
+          <option value="fill">ကွက်လပ်ဖြည့်</option>
+          <option value="mcq">အဖြေမှန်ရွေး</option>
+        </select>
+        <input class="study-search" id="studySearch" type="search" placeholder="မေးခွန်း သို့မဟုတ် အဖြေ ရှာရန်..." />
+      </div>
+      <div id="studyCount" style="font-size:13px; color:var(--muted); margin-bottom:10px;"></div>
+      <div id="studyList"></div>
+    </section>
   </main>
+
+  <script>
+    const BANK = [{"part":"speaking","sub":"speaking","type":"tf","q":"မည်သည့်ဘာသာစကားမဆို အသံအနိမ့်အမြင့်သည် အတိမ်းအစောင်းမခံနိုင်သော သဘောတရားတစ်ရပ်ဖြစ်သည်။","a":"မှန်"},{"part":"speaking","sub":"speaking","type":"tf","q":"အမျိုးသမီးများတွင် အမျိုးသားများထက် ရှည်သောအသံကြိုးရှိသည်။","a":"မှား"},{"part":"speaking","sub":"speaking","type":"tf","q":"စကားကို ထိထိရောက်ရောက် ပြောဆိုနိုင်ရန်အတွက် မရှိမဖြစ်လိုအပ်သော အချက်နှစ်ချက်ရှိသည်။","a":"မှား"},{"part":"speaking","sub":"speaking","type":"tf","q":"သင်၏အပြောအဆိုကို ဟန်အမူအရာထည့်၍ မပြောသင့်ပါ။","a":"မှား"},{"part":"speaking","sub":"speaking","type":"tf","q":"အတ္ထဗေဒပညာရှင် လီချီသည် ပြောသူနာသူတို့ အပြန်အလှန်ပြောဆိုရာတွင်ကျင့်သုံးရန် ယဉ်ကျေးချေငံမှုလမ်းညွှန် ငါးရပ်ကို ဖော်ထုတ်ပြသည်။","a":"မှား"},{"part":"speaking","sub":"speaking","type":"fill","q":"မည်သည့်ဘာသာစကားမဆို _____ သည် အတိမ်းအစောင်းမခံနိုင်သော သဘောတရားတစ်ရပ် ဖြစ်သည်။","a":"အသံအနိမ့်အမြင့်"},{"part":"speaking","sub":"speaking","type":"fill","q":"အသံအနိမ့်အမြင့်သည် _____ နှင့် ဝါကျတစ်ခုလုံးတွင်ပါ ထင်ရှားပေါ်လွင်နေတတ်သည်။","a":"စကားလုံးတစ်လုံးချင်း"},{"part":"speaking","sub":"speaking","type":"fill","q":"အမျိုးသားများတွင် အမျိုးသမီးများနှင့် ကလေးများထက် ပိုမိုရှည်လျားသော _____ ရှိပါသည်။","a":"အသံကြိုး"},{"part":"speaking","sub":"speaking","type":"fill","q":"စကားပြောနှုန်းကို တိုင်းတာရာတွင် _____ ပြောသော စကားလုံးအရေအတွက်ဖြင့် တိုင်းတာရပါသည်။","a":"တစ်မိနစ်အတွင်း"},{"part":"speaking","sub":"speaking","type":"fill","q":"ရေဒီယိုအသံလွှင့်ချက် သို့မဟုတ် အင်တာနက်အသံလွှင့်ချက်အတွက်ဆိုလျှင် တစ်မိနစ်အတွင်းပြောသော စကားလုံးအရေအတွက် _____ နှုန်းဖြင့် ရွတ်ဖတ်ပြောဆိုရပါသည်။","a":"၁၅၀-၁၆၀"},{"part":"speaking","sub":"speaking","type":"fill","q":"မိမိ၏ လေယူလေသိမ်းက ထူးခြားနေလျှင် _____ ကို သတိပြုရပါမည်။","a":"စကားပြောနှုန်း"},{"part":"speaking","sub":"speaking","type":"fill","q":"စကားကို ထိထိရောက်ရောက်ပြောဆိုနိုင်ရန်အတွက် မရှိမဖြစ်လိုအပ်သော အချက် _____ ရှိသည်။","a":"သုံးချက်"},{"part":"speaking","sub":"speaking","type":"fill","q":"ထိထိရောက်ရောက်ပြောဆိုနိုင်ရန် လိုအပ်သောအချက်သုံးချက်မှာ စကားအသုံးအနှုန်း၊ _____ နှင့် ကိုယ်ဟန်အမူအရာတို့ဖြစ်သည်။","a":"အသံအနိမ့်အမြင့်"},{"part":"speaking","sub":"speaking","type":"fill","q":"စကားလုံးများကို ကောက်ယူအသုံးပြုရာတွင် _____ ရှိပါသည်။","a":"စဉ်းစားစရာများ"},{"part":"speaking","sub":"speaking","type":"fill","q":"စကားလုံးရိုးရိုးဖြင့်ပြောခြင်းသည် _____ ထက် ပိုမိုနားလည်နိုင်ပါလိမ့်မည်။","a":"တင်စားသောစကားလုံးများ"},{"part":"speaking","sub":"speaking","type":"fill","q":"စကားပြောနှုန်း _____ သည်လည်း နားလည်မှုကို အကျိုးသက်ရောက်စေပါသည်။","a":"အနှေးအမြန်"},{"part":"speaking","sub":"speaking","type":"fill","q":"အသံအနေအထားနှင့် _____ သည်လည်း အရေးကြီးပါသည်။","a":"အသံပီသမှု"},{"part":"speaking","sub":"speaking","type":"fill","q":"အသံ _____ မှုသည် နားလည်လွယ်စေပါသည်။","a":"ကြည်လင်ပီသ"},{"part":"speaking","sub":"speaking","type":"fill","q":"အသံပြောင်းလဲပြောဆိုမှုသည် သင်၏ _____ ကို ပိုမိုစိတ်ဝင်စားစေပါသည်။","a":"ဆိုလိုရင်း"},{"part":"speaking","sub":"speaking","type":"fill","q":"အသံအားကို များများသုံးလိုလျှင် _____ ကို အသုံးပြုသင့်ပါသည်။","a":"အသက်ရှူသံပြင်းပြင်း"},{"part":"speaking","sub":"speaking","type":"fill","q":"အဆိုတော်များသည် အသံကျယ်လိုလျှင် _____ ကို အသုံးမပြုဘဲ ရင်ဝမ်းခြား ကြွက်သားအင်အားကို အသုံးပြုပါသည်။","a":"လည်မျို"},{"part":"speaking","sub":"speaking","type":"fill","q":"သင်၏ပါးစပ်သည် _____ နေပါက အသံသည်လည်း လွတ်လွတ်လပ်လပ် ထွက်ပေါ်မလာနိုင်တော့ပေ။","a":"ကျဉ်းမြောင်းပိတ်ဆို့"},{"part":"speaking","sub":"speaking","type":"fill","q":"သင်၏အပြောအဆိုကို _____ ထည့်၍ ပြောဆိုနိုင်ပါသည်။","a":"ဟန်တစ်မျိုးမျိုး"},{"part":"speaking","sub":"speaking","type":"fill","q":"စကားပြောတော့မည်ဆိုလျှင် သင် ပထမဆုံးပြုရမည့်အလုပ်မှာ စကားပြောနှုန်းကို _____ ထားရန်ဖြစ်သည်။","a":"သတ်မှတ်ချိန်ကိုက်"},{"part":"speaking","sub":"speaking","type":"fill","q":"အသံအနိမ့်အမြင့် အတက်အကျပြောင်းလဲမှုသည်လည်း အသုံးဝင်သော _____ ကို ဖြစ်ပေါ်စေပါသည်။","a":"ဟန်ကွဲမှု"},{"part":"speaking","sub":"speaking","type":"fill","q":"အသံအနိမ့်အမြင့် အတက်အကျသည် _____ နှင့် အနိမ့်ဆုံးအသံကို ခွဲခြားပေးနိုင်ပါသည်။","a":"အမြင့်ဆုံးအသံ"},{"part":"speaking","sub":"speaking","type":"fill","q":"ကမ္ဘာပေါ်ရှိ လူသားတိုင်းတွင် မိမိ၏ _____ ရှိနေတတ်သည်။","a":"မွေးရပ်ဒေသသံ"},{"part":"speaking","sub":"speaking","type":"fill","q":"ပရိသတ်အများကို ပြောဆိုနေပါက သင်သည် _____ ကို သတိပြုရပါလိမ့်မည်။","a":"လေသံ"},{"part":"speaking","sub":"speaking","type":"fill","q":"ထိထိရောက်ရောက် ပြောဆိုခြင်းဆိုသည်မှာ _____ ပြောဆိုဆက်သွယ်နိုင်ခြင်းကိုသာ ဆိုလိုပါသည်။","a":"ရှင်းလင်းပီသစွာ"},{"part":"speaking","sub":"speaking","type":"fill","q":"နှုတ်အမူအရာမဟုတ်သည့် မျက်နှာပေးနှင့် _____ တို့သည်လည်း လူအချင်းချင်း ဆက်သွယ်မှုတွင် အရေးပါပါသည်။","a":"ကိုယ်ဟန်အမူအရာ"},{"part":"speaking","sub":"speaking","type":"fill","q":"စကားပြော အလွန်ကောင်းသူဟူ၍ _____ ကိုသာ ခံရသည်။","a":"ချီးမွမ်းခြင်း"},{"part":"speaking","sub":"speaking","type":"fill","q":"လူတစ်ဦးပြောသော စကားများကို စိတ်ပါလက်ပါနားထောင်ခြင်းသည် ထိုသူအား _____ တစ်ရပ် ဖြစ်လေသည်။","a":"အကောင်းဆုံးချီးကျူးခြင်း"},{"part":"speaking","sub":"speaking","type":"fill","q":"အတ္ထဗေဒပညာရှင် လီချီသည် ပြောသူနာသူတို့ အပြန်အလှန်ပြောဆိုရာတွင် ကျင့်သုံးရန် ယဉ်ကျေးချေငံမှုလမ်းညွှန် _____ ကို ဖော်ထုတ်ပြသည်။","a":"ခြောက်ရပ်"},{"part":"speaking","sub":"speaking","type":"fill","q":"သွင်ပြင်လက္ခဏာတစ်ရပ်မှာ _____ ကို ရွေးချယ်ခွင့်ပေးခြင်း ဖြစ်သည်။","a":"နာသူ"},{"part":"speaking","sub":"speaking","type":"fill","q":"နားသူကို ဝန်ပိမည့်ကိစ္စမျိုး ပြောမည်ဆိုလျှင် _____ ၍ ပြောပါ။","a":"သွယ်ဝိုက်"},{"part":"speaking","sub":"speaking","type":"fill","q":"ရက်ရောမှုလမ်းညွှန်က _____ ကို အခြေပြုသည်။","a":"မိမိကိုယ်ကို"},{"part":"speaking","sub":"speaking","type":"fill","q":"တစ်ဖက်လူ၏ _____ ကို ဖော်ထုတ်သည့်အဖြစ်မျိုး များနိုင်သမျှများအောင် အစွမ်းကုန်မြှင့် ပြောပါ။","a":"အားသာချက်၊ ကောင်းကွက်"},{"part":"speaking","sub":"speaking","type":"fill","q":"အသိအမှတ်ပြုလမ်းညွှန်က _____ ကို အခြေပြုသည်။","a":"တစ်ဖက်လူ"},{"part":"speaking","sub":"speaking","type":"fill","q":"မြန်မာ့ရိုးရာယဉ်ကျေးမှုနှင့်အညီ မိမိကိုယ်ကိုနှိမ့်ချပြောဆိုသည့် _____ ကို ဖော်ညွှန်းသော လမ်းညွှန်ဖြစ်သည်။","a":"နိဝါတ တရား"},{"part":"speaking","sub":"speaking","type":"fill","q":"မိမိနှင့် တစ်ဖက်လူတို့ကြားတွင် _____ ပွားများနိုင်သည့်အဖြစ်မျိုး များနိုင်သမျှများအောင် အစွမ်းကုန်မြှင့် ပြောပါ။","a":"စာနာ နားလည်မှု"},{"part":"speaking","sub":"speaking","type":"fill","q":"အတ္ထဗေဒပညာရှင် _____ ဖော်ထုတ်ပြသော ယဉ်ကျေးချေငံမှု လမ်းညွှန်များကိုအခြေပြု၍ အခြားပညာရှင်များက ဆွေးနွေးကြပါသည်။","a":"လီချီ"},{"part":"speaking","sub":"speaking","type":"mcq","q":"စကားပြောနှုန်းကို တိုင်းတာရာတွင် _____ အတွင်း ပြောသောစကားလုံးအရေအတွက်ဖြင့် တိုင်းတာရပါသည်။","opts":["တစ်မိနစ်","နှစ်မိနစ်","သုံးမိနစ်"],"a":"တစ်မိနစ်"},{"part":"speaking","sub":"speaking","type":"mcq","q":"အနှေးနှုန်းဆိုသည်မှာ တစ်မိနစ်အတွင်းပြောဆိုသော စကားလုံးအရေအတွက် _____ အောက် နိမ့်ကျသော စကားပြောနှုန်းများ ဖြစ်ပါသည်။","opts":["၁၃၀","၁၂၀","၁၁၀"],"a":"၁၁၀"},{"part":"speaking","sub":"speaking","type":"mcq","q":"သင်၏ အပြောအဆိုကို _____ ထည့်၍ ပြောဆိုနိုင်ပါသည်။","opts":["ဟန်အမျိုးမျိုး","ဟန်တစ်မျိုးမျိုး","ဟန်နှစ်မျိုး"],"a":"ဟန်တစ်မျိုးမျိုး"},{"part":"speaking","sub":"speaking","type":"mcq","q":"အတ္ထဗေဒပညာရှင် လီချီသည် ပြောသူ နာသူတို့ အပြန်အလှန်ပြောဆိုရာတွင်ကျင့်သုံးရန် ယဉ်ကျေးချေငံမှု လမ်းညွှန် _____ ကို ဖော်ထုတ်ပြသည်။","opts":["ငါးရပ်","ခြောက်ရပ်","လေးရပ်"],"a":"ခြောက်ရပ်"},{"part":"speaking","sub":"speaking","type":"mcq","q":"အတ္ထဗေဒပညာရှင်အမည်မှာ _____ ဖြစ်သည်။","opts":["လောရင့်","လီချီ","ဟိုမာ"],"a":"လီချီ"},{"part":"reading","sub":"prose","type":"tf","q":"ညောင်ရမ်းကြီးသမီး စကားပြေသည် ပုဂံခေတ်လယ်တွင် ရေးထိုးခဲ့သော ကျောက်စာဖြစ်သည်။","a":"မှား"},{"part":"reading","sub":"prose","type":"tf","q":"သစ္စာနှင့်ပညာ စကားပြေကို ရှင်မဟာရဋ္ဌသာရ ရေးသော ပါရာယနဝတ္ထုမှ ကောက်နုတ်သည်။","a":"မှား"},{"part":"reading","sub":"prose","type":"tf","q":"ရှင်မဟာသီလဝံသကို တောင်တွင်းကြီးမြို့နယ် မြို့လုလင်ရွာ၌ ဖွားမြင်သည်။","a":"မှန်"},{"part":"reading","sub":"prose","type":"tf","q":"ရှင်မဟာသီလဝံသ၏ ငယ်မည်မှာ မောင်ဖြူ ဖြစ်သည်။","a":"မှား"},{"part":"reading","sub":"prose","type":"tf","q":"ရှင်မဟာသီလဝံသသည် ရှင်မဟာရဋ္ဌသာရနှင့် ခေတ်ပြိုင်စာဆိုဖြစ်သည်။","a":"မှန်"},{"part":"reading","sub":"prose","type":"tf","q":"ခေတ်စကားပြေကို ပီမိုးနင်း ရေးသည်။","a":"မှား"},{"part":"reading","sub":"prose","type":"tf","q":"ဦးစိန်တင်သည် မောင်လှအေး အမည်ဖြင့် စာပေဆိုင်ရာဆောင်းပါးများ ရေးခဲ့သည်။","a":"မှန်"},{"part":"reading","sub":"prose","type":"tf","q":"မလုပ်မစားဝတ္ထုတိုသည် သိပ္ပံမောင်ဝ၏ ဝတ္ထုတိုတစ်ပုဒ်ဖြစ်သည်။","a":"မှား"},{"part":"reading","sub":"prose","type":"tf","q":"ပီမိုးနင်း၏ ငယ်မည်မှာ မောင်မိုးနင်း ဖြစ်သည်။","a":"မှန်"},{"part":"reading","sub":"prose","type":"tf","q":"ပီမိုးနင်းသည် စာစုံရေးခဲ့သူဖြစ်သည်။","a":"မှန်"},{"part":"reading","sub":"prose","type":"tf","q":"သိပ္ပံမောင်ဝသည် ပထမဆုံးမြန်မာရုပ်ရှင် ‘မေတ္တာနှင့်သူရာ’ ၏ ပထမဆုံးဇာတ်ညွှန်းကို ရေးခဲ့သည်။","a":"မှား"},{"part":"reading","sub":"prose","type":"tf","q":"တင်မောင်မြင့်သည် ပါဠိဘာသာတွင် အမှတ်အများဆုံးရသည်။","a":"မှန်"},{"part":"reading","sub":"prose","type":"tf","q":"ဦးစိန်တင်သည် ပထမဆုံးမြန်မာဂုဏ်ထူးဘွဲ့ ရသူဖြစ်သည်။","a":"မှန်"},{"part":"reading","sub":"prose","type":"tf","q":"ဒဂုန်ဦးစန်းငွေသည် ၁၉၃၇ ခုနှစ်တွင် ဒဂုန်မဂ္ဂဇင်းအယ်ဒီတာချုပ် လုပ်ခဲ့သည်။","a":"မှန်"},{"part":"reading","sub":"prose","type":"tf","q":"ယနေ့ မြန်မာစာပေသမိုင်းတွင် သုံးစွဲနေသည့် ‘ခေတ်စမ်းစာပေ’ ဟူသော ဝေါဟာရသည် သိပ္ပံမောင်ဝ တီထွင်အသုံးပြုခဲ့သော ဝေါဟာရဖြစ်သည်။","a":"မှား"},{"part":"reading","sub":"prose","type":"tf","q":"မောင်ခင်မင် (ဓနုဖြူ) သည် တက္ကသိုလ်ဝင်တန်းစာမေးပွဲ (၁၉၅၉) တွင် မြန်မာတစ်ပြည်လုံး၌ မြန်မာစာ အမှတ်အများဆုံး ရသည်။","a":"မှန်"},{"part":"reading","sub":"prose","type":"tf","q":"မောင်ခင်မင် (ဓနုဖြူ) သည် ဂျပန်နိုင်ငံ အိုဆာကာနိုင်ငံခြားဘာသာသင်တက္ကသိုလ်သို့ ဧည့်ပါမောက္ခအဖြစ် သွားရောက်တာဝန်ထမ်းဆောင်ခဲ့သည်။","a":"မှန်"},{"part":"reading","sub":"prose","type":"tf","q":"မောင်ခင်မင် (ဓနုဖြူ) သည် ၁၉၇၉ တွင် စကားပြေသဘောတရား စကားပြေအတတ်ပညာစာအုပ်ကို ပထမဆုံးပြုစုခဲ့သည်။","a":"မှန်"},{"part":"reading","sub":"prose","type":"tf","q":"မောင်ခင်မင် (ဓနုဖြူ) သည် တစ်သက်တာစာပေဆု (၃) ဆု ရခဲ့သည်။","a":"မှန်"},{"part":"reading","sub":"prose","type":"tf","q":"ဘဝနှင့်ပတ်သက်သော စစ်မှန်သည့်ခံယူချက် (၆) ချက် ရှိသည်။","a":"မှား"},{"part":"reading","sub":"prose","type":"fill","q":"ညောင်ရမ်းကြီးသမီးစကားပြေသည် _____ တွင် ရေးထိုးခဲ့သော ကျောက်စာစကားပြေဖြစ်သည်။","a":"ပုဂံခေတ်နှောင်း"},{"part":"reading","sub":"prose","type":"fill","q":"ကျောက်စာရေးထိုးသူအလှူရှင်မှာ နရပတိစည်သူမင်း၏ သားတော် _____ ၏ ဇနီး ညောင်ရမ်းကြီး၏သမီးဖြစ်သည်။","a":"ကင်္ကသူ"},{"part":"reading","sub":"prose","type":"fill","q":"သစ္စာနှင့်ပညာ စကားပြေကို ရှင်မဟာသီလဝံသ ရေးသော _____ မှ ကောက်နုတ်သည်။","a":"ပါရာယနဝတ္ထု"},{"part":"reading","sub":"prose","type":"fill","q":"အင်းဝဘုရင်မင်းခေါင်က ကြည်ညို၍ _____ ကျောင်းကို ဆောက်လုပ်လှူဒါန်းကိုးကွယ်သည်။","a":"ရတနာဗိမာန်"},{"part":"reading","sub":"prose","type":"fill","q":"ခေတ်စကားပြေကို _____ ရေးသားသည်။","a":"သိပ္ပံမောင်ဝ/တင်မောင်မြင့်"},{"part":"reading","sub":"prose","type":"fill","q":"သိပ္ပံမောင်ဝ၏ အမည်ရင်းမှာ _____ ဖြစ်သည်။","a":"ဦးစိန်တင်"},{"part":"reading","sub":"prose","type":"fill","q":"မလုပ်မစားဝတ္ထုတိုသည် _____ ၏ ဝတ္ထုတိုတစ်ပုဒ်ဖြစ်သည်။","a":"ပီမိုးနင်း"},{"part":"reading","sub":"prose","type":"fill","q":"ပီမိုးနင်းသည် ၁၉၁၉ ခုနှစ်က ရိုက်ကူးခဲ့သော ပထမဆုံးမြန်မာရုပ်ရှင် _____ ၏ ပထမဆုံးဇာတ်ညွှန်းကို ရေးခဲ့သည်။","a":"မေတ္တာနှင့်သူရာ"},{"part":"reading","sub":"prose","type":"fill","q":"ဦးဖေမောင်တင် အတ္ထုပ္ပတ္တိသည် မင်းယုဝေ၏ _____ စာအုပ်မှ ရွေးချယ်ချက်ဖြစ်သည်။","a":"ပထမမြန်မာများ"},{"part":"reading","sub":"prose","type":"fill","q":"စာတော်ပြန်ဝန်ထောက် _____ သည် ထင်ရှားသော အင်္ဂလိပ်-မြန်မာ အဘိဓာန်ကို ပြုစုခဲ့သည်။","a":"ဦးထွန်းငြိမ်း"},{"part":"reading","sub":"prose","type":"fill","q":"ယနေ့ မြန်မာစာပေသမိုင်းတွင် သုံးစွဲနေသည့် _____ ဟူသော ဝေါဟာရသည် ဆရာကြီး တီထွင်အသုံးပြုခဲ့သော ဝေါဟာရဖြစ်သည်။","a":"ခေတ်စမ်းစာပေ"},{"part":"reading","sub":"prose","type":"fill","q":"ဆရာကြီး ဦးဖေမောင်တင်သည် _____ ကို ပြုစု၏။","a":"မြန်မာစာပေသမိုင်း"},{"part":"reading","sub":"prose","type":"fill","q":"အဖြူနှင့်အနက်စာတမ်းသည် မောင်ခင်မင် (ဓနုဖြူ) ၏ _____ ရသစာတမ်းများစာအုပ်မှ ရွေးချယ်ချက်ဖြစ်သည်။","a":"မောင်ရုပ်ဆိုးနှင့် မယ်မဒ္ဒီ"},{"part":"reading","sub":"prose","type":"fill","q":"‘စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း’ ဆောင်းပါးသည် ဒေါက်တာကျော်စိန်၏ _____ စာအုပ်မှ ကောက်နုတ်ထားသည်။","a":"သင့်ဘဝအတွက်တာ အသုံးချစိတ်ပညာ"},{"part":"reading","sub":"prose","type":"fill","q":"ဆယ်ကျော်သက်အရွယ်ကား _____ အချိန်ဟုဆိုနိုင်၏။","a":"အတ္တစွဲအကြီးဆုံး"},{"part":"reading","sub":"prose","type":"mcq","q":"ညောင်ရမ်းကြီးသမီးစကားပြေသည် _____ ပိုင်းတွင် ရေးထိုးခဲ့သော ကျောက်စာဖြစ်သည်။","opts":["ပုဂံခေတ်ဦး","ပုဂံခေတ်လယ်","ပုဂံခေတ်နှောင်း"],"a":"ပုဂံခေတ်နှောင်း"},{"part":"reading","sub":"prose","type":"mcq","q":"ကျောက်စာရေးထိုးသူ အလှူရှင်မှာ နရပတိစည်သူမင်း၏ သားတော် _____ ၏ ဇနီး ညောင်ရမ်းကြီး၏သမီးဖြစ်သည်။","opts":["ပျံချီ","ကင်္ကသူ","နန်းတောင်းများ"],"a":"ကင်္ကသူ"},{"part":"reading","sub":"prose","type":"mcq","q":"သစ္စာနှင့်ပညာ စကားပြေကို _____ ရေးသော ပါရာယနဝတ္ထုမှ ကောက်နုတ်သည်။","opts":["ရှင်အုန်းညို","ရှင်မဟာသီလဝံသ","ရှင်ပညာ"],"a":"ရှင်မဟာသီလဝံသ"},{"part":"reading","sub":"prose","type":"mcq","q":"ရှင်မဟာသီလဝံသ၏ ငယ်မည်မှာ _____ ဖြစ်သည်။","opts":["မောင်စို","မောင်ညို","မောင်ပျို"],"a":"မောင်ညို"},{"part":"reading","sub":"prose","type":"mcq","q":"ဆရာတော် ရှင်မဟာသီလဝံသသည် _____ နှင့်ခေတ်ပြိုင် စာဆိုဖက်ဖြစ်သည်။","opts":["ရှင်အုန်းညို","ရှင်မဟာရဋ္ဌသာရ","ရှင်ခေမာ"],"a":"ရှင်မဟာရဋ္ဌသာရ"},{"part":"reading","sub":"prose","type":"mcq","q":"_____ ရသေ့ကား သစ္စာစကားဖြင့် မြွေဆိပ်ကိုကု၍ တကာသားငယ်ကို အသက်ရှင်စေ၏။","opts":["ကပ္ပိလရသေ့","ကဏှဒီပါယန","ဒေဝီလ"],"a":"ကဏှဒီပါယန"},{"part":"reading","sub":"prose","type":"mcq","q":"တင်မောင်မြင့်၏ အမည်ရင်းမှာ _____ ဖြစ်သည်။","opts":["ဦးအောင်ဘ","ဦးမြစိန်","ဦးစိန်တင်"],"a":"ဦးစိန်တင်"},{"part":"reading","sub":"prose","type":"mcq","q":"ဦးစိန်တင်သည် မုပွန်ရပ် ဆရာ _____ ကျောင်းတွင် စတင်ပညာသင်ကြားခဲ့သည်။","opts":["ဦးခင်မြ","ဦးချစ်လှ","ဦးအောင်လှ"],"a":"ဦးချစ်လှ"},{"part":"reading","sub":"prose","type":"mcq","q":"ဦးစိန်တင်သည် ကောလိပ်သိပ္ပံကျောင်းတွင် ပညာသင်ကြားစဉ်က _____ ဘာသာတွင် အမှတ်အများဆုံးရခဲ့သည်။","opts":["မြန်မာစာ","အင်္ဂလိပ်စာ","ပါဠိ"],"a":"ပါဠိ"},{"part":"reading","sub":"prose","type":"mcq","q":"မလုပ်မစားဝတ္ထုတိုသည် _____ ၏ ဝတ္ထုတိုတစ်ပုဒ်ဖြစ်သည်။","opts":["မင်းယုဝေ","တင်မောင်မြင့်","ပီမိုးနင်း"],"a":"ပီမိုးနင်း"},{"part":"reading","sub":"prose","type":"mcq","q":"ပီမိုးနင်းသည် ပညာအလင်းသတင်းစာ၌ _____ အမည်ဖြင့် ဆောင်းပါးများ ရေးခဲ့သည်။","opts":["လေပွေ","ပိုက်ဆံကြီး","လူမင်း"],"a":"ပိုက်ဆံကြီး"},{"part":"reading","sub":"prose","type":"mcq","q":"စာဘူးတောင်းဆောင်းပါးသည် _____ ၏ စာဘူးတောင်းစာအုပ်မှ ရွေးချယ်ချက်ဖြစ်သည်။","opts":["ဒဂုန်ရွှေမျှား","ဒဂုန်ဦးစန်းငွေ","ဒဂုန်ဆရာတင်"],"a":"ဒဂုန်ဦးစန်းငွေ"},{"part":"reading","sub":"prose","type":"mcq","q":"ဒဂုန်ဦးစန်းငွေသည် ၁၉၃၃ မှစ၍ ဒဂုန်မဂ္ဂဇင်းတွင် _____ အမည်ဖြင့် ကဗျာများစရေးခဲ့သည်။","opts":["ပေါက်ကျော်မောင်တင်","သီရိပစ္စယာစောအုံ","ဒဂုန်မောင်စံသူ"],"a":"ပေါက်ကျော်မောင်တင်"},{"part":"reading","sub":"prose","type":"mcq","q":"မင်းယုဝေ၏ အမည်ရင်းမှာ _____ ဖြစ်သည်။","opts":["ဦးတင်မောင်","ဦးဖေခင်","ဦးဝင်းမောင်"],"a":"ဦးဝင်းမောင်"},{"part":"reading","sub":"prose","type":"mcq","q":"‘ဆန်းလွင်စာပေဆု၊ ဓမ္မာစရိယ ဦးအေးနိုင်’ စာပေဆုများရခဲ့သူသည် _____ ဖြစ်သည်။","opts":["ဆရာတင်ရွှေ","မင်းယုဝေ","မောင်ခင်မင်"],"a":"မင်းယုဝေ"},{"part":"reading","sub":"prose","type":"mcq","q":"တစ်သက်တာစာပေဆု သုံးဆုရခဲ့သူသည် _____ ဖြစ်သည်။","opts":["ဒဂုန်ဦးစန်းငွေ","မောင်ခင်မင်","မင်းယုဝေ"],"a":"မင်းယုဝေ"},{"part":"reading","sub":"prose","type":"mcq","q":"မောင်ခင်မင် (ဓနုဖြူ) ၏အမည်ရင်းမှာ _____ ဖြစ်သည်။","opts":["ဦးမောင်အေး","ဦးကျော်စိန်","ဦးခင်အေး"],"a":"ဦးခင်အေး"},{"part":"reading","sub":"prose","type":"mcq","q":"၁၉၅၂ ခုနှစ် ရန်ကုန်တက္ကသိုလ်ဥပစာအထက်တန်းတွင် မြန်မာစာ အမှတ်အမြင့်ဆုံးရ၍ သာဒိုးအောင်ဆု ချီးမြှင့်ခံရသူသည် _____ ဖြစ်သည်။","opts":["မောင်ခင်မင်","ဒေါက်တာကျော်စိန်","သိပ္ပံမောင်ဝ"],"a":"ဒေါက်တာကျော်စိန်"},{"part":"reading","sub":"prose","type":"mcq","q":"ဒေါက်တာကျော်စိန်ကို ၁၉၃၂ ခုနှစ်တွင် _____ မြို့၌ မွေးဖွားသည်။","opts":["လက်ပံတန်းမြို့","ပဲခူးမြို့","ရန်ကုန်မြို့"],"a":"ပဲခူးမြို့"},{"part":"reading","sub":"prose","type":"mcq","q":"ဒေါက်တာကျော်စိန်သည် _____ တာဝန် ထမ်းဆောင်ခဲ့သည်။","opts":["မကွေးတက္ကသိုလ် ပါမောက္ခချုပ်","ရန်ကုန်တက္ကသိုလ် ပါမောက္ခချုပ်","မော်လမြိုင်တက္ကသိုလ် ပါမောက္ခချုပ်"],"a":"ရန်ကုန်တက္ကသိုလ် ပါမောက္ခချုပ်"},{"part":"reading","sub":"poetry","type":"tf","q":"နတ်ရှင်နောင်သည် ဟံသာဝတီ ဆင်ဖြူများရှင် မင်းတရားကြီး၏ သားတော်ဖြစ်သည်။","a":"မှား"},{"part":"reading","sub":"poetry","type":"tf","q":"နတ်ရှင်နောင်ကို သက္ကရာဇ် ၉၄၀ ပြည့်နှစ်တွင် ဖွားမြင်သည်။","a":"မှား"},{"part":"reading","sub":"poetry","type":"tf","q":"နတ်ရှင်နောင်ကို အိမ်ရှေ့မိဖုရားဖြစ်လေဖူးသော ဇင်းမယ်ဘုရင့်နှမတော် ရာဇဓာတုကလျာနှင့် စုံဖက်တော်မူသည်။","a":"မှန်"},{"part":"reading","sub":"poetry","type":"tf","q":"နတ်ရှင်နောင်၏ ကဗျာများထဲက အကောင်းဆုံးနှင့် အထင်ရှားဆုံးဟု ဆိုနိုင်သော ရတုသည် ‘ပေါ်နွေလလျှင်’ အချီ ရတု ဖြစ်သည်။","a":"မှန်"},{"part":"reading","sub":"poetry","type":"tf","q":"ဆရာကြီး ဦးချမ်းမြ (မန္တလေးတက္ကသိုလ်) ၏ ဖော်ထုတ်မှုကြောင့် အိုင်ချင်းကဗျာဆိုမှာ တောင်တွင်းရှင်ငြိမ်းမယ်ဖြစ်ကြောင်း သိရသည်။","a":"မှား"},{"part":"reading","sub":"poetry","type":"tf","q":"ဩဝါဒထူးပျို့သည် ညောင်ရမ်းခေတ်တွင် ရေးဖွဲ့ခဲ့သည်။","a":"မှား"},{"part":"reading","sub":"poetry","type":"tf","q":"စိန္တကျော်သူဦးဩသည် ‘ရွှေတောင်ရာကျော်’ ဘွဲ့ကို ၁၃ နှစ်သားအရွယ်တွင် ရခဲ့သည်။","a":"မှန်"},{"part":"reading","sub":"poetry","type":"tf","q":"ဦးဩသည် ‘ရွှေတောင်ရာကျော်၊ စိန္တကျော်သူ’ ဘွဲ့နှစ်ဘွဲ့ကို ရခဲ့သည်။","a":"မှန်"},{"part":"reading","sub":"poetry","type":"tf","q":"ဦးကျော်လှနှင့် အပြိုင်စာဆိုဖက်မှာ ဦးဉာဏ်ဆယ် ဖြစ်သည်။","a":"မှား"},{"part":"reading","sub":"poetry","type":"tf","q":"ဦးကျော်လှသည် အင်္ဂလိပ်အစိုးရကို ထိခိုက်ဖွဲ့ဆိုသဖြင့် အင်္ဂလိပ်အစိုးရ၏ ဖမ်းဆီးချုပ်နှောင်ခြင်း ခံခဲ့ရသည်။","a":"မှန်"},{"part":"reading","sub":"poetry","type":"tf","q":"သံချိုသည် ကြီးချိုးပုံစံ ဖြစ်သည်။","a":"မှား"},{"part":"reading","sub":"poetry","type":"tf","q":"သခင်ကိုယ်တော်မှိုင်း၏ ငယ်မည်မှာ မောင်ထွန်းဖြစ်သည်။","a":"မှား"},{"part":"reading","sub":"poetry","type":"tf","q":"ဆရာဇော်ဂျီသည် ပိတောက်ပန်းသံချိုကဗျာကို စတင်ရေးသားခဲ့သည်။","a":"မှန်"},{"part":"reading","sub":"poetry","type":"tf","q":"ပိတောက်ပန်းသံချိုသည် ပထမဆုံးခေတ်စမ်းကဗျာ ဖြစ်သည်။","a":"မှန်"},{"part":"reading","sub":"poetry","type":"tf","q":"တက္ကသိုလ်တောသား၏ အမည်ရင်းမှာ ဦးအောင်မောင်း ဖြစ်သည်။","a":"မှား"},{"part":"reading","sub":"poetry","type":"tf","q":"တက္ကသိုလ်တောသားသည် ၂၀၂၁ ခုနှစ်တွင် ဝိဇ္ဇာပညာထူးချွန်တံဆိပ် (ပထမဆင့်) ရရှိခဲ့သည်။","a":"မှန်"},{"part":"reading","sub":"poetry","type":"fill","q":"ပေါ်နွေလလျှင် ကဗျာသည် တောင်ငူခေတ် စာဆို _____ စပ်ဆိုခဲ့သော ကဗျာတစ်ပုဒ်ဖြစ်သည်။","a":"နတ်ရှင်နောင်"},{"part":"reading","sub":"poetry","type":"fill","q":"နတ်ရှင်နောင်သည် တောင်ငူရွှေနန်းကို သိမ်းမြန်းစိုးစံတော်မူသော _____ ၏ သားတော်ကြီးဖြစ်သည်။","a":"မင်းရဲသီဟသူ"},{"part":"reading","sub":"poetry","type":"fill","q":"၉၄၆ ခုနှစ် နတ်တော်လတွင် တောင်ငူဘုရင် _____ သည် ကေတုမတီရွှေနန်းတော်ကို တည်တော်မူသည်။","a":"သီဟသူ"},{"part":"reading","sub":"poetry","type":"fill","q":"ပေါ်နွေလလျှင် ကဗျာသည် တောင်ငူခေတ်စာဆိုစပ်ဆိုခဲ့သော _____ တစ်ပုဒ်ဖြစ်သည်။","a":"ရတုကဗျာ"},{"part":"reading","sub":"poetry","type":"fill","q":"ငါ့ကိုလွယ် အမယ်ကြီးနှင့် ကဗျာသည် ညောင်ရမ်းခေတ် စာဆို _____ စပ်ရေးသားခဲ့သော ကဗျာဖြစ်သည်။","a":"တောင်တွင်းရှင်ငြိမ်းမယ်"},{"part":"reading","sub":"poetry","type":"fill","q":"အိုင်ချင်းသည် _____ ခေတ်က စတင်ပေါ်ပေါက်ခဲ့သော ကဗျာအမျိုးအစားဖြစ်သည်။","a":"ပထမအင်းဝ"},{"part":"reading","sub":"poetry","type":"fill","q":"ဩဝါဒထူးပျို့ကဗျာသည် _____ ရေးဖွဲ့ခဲ့သော ပျို့ကဗျာဖြစ်သည်။","a":"စိန္တကျော်သူဦးဩ"},{"part":"reading","sub":"poetry","type":"fill","q":"စိန္တကျော်သူဦးဩသည် ၁၀၉၈ တွင် အလုံမြို့အထက် _____ ၌ ဖွားမြင်သည်။","a":"မောင်းထောင်ရွာ"},{"part":"reading","sub":"poetry","type":"fill","q":"ဟံသာဝတီရောက် မင်းတရားက _____ ဘွဲ့ကို ၁၃ နှစ်ရွယ် ဦးဩအား ပေးခဲ့သည်။","a":"ရွှေတောင်ရာကျော်"},{"part":"reading","sub":"poetry","type":"fill","q":"စိန္တကျော်သူဦးဩသည် ၁၁၂၁-၃ တွင် _____ ကို ရေးသားသည်။","a":"ရာဇဝင်လင်္ကာ"},{"part":"reading","sub":"poetry","type":"fill","q":"ဦးကျော်လှနှင့်အပြိုင် စာဆိုဖက်မှာ _____ ဖြစ်သည်။","a":"ဦးဉာဏ်ကျယ်"},{"part":"reading","sub":"poetry","type":"fill","q":"သခင်ကိုယ်တော်မှိုင်းသည် ရွှေတောင်နယ် _____ ရွာ ဇာတိဖြစ်သည်။","a":"ဝါးလယ်"},{"part":"reading","sub":"poetry","type":"fill","q":"မစ္စတာမောင်မှိုင်းအမည်ဖြင့် ဗိုလ်ဋီကာ၊ _____ ၊ ဘွိုင်းကောက်ဋီကာတို့ကို ရေးခဲ့သည်။","a":"ဒေါင်းဋီကာ"},{"part":"reading","sub":"poetry","type":"fill","q":"ဆရာဇော်ဂျီသည် _____ လှုပ်ရှားမှုကို ဦးဆောင်သူများတွင် တစ်ဦးအပါအဝင်ဖြစ်သည်။","a":"ခေတ်စမ်းစာပေ"},{"part":"reading","sub":"poetry","type":"fill","q":"ဗန်းမော်ညိုနွဲ့ အမည်ရင်းမှာ _____ ဖြစ်သည်။","a":"ဦးပုထွေး"},{"part":"reading","sub":"poetry","type":"fill","q":"တက္ကသိုလ်တောသား၏ အမည်ရင်းမှာ _____ ဖြစ်သည်။","a":"ဦးအောင်သောင်း"},{"part":"reading","sub":"poetry","type":"mcq","q":"နတ်ရှင်နောင်သည် တောင်ငူရွှေနန်းကို သိမ်းမြန်းစိုးစံတော်မူသော မင်းရဲသီဟသူ၏ _____ ဖြစ်သည်။","opts":["သားတော်ကြီး","သားတော်လတ်","သားတော်ငယ်"],"a":"သားတော်ကြီး"},{"part":"reading","sub":"poetry","type":"mcq","q":"တောင်ငူဘုရင် _____ သည် ကေတုမတီ ရွှေနန်းတော်ကို တည်တော်မူသည်။","opts":["သီဟသူ","ဟံသာဝတီ ဆင်ဖြူများရှင်","နတ်ရှင်နောင်"],"a":"သီဟသူ"},{"part":"reading","sub":"poetry","type":"mcq","q":"ရာဇဓာတုကလျာသည် အိမ်ရှေ့မိဖုရားအဖြစ် _____ မျှသာ ခံစားပျော်ရွှင်ပြီး ကွယ်လွန်တော်မူရှာသည်။","opts":["၅ လ","၇ လ","၈ လ"],"a":"၇ လ"},{"part":"reading","sub":"poetry","type":"mcq","q":"အိုင်ချင်းသည် _____ ခေတ်ကပင် စတင်ပေါ်ပေါက်ခဲ့သော ကဗျာအမျိုးအစားဖြစ်သည်။","opts":["ဒုတိယအင်းဝခေတ်","ညောင်ရမ်းခေတ်","ပထမအင်းဝ"],"a":"ပထမအင်းဝ"},{"part":"reading","sub":"poetry","type":"mcq","q":"ဩဝါဒထူးပျို့ကဗျာသည် _____ ရေးဖွဲ့သော ပျို့ကဗျာဖြစ်သည်။","opts":["ရှင်မဟာရဋ္ဌသာရ","စိန္တကျော်သူဦးဩ","လယ်တီဆရာတော်"],"a":"စိန္တကျော်သူဦးဩ"},{"part":"reading","sub":"poetry","type":"mcq","q":"ဦးကျော်လှနှင့်အပြိုင် စာဆိုဖက်မှာ _____ ဖြစ်သည်။","opts":["ဦးဖိုးချယ်","ဦးဉာဏ်ကြွယ်","ဦးဉာဏ်ကျယ်"],"a":"ဦးဉာဏ်ကျယ်"},{"part":"reading","sub":"poetry","type":"mcq","q":"သံချိုသည် _____ ပုံစံ ဖြစ်သည်။","opts":["ဒွေးချိုး","လေးချိုး","တြိချိုး"],"a":"လေးချိုး"},{"part":"reading","sub":"poetry","type":"mcq","q":"ကောက်စိုက်သမရှစ်ယောက်တို့သည် ဘုရားတွင် _____ လှူရန် မိမိတို့ချွေးနဲစာကို တစ်မိုးတွင်းလုံး စုဆောင်းခဲ့ကြသည်။","opts":["ပန်းတင်ခုံ","ကြေးစည်","မျက်နှာကြက်"],"a":"ကြေးစည်"},{"part":"reading","sub":"poetry","type":"mcq","q":"ဆရာကြီးသခင်ကိုယ်တော်မှိုင်းသည် ၁၂၈၃ ခုတွင် အမျိုးသားကောလိပ် ပေါ်ပေါက်လာသောအခါ အမျိုးသားကောလိပ်၏ _____ အဖြစ် တာဝန်ယူဆောင်ရွက်ခဲ့သည်။","opts":["မြန်မာပါမောက္ခ","မြန်မာနှင့် သမိုင်းပါမောက္ခ","မြန်မာနှင့် ရာဇဝင်ပါမောက္ခ"],"a":"မြန်မာနှင့် ရာဇဝင်ပါမောက္ခ"},{"part":"reading","sub":"poetry","type":"mcq","q":"ဆရာဇော်ဂျီ၏ အမည်ရင်းမှာ _____ ဖြစ်သည်။","opts":["ဦးမျိုးဟန်","ဦးသိန်းဟန်","ဦးသောင်းဟန်"],"a":"ဦးသိန်းဟန်"},{"part":"reading","sub":"poetry","type":"mcq","q":"ဗန်းမော်ညိုနွဲ့၏ အမည်ရင်းမှာ _____ ဖြစ်သည်။","opts":["ဦးညီထွေး","ဦးကြယ်နီ","ဦးပုထွေး"],"a":"ဦးပုထွေး"},{"part":"reading","sub":"poetry","type":"mcq","q":"တက္ကသိုလ်တောသား၏ အမည်ရင်းမှာ _____ ဖြစ်သည်။","opts":["ဦးအောင်မောင်း","ဦးအောင်သောင်း","ဦးမောင်သောင်း"],"a":"ဦးအောင်သောင်း"},{"part":"reading","sub":"drama","type":"tf","q":"ဦးပုညအား ရွှေဘိုမင်းက မောင်ပုတ်စည်ဟု အမည်တွင်စေဟု မိန့်သည်။","a":"မှား"},{"part":"reading","sub":"drama","type":"tf","q":"ဦးပုညသည် ရှင်သာမဏေဘဝမှ လူထွက်ပြီး မင်းတုန်းမင်းထံ ခစားသည်။","a":"မှား"},{"part":"reading","sub":"drama","type":"tf","q":"ဦးပုညသည် မင်းတုန်းမင်းထံ မင်းလှသင်္ခယာဟူသော ဘွဲ့နှင့် ထမ်းရွက်ရသည်။","a":"မှန်"},{"part":"reading","sub":"drama","type":"tf","q":"ဦးပုညကို မြို့ဝန်ဦးသာအိုး အိမ်တွင် ကွပ်မျက်ခံရသည်။","a":"မှား"},{"part":"reading","sub":"drama","type":"tf","q":"ဗာရာဏသီမင်းကြီး၏ သားတော်သည် ‘ဥဒယဘဒ္ဒ’ ဖြစ်သည်။","a":"မှား"},{"part":"reading","sub":"drama","type":"tf","q":"ရေသည်ယောက်ျားသည် ဗာရာဏသီမြို့ တောင်မျက်နှာတံခါးက ရေရောင်းထွက်သည်။","a":"မှား"},{"part":"reading","sub":"drama","type":"tf","q":"မုရင်းထမင်းနှင့် ပွဲချဉ်ပေါင်ဟင်း စားနိုင်သူသည် ရေသည်မိန်းမ ဖြစ်သည်။","a":"မှား"},{"part":"reading","sub":"drama","type":"tf","q":"မုရင်းထမင်း ချဉ်ပေါင်ဟင်းစားနိုင်သူသည် ရေသည်မိန်းမ ဖြစ်သည်။","a":"မှား"},{"part":"reading","sub":"drama","type":"tf","q":"ရေသည်မိန်းမသည် ပဆစ်အိမ်သဖွယ်ဖြစ်နေသော ထဘီကို ဝတ်ထားသည်။","a":"မှား"},{"part":"reading","sub":"drama","type":"tf","q":"‘ရတနာချဉ်ပေါင်၊ ငါးပါးလျှင်း ဆီမဆင်းသော ဟင်းကိုစားနိုင်သူ’ သည် ရေသည်မိန်းမ ဖြစ်သည်။","a":"မှန်"},{"part":"reading","sub":"drama","type":"tf","q":"ရှင်ပုဒ်ချင်းပေါက်ကြဖို့ ပြောသူသည် ရေသည်ယောက်ျားဖြစ်သည်။","a":"မှား"},{"part":"reading","sub":"drama","type":"tf","q":"ဥဒယမင်းကြီးက အမတ်ကြီးများအား စတုမဟာရာဇ်နတ်မင်းကြီးများနှင့် ခိုင်းနှိုင်းခေါ်လိုက်သည်။","a":"မှန်"},{"part":"reading","sub":"drama","type":"tf","q":"ရေသည်ယောက်ျား ချွေးနဲစာငွေလေးရွေး သွားယူချိန်သည် နံနက်ခင်းအချိန် ဖြစ်သည်။","a":"မှား"},{"part":"reading","sub":"drama","type":"tf","q":"ဗာရာဏသီနေပြည်တော်သည် မြောက်တောင်သို့ ၁၂ ယူဇနာဝေးသည်။","a":"မှန်"},{"part":"reading","sub":"drama","type":"tf","q":"ဥဒယမင်းကြီးသည် ရေသည်ယောက်ျားအား ငွေတစ်ပဲမှ စတင်ကာ အိမ်ရှေ့အရာတိုင် ချီးမြှင့်သည်။","a":"မှား"},{"part":"reading","sub":"drama","type":"tf","q":"ရေသည်ယောက်ျား အိမ်ရှေ့မင်းသည် ကျေးဇူးရှင်မင်းကြီးအား မနောကံဖြင့် သုံးကြိမ်တိုင် ပြစ်မှားသည်။","a":"မှန်"},{"part":"reading","sub":"drama","type":"tf","q":"ရေသည်ယောက်ျား အိမ်ရှေ့မင်းသည် အခွင့်အကောင်းရချိန်တွင် ကျေးဇူးရှင်မင်းကြီး၏ လည်တိုင်ကို သန်လျက်နှင့် ပိုင်းဖြတ်ရန် ကြံစည်ခဲ့သည်။","a":"မှား"},{"part":"reading","sub":"drama","type":"tf","q":"ရေသည်အိမ်ရှေ့မင်းသည် မိမိ မနောကံ ပြစ်ချက်တို့ကို ဥဒယမင်းကြီးအား နှိုးပြီး ဖွင့်ဟဝန်ခံ တောင်းပန်ခဲ့သည်။","a":"မှန်"},{"part":"reading","sub":"drama","type":"tf","q":"ဥဒယမင်းကြီးသည် ဘုရားအလောင်းတော် ဖြစ်သည်။","a":"မှန်"},{"part":"reading","sub":"drama","type":"tf","q":"ရေသည်အိမ်ရှေ့မင်းသည် အိမ်ရှေ့မိဖုရားအပေါ် သစ္စာမေတ္တာကြီးသူ ဖြစ်သည်။","a":"မှန်"},{"part":"reading","sub":"drama","type":"fill","q":"ဦးပုညငယ်စဉ်က အိမ်တော်ရှိ စည်တော်ရုံမှ စည်ကြီးများကို ပုတ်ခတ်ကစားသည်ကို ရည်၍ _____ မင်းက မောင်ပုတ်စည်တွင် စေခဲ့သည်။","a":"သာယာဝတီ"},{"part":"reading","sub":"drama","type":"fill","q":"ဦးပုည ၆ နှစ် အရွယ်၌ တူမောင်းဆရာတော် _____ ထံ စာပေသင်ကြားခဲ့သည်။","a":"ဦးဒီပ"},{"part":"reading","sub":"drama","type":"fill","q":"ဦးပုညသည် လူထွက်ပြီး _____ ထံ ခစားခဲ့သည်။","a":"ကနောင်မင်းသား"},{"part":"reading","sub":"drama","type":"fill","q":"ဦးပုညသည် လက်ဖက်ရည်တော်ဆက်တွင် _____ ဟူသော ဘွဲ့နှင့် ထမ်းရွက်ရသည်။","a":"မင်းလှသင်္ခယာ"},{"part":"reading","sub":"drama","type":"fill","q":"ဦးပုညအား မြို့ဝန် _____ အိမ်တွင် ကွပ်မျက်ခြင်း ခံရသည်။","a":"ဦးသာအိုး"},{"part":"reading","sub":"drama","type":"fill","q":"ဦးပုည ကွပ်မျက်ခံရသော် မင်းတုန်းမင်းက နှမြောလှ၍ _____ လေခြင်းဟု မိန့်ခဲ့သည်။","a":"လူကိုခွေးသတ်"},{"part":"reading","sub":"drama","type":"fill","q":"ရေသည်ပြဇာတ်သည် မြန်မာစာပေသမိုင်းတွင် _____ သော အထင်ကရ ပြဇာတ်ဖြစ်သည်။","a":"ဂန္ထဝင်မြောက်"},{"part":"reading","sub":"drama","type":"fill","q":"ဗာရာဏသီပြည့်ရှင်မင်း၏ သားတော် _____ မင်းသားသည် တက္ကသိုလ်ပြည်သို့ ပညာသင်သွားသည်။","a":"ဥဒယကုမ္မာ"},{"part":"reading","sub":"drama","type":"fill","q":"ရေသည်ယောက်ျားသည် ဗာရာဏသီမြို့ _____ က ရေရောင်းထွက်သည်။","a":"မြောက်မျက်နှာ"},{"part":"reading","sub":"drama","type":"fill","q":"ရေသည်ယောက်ျားနှင့် ရေသည်မိန်းမတို့သည် ဗာရာဏသီမြို့ _____ တွင် တွေ့ဆုံကြသည်။","a":"လမ်းခုလတ်တစ်နေရာ"},{"part":"reading","sub":"drama","type":"fill","q":"ရေသည်ယောက်ျား၏ သျှောင်ထုံးသည် _____ နှင့်တူသည်။","a":"ထန်းစေ့မှုတ်"},{"part":"reading","sub":"drama","type":"fill","q":"ရေသည်ယောက်ျားသည် ငွေလေးရွေးကို အိမ်တွင် _____ နှင့် သိမ်းဆည်းထားပါသည်။","a":"သံသေတ္တာ"},{"part":"reading","sub":"drama","type":"fill","q":"ရေသည်မိန်းမသည် ငွေလေးရွေးကို _____ ဖုံးဖိသိမ်းဆည်းထားသည်။","a":"မြေကြီးထဲတွင်"},{"part":"reading","sub":"drama","type":"fill","q":"ပဉ္စသိခနတ်သားသည် _____ စောင်းကို ကိုင်ဆောင်သည်။","a":"ဝေလုဝ"},{"part":"reading","sub":"drama","type":"fill","q":"ဥဒယမင်းကြီးသည် အမတ်ကြီးများအား _____ နှင့် ခိုင်းနှိုင်းသည်။","a":"ဝေဿဝဏ်နတ်"},{"part":"reading","sub":"drama","type":"fill","q":"ရေသည်ယောက်ျားသည် _____ တွင် ချွေးနဲစာ ငွေလေးရွေးကို သွားယူသည်။","a":"နေမွန်းတည့်ချိန်"},{"part":"reading","sub":"drama","type":"fill","q":"ဗာရာဏသီမြို့ မြောက်မျက်နှာမှ တောင်မျက်နှာသို့ _____ ဝေးသည်။","a":"၁၂ ယူဇနာ"},{"part":"reading","sub":"drama","type":"fill","q":"ရေသည်ယောက်ျားသည် ငွေလေးရွေးကို _____ ပင်ပန်းကြီးစွာ ရေရောင်းပြီး ရှာခဲ့သည်။","a":"ရင်ကွဲလုမျှ"},{"part":"reading","sub":"drama","type":"fill","q":"ဥဒယမင်းကြီးသည် ရေသည်ယောက်ျားအား _____ တိုင် ချီးမြှင့်ခဲ့သည်။","a":"အိမ်ရှေ့မင်းအရာ"},{"part":"reading","sub":"drama","type":"fill","q":"ရေသည် အိမ်ရှေ့မင်းသည် ဥယျာဉ်တော်တွင် ကျေးဇူးရှင်မင်းကြီးအား လုပ်ကြံရန် _____ ဖြင့် သုံးကြိမ်ပြစ်မှားခဲ့သည်။","a":"မနောကံ"},{"part":"reading","sub":"drama","type":"fill","q":"ရေသည် အိမ်ရှေ့မင်းသည် ရေသည်မ မိဖုရားအပေါ် _____ ကြီးမားလှသည်။","a":"သစ္စာမေတ္တာ"},{"part":"reading","sub":"drama","type":"mcq","q":"ရေသည်ပြဇာတ်သည် _____ ရေးဖွဲ့ခဲ့သော ပြဇာတ်ဖြစ်သည်။","opts":["စာဆိုဦးကြင်ဥ","စာဆိုဦးကျော်လှ","စာဆိုဦးပုည"],"a":"စာဆိုဦးပုည"},{"part":"reading","sub":"drama","type":"mcq","q":"ဦးပုညအား မောင်ပုတ်စည်ဟု အမည်ပေးခဲ့သော မင်းသည် _____ ဖြစ်သည်။","opts":["မင်းတုန်းမင်း","ပုဂံမင်း","သာယာဝတီမင်း"],"a":"သာယာဝတီမင်း"},{"part":"reading","sub":"drama","type":"mcq","q":"ဦးပုညသည် _____ အရွယ်၌ တူမောင်းဆရာတော်ထံ စာပေသင်ကြားခဲ့သည်။","opts":["၅ နှစ်","၆ နှစ်","၇ နှစ်"],"a":"၆ နှစ်"},{"part":"reading","sub":"drama","type":"mcq","q":"ဦးပုညသည် ရှင်သာမဏေထွက်ပြီး _____ မင်းထံ ခစားခဲ့သည်။","opts":["မင်းတုန်းမင်း","ကနောင်မင်း","သာယာဝတီမင်း"],"a":"ကနောင်မင်း"},{"part":"reading","sub":"drama","type":"mcq","q":"ဦးပုညသည် _____ ဘက်တွင် မင်းလှသင်္ခယာဟူသော ဘွဲ့နှင့် ထမ်းရွက်ရသည်။","opts":["ကွမ်းရေတော်","ဖိနပ်တော်","လက်ဖက်ရည်တော်"],"a":"လက်ဖက်ရည်တော်"},{"part":"reading","sub":"drama","type":"mcq","q":"ဦးပုည ကွပ်မျက်ခံရသော် လူကို ခွေးသတ်လေခြင်းဟု _____ မင်းက နှမြောလှစွာ မိန့်ခဲ့သည်။","opts":["ကနောင်မင်း","ပုဂံမင်း","မင်းတုန်းမင်း"],"a":"မင်းတုန်းမင်း"},{"part":"reading","sub":"drama","type":"mcq","q":"ဦးပုညသည် မြို့ဝန် _____ အိမ်တွင် ကွပ်မျက်ခံရသည်။","opts":["ဦးဘတိ","ဦးဘအို","ဦးသာအိုး"],"a":"ဦးသာအိုး"},{"part":"reading","sub":"drama","type":"mcq","q":"_____ ပြဇာတ်သည် မြန်မာစာပေသမိုင်းတွင် ဂန္ထဝင်မြောက်ပြဇာတ်တစ်ပုဒ် ဖြစ်သည်။","opts":["ကောသလ","ရေသည်","ပဒုမ"],"a":"ရေသည်"},{"part":"reading","sub":"drama","type":"mcq","q":"ဗာရာဏသီမင်းကြီး၏ သားတော် _____ မင်းသားသည် တက္ကသိုလ်ပြည်သို့ ပညာသင်ရန် သွားခဲ့သည်။","opts":["ဥဒယဘဒ္ဒ","ဝါသုဒေဝ","ဥဒယကုမ္မာ"],"a":"ဥဒယကုမ္မာ"},{"part":"reading","sub":"drama","type":"mcq","q":"ရေသည်ယောက်ျားသည် ထမင်းစားရသည့် နေ့မှာ တစ်လလုံးတွင် _____ ဖြစ်သည်။","opts":["၃ ရက်","သုံးနပ်","ငါးနပ်"],"a":"သုံးနပ်"},{"part":"reading","sub":"drama","type":"mcq","q":"ရေသည်ယောက်ျားက မိမိတွင် သံသေတ္တာနှင့် လုံခြုံစွာ သိမ်းဆည်းထားသော ငွေသား _____ ရှိသည်။","opts":["ရှစ်ရွေး","လေးရွေး","ခြောက်ရွေး"],"a":"လေးရွေး"},{"part":"reading","sub":"drama","type":"mcq","q":"ဗာရာဏသီမြို့နန်းတော်မှ မြောက်မြို့ရိုးသို့ _____ ဝေးသည်။","opts":["ရှစ်ယူဇနာ","ခြောက်ယူဇနာ","ငါးယူဇနာ"],"a":"ခြောက်ယူဇနာ"},{"part":"reading","sub":"drama","type":"mcq","q":"ရေသည်မိန်းမသည် လင်သားမယူဘဲ အပျိုကြီးလုပ်၍ _____ ပူရသည်။","opts":["ဇုတ်သီးပူ","ရွက်အုပ်သီးပူ","ဥသျှစ်သီးပူ"],"a":"ရွက်အုပ်သီးပူ"},{"part":"reading","sub":"drama","type":"mcq","q":"ဝေလုဝစောင်းတွင် ညှို့ကြိုး _____ ရှိသည်။","opts":["ရှစ်ချောင်း","ခြောက်ချောင်း","ခုနစ်ချောင်း"],"a":"ခုနစ်ချောင်း"},{"part":"reading","sub":"drama","type":"mcq","q":"ကုမ္ဘဏ်တို့ကို အုပ်ချုပ်သော နတ်မင်းကြီးသည် _____ နတ်ဖြစ်သည်။","opts":["ဝသုန္ဒရေ","ဝေဿဝဏ်","သုယာမ"],"a":"ဝေဿဝဏ်"},{"part":"reading","sub":"drama","type":"mcq","q":"ရေသည်အိမ်ရှေ့မင်းသည် ဥဒယမင်းကြီးအား _____ တွင် လုပ်ကြံရန် ကြံစည်သည်။","opts":["နန်းတော်","ဥယျာဉ်တော်","တောထဲ"],"a":"ဥယျာဉ်တော်"},{"part":"reading","sub":"drama","type":"mcq","q":"ဥဒယမင်းကြီးသည် _____ ကို ကေန်ချမည် မိန့်သည်။","opts":["နှလုံးတော်","ဦးခေါင်းတော်","အသက်တော်"],"a":"ဦးခေါင်းတော်"},{"part":"reading","sub":"drama","type":"mcq","q":"ရေသည်မိန်းမသည် _____ ဟင်း စားရသည်။","opts":["ချဉ်ပေါင်ဟင်း","ပိလောဟင်း","ပိန်းရွက်ဟင်း"],"a":"ပိလောဟင်း"},{"part":"writing","sub":"writing","type":"tf","q":"စာရေးရာတွင် အကြောင်းအရာ၏ အရေးပါမှုနှင့်ပတ်သက်၍ ဆရာကြီးဇော်ဂျီက မိန့်ဆိုဖူးပါသည်။","a":"မှား"},{"part":"writing","sub":"writing","type":"tf","q":"စာရေးရာတွင် အကြောင်းအရာကို နယ်နိမိတ်ကန့်သတ်ရန် မလိုပါ။","a":"မှား"},{"part":"writing","sub":"writing","type":"tf","q":"စာရေးသူ၏ စေတနာ၊ ရည်ရွယ်ချက်၊ သဘောထားတို့က အကြောင်းအရာ၏ နယ်နိမိတ်ကို ကန့်သတ်ပေးပါသည်။","a":"မှန်"},{"part":"writing","sub":"writing","type":"tf","q":"ပထမ မြန်မာများပြုစုသူမှာ မင်းယုဝေဖြစ်သည်။","a":"မှန်"},{"part":"writing","sub":"writing","type":"tf","q":"အချက်အလက်များသည် သူ့နေရာနှင့်သူ စီစဉ်တကျရှိရန် အရေးကြီးပါသည်။","a":"မှန်"},{"part":"writing","sub":"writing","type":"tf","q":"စာအုပ်တစ်အုပ်ကိုဖတ်ပြီးလျှင် ပစ်လိုက်သူများရှိသည်။","a":"မှား"},{"part":"writing","sub":"writing","type":"tf","q":"ရှက်စိတ်လွန်ကဲမှုကြောင့် စိတ္တဇဖြစ်သူလည်း အများအပြားရှိပါသည်။","a":"မှား"},{"part":"writing","sub":"writing","type":"tf","q":"စကားပြေရေးခြင်းကို ကြွေအန်ကစားခြင်းနှင့် ဥပမာပြုနိုင်ပါသည်။","a":"မှား"},{"part":"writing","sub":"writing","type":"tf","q":"ဆရာဦးမောင်ကြီးရေးသော စာများသည် မြင်းစိုင်းသကဲ့သို့ ဒိုင်းဒိုင်းဒိုင်းနှင့်နေလေတော့သည်။","a":"မှား"},{"part":"writing","sub":"writing","type":"tf","q":"သခင်ကိုယ်တော်မှိုင်း ရေးသောစာများသည် နူးနူးညံ့ညံ့ သိမ်သိမ်မွေ့မွေ့ ရှိလှသည်။","a":"မှား"},{"part":"writing","sub":"writing","type":"fill","q":"စာရေးသူတစ်ဦးအဖို့ ရေးစရာအကြောင်းအရာသည် _____ ဖြစ်နိုင်ပါသည်။","a":"အမျိုးမျိုး"},{"part":"writing","sub":"writing","type":"fill","q":"စာရေးသူ ရေးရမည့်အကြောင်းအရာကို _____ က ရွေးချယ်ပေးသည်ဟု ဆိုနိုင်ပါသည်။","a":"သူ့စေတနာ"},{"part":"writing","sub":"writing","type":"fill","q":"စာတစ်ပုဒ်ပေါ်လာမီ _____ ကို ဖြတ်သန်းရမြဲဖြစ်သည်။","a":"ဖြစ်စဉ်အဆင့်အဆင့်"},{"part":"writing","sub":"writing","type":"fill","q":"စာရေးသူ၏ စေတနာ၊ ရည်ရွယ်ချက်၊ သဘောထားတို့က အကြောင်းအရာ၏ _____ ကို ကန့်သတ်ပေးကြောင်း သိနိုင်သည်။","a":"နယ်နိမိတ်"},{"part":"writing","sub":"writing","type":"fill","q":"အချိန်ကာလအတိုင်း ဖြစ်ပျက်သည့်အကြောင်းအရာမျိုးတွင် အချက်အလက်များကို _____ စီစဉ်လေ့ရှိပါသည်။","a":"ကာလစဉ်အရ"},{"part":"writing","sub":"writing","type":"fill","q":"စည်းလုံးညီညွတ်မှုသဘောသည် အစီအစဉ်ကောင်း၏ _____ တစ်ရပ် ဖြစ်ပါသည်။","a":"သဘောလက္ခဏာ"},{"part":"writing","sub":"writing","type":"fill","q":"ကစားစရာကို အသုံးပြုပြီးလျှင် _____ သူ့နေရာနှင့်သူ ပြန်ထားတတ်အောင် သင်ပေးနိုင်၏။","a":"သေသေသပ်သပ်"},{"part":"writing","sub":"writing","type":"fill","q":"အဆက်အစပ် ပြေပြစ်မှုသဘောသည်လည်း _____ ၏ သဘောလက္ခဏာတစ်ရပ် ဖြစ်သည်။","a":"အစီအစဉ်ကောင်း"},{"part":"writing","sub":"writing","type":"fill","q":"ဥစ္စာထိန်း ပုဏ္ဏားသည် ဇူဇကာပုဏ္ဏားအား ဥစ္စာမပေးနိုင်သောကြောင့် _____ သော မိမိသမီးကိုပေး၏။","a":"အမိတ္တာပုံအမည်ရှိ"},{"part":"writing","sub":"writing","type":"fill","q":"လောက၌ စာအုပ်တစ်အုပ်ကိုဖတ်ပြီးလျှင် ထိုစာအုပ်ကို _____ ဟူ၍ မရှိချေ။","a":"ပစ်လိုက်သောသူ"},{"part":"writing","sub":"writing","type":"fill","q":"ကြောက်တတ်သောစိတ် လွန်ကဲမှုကြောင့် _____ ဖြစ်သူများလည်း အများအပြားရှိပါသည်။","a":"စိတ္တဇ"},{"part":"writing","sub":"writing","type":"fill","q":"ကြောက်လွန်သောစိတ်များ လွန်ကဲပြီးနောက်ဆုံး _____ ဖြစ်လာတော့သည်။","a":"စိတ္တဇ"},{"part":"writing","sub":"writing","type":"fill","q":"တွေ့သမျှသောစာအုပ်သည် ကြီးပွားရန် _____ ဖြစ်၏။","a":"လမ်းအခွင့်"},{"part":"writing","sub":"writing","type":"fill","q":"ခေတ်တစ်ခေတ်ဟူသော အတိုင်းအတာနယ်နိမိတ်ဖြင့် _____ ဟူသော စကားကို သုံးတတ်ကြပါသည်။","a":"ရေးဟန်"},{"part":"writing","sub":"writing","type":"fill","q":"စာရေးသူ၏ ပင်ကိုစရိုက်သွင်ပြင်လက္ခဏာအဖြစ် _____ ဟူသောစကားကို နယ်နိမိတ်ကန့်သတ်ကာ သုံးတတ်ကြပါသည်။","a":"ရေးဟန်"},{"part":"writing","sub":"writing","type":"fill","q":"သခင်ကိုယ်တော်မှိုင်း ရေးသောစာများမှာ _____ ရှိလှ၏။","a":"ထက်ထက်မြက်မြက်"},{"part":"writing","sub":"writing","type":"fill","q":"သခင်ကိုယ်တော်မှိုင်း ရေးသောစာများမှာ _____ ဒိုင်းဒိုင်းဒိုင်းနှင့် နေလေတော့သည်။","a":"မြင်းစိုင်းသကဲ့သို့"},{"part":"writing","sub":"writing","type":"fill","q":"လေးနက်သော ပညာရပ်အကြောင်းကိုပြောလျှင် တိတိကျကျ _____ ပြောပေလိမ့်မည်။","a":"တည်တည်ခံ့ခံ့"},{"part":"writing","sub":"writing","type":"fill","q":"ကိုယ်တွေ့ဖြစ်ရပ်အကြောင်းကိုပြောလျှင် ပေါ့ပေါ့ပါးပါး _____ ပြောပေလိမ့်မည်။","a":"သွက်သွက်လက်လက်"},{"part":"writing","sub":"writing","type":"fill","q":"အိမ်သူသက်ထားနှင့်ပြောသောအခါ ချစ်ချစ်ခင်ခင် _____ ပြောပေလိမ့်မည်။","a":"ကြင်ကြင်နာနာ"},{"part":"writing","sub":"writing","type":"fill","q":"သူငယ်ချင်းနှင့်ပြောသည့်အခါ _____ နောက်နောက်ပြောင်ပြောင် ပြောပေလိမ့်မည်။","a":"ရင်းရင်းနှီးနှီး"},{"part":"writing","sub":"writing","type":"fill","q":"စကားပြေရေးသားခြင်းကို _____ ကစားခြင်းနှင့် ဥပမာပြုနိုင်ပါသည်။","a":"စစ်တုရင်"},{"part":"writing","sub":"writing","type":"fill","q":"“စကားပြေကောင်းဟူသည် စကားလုံးမှန်များကို သူ့နေရာနှင့်သူ မှန်မှန်ကန်ကန် ထားရှိခြင်းပင်ဖြစ်သည်။” ဟူ၍ _____ က ဆိုဖူးပါသည်။","a":"ကောလာရစ်"},{"part":"writing","sub":"writing","type":"fill","q":"ရှင်းလင်းမှု၊ တိကျမှု၊ _____၊ ပြေပြစ်မှု၊ လိုက်ဖက်မှုတို့သည် စကားပြေကောင်းတို့တွင် ရှိအပ်သည့် အခြေခံလက္ခဏာများဖြစ်သည်။","a":"ကျစ်လျစ်မှု"},{"part":"writing","sub":"writing","type":"fill","q":"သဒ္ဒါစည်းကမ်း၊ _____ စည်းကမ်းကို မသိလျှင် စကားပြေရေး၍ မဖြစ်နိုင်ပါ။","a":"ဝါကျဖွဲ့ထုံး"},{"part":"writing","sub":"writing","type":"mcq","q":"စာရေးရာတွင် အကြောင်းအရာ၏ အရေးပါမှုနှင့်ပတ်သက်၍ ဆရာကြီး _____ က မိန့်ဆိုဖူးပါသည်။","opts":["ဦးဉာဏ","ဦးကုမ္မာ","ဦးဝန်"],"a":"ဦးဉာဏ"},{"part":"writing","sub":"writing","type":"mcq","q":"ပထမမြန်မာများ ပြုစုသူမှာ _____ ဖြစ်သည်။","opts":["ဆရာဇော်ဂျီ","မင်းယုဝေ","ဦးမောင်မောင်ကြီး"],"a":"မင်းယုဝေ"},{"part":"writing","sub":"writing","type":"mcq","q":"စာရေးသူ ရေးရမည့်အကြောင်းအရာကို သူ့ _____ က ရွေးချယ်ပေးသည်ဟု ဆိုနိုင်ပါသည်။","opts":["ဝါသနာ","စေတနာ","ဆုံးဖြတ်ချက်"],"a":"စေတနာ"},{"part":"writing","sub":"writing","type":"mcq","q":"ကစားစရာကို အသုံးပြုပြီးလျှင် _____ သူ့နေရာနှင့်သူ ပြန်ထားတတ်အောင် သင်ပေးနိုင်၏။","opts":["စနစ်တကျ","စီရရီ","သေသေသပ်သပ်"],"a":"စီရရီ"},{"part":"writing","sub":"writing","type":"mcq","q":"ဇူဇကာပုဏ္ဏားသည် _____ ကို ခေါ်ယူလျက် ကလိင်္ဂတိုင်း ပုဏ္ဏားရွာသို့ ပြန်သည်။","opts":["သုမိတ္တာ","အမိတ္တာပုံ","ကဉ္စနာ"],"a":"အမိတ္တာပုံ"}];
+
+    const PART_LABELS = {
+      speaking: 'အပြောသင်ခန်းစာ',
+      reading: 'အဖတ်အရွတ်သင်ခန်းစာ',
+      writing: 'အရေးသင်ခန်းစာ'
+    };
+    const SUB_LABELS = {
+      speaking: 'အပြောသင်ခန်းစာ',
+      prose: 'စကားပြေ',
+      poetry: 'ကဗျာ',
+      drama: 'ရေသည်ပြဇာတ်',
+      writing: 'အရေးသင်ခန်းစာ'
+    };
+    const TYPE_LABELS = {
+      all: 'အားလုံး ရောမွှေ',
+      tf: 'မှား / မှန်',
+      fill: 'ကွက်လပ်ဖြည့်',
+      mcq: 'အဖြေမှန်ရွေး'
+    };
+    const MY_DIGITS = ['၀','၁','၂','၃','၄','၅','၆','၇','၈','၉'];
+    const OPT_KEYS = ['က','ခ','ဂ','ဃ'];
+
+    const toMyNum = n => String(n).replace(/[0-9]/g, d => MY_DIGITS[+d]);
+    const shuffle = arr => {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+
+    // State
+    let selectedPart = 'speaking';
+    let selectedSub = 'all';
+    let selectedType = 'all';
+    let selectedCount = 10;
+
+    let session = [];
+    let currentIdx = 0;
+    let score = 0;
+    let streak = 0;
+    let maxStreak = 0;
+    let answered = false;
+    let wrongs = [];
+    let lastPool = [];
+
+    // Init lobby stats
+    function initStats() {
+      document.getElementById('statTotal').textContent = toMyNum(BANK.length) + ' ပုဒ်';
+      document.getElementById('statSpeaking').textContent = toMyNum(BANK.filter(q => q.part === 'speaking').length) + ' ပုဒ်';
+      document.getElementById('statReading').textContent = toMyNum(BANK.filter(q => q.part === 'reading').length) + ' ပုဒ်';
+      document.getElementById('statWriting').textContent = toMyNum(BANK.filter(q => q.part === 'writing').length) + ' ပုဒ်';
+      ['speaking','reading','writing'].forEach(p => {
+        const best = localStorage.getItem('g12_onemark_best_' + p);
+        const el = document.getElementById('best-' + p);
+        if (best) el.textContent = `🏆 အမြင့်ဆုံးရမှတ်: ${toMyNum(best)}%`;
+        else el.textContent = '';
+      });
+    }
+
+    function getFilteredPool() {
+      return BANK.filter(q => {
+        if (q.part !== selectedPart) return false;
+        if (selectedPart === 'reading' && selectedSub !== 'all' && q.sub !== selectedSub) return false;
+        if (selectedType !== 'all' && q.type !== selectedType) return false;
+        return true;
+      });
+    }
+
+    function updateLobbySummary() {
+      const pool = getFilteredPool();
+      const subWrap = document.getElementById('readingSubWrap');
+      subWrap.classList.toggle('show', selectedPart === 'reading');
+
+      const labelPart = selectedPart === 'reading' && selectedSub !== 'all'
+        ? `${PART_LABELS.reading} (${SUB_LABELS[selectedSub]})`
+        : PART_LABELS[selectedPart];
+
+      document.getElementById('selectionSummary').textContent = `${labelPart} · ${TYPE_LABELS[selectedType]}`;
+      document.getElementById('availableCount').textContent = `ရနိုင်သော မေးခွန်း ${toMyNum(pool.length)} ပုဒ်`;
+      document.getElementById('startBtn').disabled = pool.length === 0;
+    }
+
+    function showView(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Lobby controls
+    document.querySelectorAll('.part-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.part-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        selectedPart = card.dataset.part;
+        updateLobbySummary();
+      });
+    });
+
+    document.querySelectorAll('#readingSubWrap .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#readingSubWrap .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedSub = btn.dataset.sub;
+        updateLobbySummary();
+      });
+    });
+
+    document.querySelectorAll('#typeRow .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#typeRow .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedType = btn.dataset.type;
+        updateLobbySummary();
+      });
+    });
+
+    document.querySelectorAll('#countRow .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#countRow .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedCount = Number(btn.dataset.count);
+        updateLobbySummary();
+      });
+    });
+
+    // Smart distractors for fill-in-the-blank from the same sub/part
+    function buildFillChoices(item) {
+      const sameSub = BANK.filter(q => q.type === 'fill' && q.sub === item.sub && q.a !== item.a).map(q => q.a);
+      const fallback = BANK.filter(q => q.type === 'fill' && q.a !== item.a).map(q => q.a);
+      const uniqueCandidates = [...new Set(shuffle(sameSub).concat(shuffle(fallback)))];
+      const picks = [item.a];
+      for (const c of uniqueCandidates) {
+        if (picks.length >= 4) break;
+        picks.push(c);
+      }
+      return shuffle(picks);
+    }
+
+    function startQuiz(customList) {
+      const pool = customList || getFilteredPool();
+      if (!pool.length) return;
+      lastPool = pool;
+      session = shuffle(pool).slice(0, Math.min(pool.length, customList ? pool.length : selectedCount));
+      currentIdx = 0;
+      score = 0;
+      streak = 0;
+      maxStreak = 0;
+      wrongs = [];
+      showView('quizView');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const item = session[currentIdx];
+      document.getElementById('hudProgress').textContent = `${toMyNum(currentIdx + 1)} / ${toMyNum(session.length)}`;
+      document.getElementById('hudScore').textContent = `ရမှတ်: ${toMyNum(score)}`;
+      document.getElementById('hudStreak').textContent = `🔥 ${toMyNum(streak)}`;
+      document.getElementById('progressFill').style.width = `${(currentIdx / session.length) * 100}%`;
+
+      const mp = document.getElementById('metaPart');
+      mp.textContent = SUB_LABELS[item.sub];
+      mp.className = 'meta-tag part-' + item.sub;
+      document.getElementById('metaType').textContent = TYPE_LABELS[item.type];
+
+      const qEl = document.getElementById('qText');
+      if (item.q.includes('_____')) {
+        qEl.innerHTML = item.q.replace('_____', '<span class="blank-mark" id="blankSlot">......</span>');
+      } else {
+        qEl.textContent = item.q;
+      }
+
+      const fb = document.getElementById('feedbackBox');
+      fb.className = 'feedback-box';
+
+      const grid = document.getElementById('optionsGrid');
+      grid.innerHTML = '';
+
+      if (item.type === 'tf') {
+        grid.className = 'options-grid tf-grid';
+        ['မှန်', 'မှား'].forEach(label => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn';
+          btn.textContent = label === 'မှန်' ? '✓ မှန်' : '✕ မှား';
+          btn.dataset.val = label;
+          btn.addEventListener('click', () => handleAnswer(label, btn));
+          grid.appendChild(btn);
+        });
+      } else if (item.type === 'mcq') {
+        grid.className = 'options-grid';
+        item.opts.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn';
+          btn.dataset.val = opt;
+          btn.innerHTML = `<span class="opt-key">${OPT_KEYS[idx]}</span><span>${opt}</span>`;
+          btn.addEventListener('click', () => handleAnswer(opt, btn));
+          grid.appendChild(btn);
+        });
+      } else {
+        grid.className = 'options-grid fill-grid';
+        const choices = buildFillChoices(item);
+        choices.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn';
+          btn.dataset.val = opt;
+          btn.innerHTML = `<span class="opt-key">${OPT_KEYS[idx]}</span><span>${opt}</span>`;
+          btn.addEventListener('click', () => handleAnswer(opt, btn));
+          grid.appendChild(btn);
+        });
+      }
+
+      document.getElementById('nextBtn').textContent =
+        currentIdx === session.length - 1 ? 'ရလဒ်ကြည့်မည် →' : 'နောက်တစ်ပုဒ် →';
+    }
+
+    function handleAnswer(chosen, clickedBtn) {
+      if (answered) return;
+      answered = true;
+      const item = session[currentIdx];
+      const isOk = chosen === item.a;
+
+      document.querySelectorAll('#optionsGrid .opt-btn').forEach(b => {
+        b.disabled = true;
+        if (b.dataset.val === item.a) b.classList.add('correct');
+      });
+
+      const slot = document.getElementById('blankSlot');
+      if (slot) {
+        slot.textContent = item.a;
+        slot.classList.add(isOk ? 'filled-ok' : 'filled-bad');
+      }
+
+      const fb = document.getElementById('feedbackBox');
+      const ft = document.getElementById('feedbackText');
+
+      if (isOk) {
+        score++;
+        streak++;
+        if (streak > maxStreak) maxStreak = streak;
+        fb.className = 'feedback-box show ok';
+        ft.textContent = streak >= 3 ? `မှန်ကန်ပါတယ်! 🔥 ${toMyNum(streak)} ပုဒ် ဆက်တိုက်မှန်နေပါပြီ` : 'မှန်ကန်ပါတယ်! ဆက်ကြိုးစားပါ';
+      } else {
+        streak = 0;
+        clickedBtn.classList.add('wrong');
+        wrongs.push({ item, chosen });
+        fb.className = 'feedback-box show bad';
+        ft.textContent = `မှားယွင်းပါတယ်။ အဖြေမှန် — “${item.a}”`;
+      }
+
+      document.getElementById('hudScore').textContent = `ရမှတ်: ${toMyNum(score)}`;
+      document.getElementById('hudStreak').textContent = `🔥 ${toMyNum(streak)}`;
+      document.getElementById('progressFill').style.width = `${((currentIdx + 1) / session.length) * 100}%`;
+    }
+
+    function finishQuiz() {
+      const pct = Math.round((score / session.length) * 100);
+      document.getElementById('resPercent').textContent = `${toMyNum(pct)}%`;
+      document.getElementById('resFraction').textContent = `${toMyNum(score)} / ${toMyNum(session.length)}`;
+      document.getElementById('resCorrect').textContent = `✓ မှန်: ${toMyNum(score)}`;
+      document.getElementById('resWrong').textContent = `✕ မှား: ${toMyNum(wrongs.length)}`;
+      document.getElementById('resStreak').textContent = `🔥 အများဆုံးဆက်တိုက်မှန်: ${toMyNum(maxStreak)}`;
+
+      let title = 'ကောင်းမွန်စွာ ဖြေဆိုနိုင်ခဲ့ပါတယ်!';
+      let sub = 'ဒီအတိုင်း ဆက်လေ့ကျင့်သွားရင် တစ်မှတ်တန်အားလုံး အပိုင်ရမှာပါ။';
+      if (pct >= 90) {
+        title = '🎉 ထူးချွန်လှပါတယ်! ဂုဏ်ထူးတန်းပါပဲ';
+        sub = 'ဒီအပိုင်းက တစ်မှတ်တန်တွေကို အလွန်ကျွမ်းကျင်နေပါပြီ။';
+      } else if (pct < 60) {
+        title = '💪 ထပ်မံကြိုးစားကြည့်ပါဦး';
+        sub = 'မှားခဲ့တဲ့မေးခွန်းလေးတွေ ပြန်ဖြေပြီး အဖြေမှတ်စုကို တစ်ချက်ဖတ်ကြည့်ပါ။';
+      }
+      document.getElementById('resTitle').textContent = title;
+      document.getElementById('resSub').textContent = sub;
+
+      // Save best score per part
+      const key = 'g12_onemark_best_' + selectedPart;
+      const prev = Number(localStorage.getItem(key) || 0);
+      if (pct > prev) localStorage.setItem(key, String(pct));
+      initStats();
+
+      // Wrong review
+      const rBtn = document.getElementById('retryWrongBtn');
+      const vBtn = document.getElementById('toggleReviewBtn');
+      const list = document.getElementById('reviewList');
+      list.innerHTML = '';
+      list.classList.remove('show');
+      if (wrongs.length === 0) {
+        rBtn.style.display = 'none';
+        vBtn.style.display = 'none';
+      } else {
+        rBtn.style.display = 'inline-block';
+        vBtn.style.display = 'inline-block';
+        wrongs.forEach((w, i) => {
+          const div = document.createElement('div');
+          div.className = 'review-item';
+          div.innerHTML = `
+            <div style="font-weight:600; margin-bottom:4px;">${toMyNum(i+1)}။ ${w.item.q}</div>
+            <div>သင်ရွေးခဲ့သည်: <span class="ans-bad">${w.chosen}</span> &nbsp;·&nbsp; အဖြေမှန်: <span class="ans-ok">${w.item.a}</span></div>
+          `;
+          list.appendChild(div);
+        });
+      }
+
+      showView('resultView');
+    }
+
+    // Buttons wiring
+    document.getElementById('startBtn').addEventListener('click', () => startQuiz());
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (currentIdx < session.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    });
+    document.getElementById('quitBtn').addEventListener('click', () => showView('lobbyView'));
+    document.getElementById('backLobbyBtn').addEventListener('click', () => showView('lobbyView'));
+    document.getElementById('retryAllBtn').addEventListener('click', () => startQuiz(lastPool));
+    document.getElementById('retryWrongBtn').addEventListener('click', () => startQuiz(wrongs.map(w => w.item)));
+    document.getElementById('toggleReviewBtn').addEventListener('click', () => {
+      document.getElementById('reviewList').classList.toggle('show');
+    });
+
+    // Study Sheet Toggle
+    const studyToggleBtn = document.getElementById('studyToggleBtn');
+    let studyOpen = false;
+    studyToggleBtn.addEventListener('click', () => {
+      studyOpen = !studyOpen;
+      if (studyOpen) {
+        studyToggleBtn.textContent = '🎮 Quiz ပြန်ကစားရန်';
+        renderStudy();
+        showView('studyView');
+      } else {
+        studyToggleBtn.textContent = '📖 အဖြေမှတ်စုကြည့်ရန်';
+        showView('lobbyView');
+      }
+    });
+
+    function renderStudy() {
+      const pf = document.getElementById('studyPartFilter').value;
+      const tf = document.getElementById('studyTypeFilter').value;
+      const kw = document.getElementById('studySearch').value.trim();
+      const filtered = BANK.filter(q => {
+        if (pf !== 'all' && q.sub !== pf) return false;
+        if (tf !== 'all' && q.type !== tf) return false;
+        if (kw && !q.q.includes(kw) && !q.a.includes(kw)) return false;
+        return true;
+      });
+      document.getElementById('studyCount').textContent = `ပြသနေသော မေးခွန်း: ${toMyNum(filtered.length)} ပုဒ်`;
+      const container = document.getElementById('studyList');
+      container.innerHTML = '';
+      filtered.forEach((q, idx) => {
+        const div = document.createElement('div');
+        div.className = 'study-item';
+        div.innerHTML = `
+          <div style="font-size:12px; color:var(--muted); margin-bottom:2px;">${SUB_LABELS[q.sub]} · ${TYPE_LABELS[q.type]}</div>
+          <div>${toMyNum(idx+1)}။ ${q.q}</div>
+          <span class="study-ans">အဖြေ: ${q.a}</span>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    document.getElementById('studyPartFilter').addEventListener('change', renderStudy);
+    document.getElementById('studyTypeFilter').addEventListener('change', renderStudy);
+    document.getElementById('studySearch').addEventListener('input', renderStudy);
+
+    // Boot
+    initStats();
+    updateLobbySummary();
+  </script>
 </body>
 </html>
