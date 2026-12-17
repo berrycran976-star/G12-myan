@@ -6,27 +6,941 @@
   <title>အပိုင်း (၁) အပြောသင်ခန်းစာ · Grade 12 မြန်မာစာ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Noto+Serif+Myanmar:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Noto+Serif+Myanmar:wght@600;700&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --ink: #141918;
+      --muted: #45514e;
+      --jade: #0f5c4d;
+      --jade-mid: #1a7a67;
+      --jade-soft: #e6f2ef;
+      --crimson: #8b2635;
+      --crimson-soft: #f8ecee;
+      --slate: #355070;
+      --slate-soft: #eaf0f6;
+      --amber: #9a5b00;
+      --amber-soft: #fdf4e4;
+      --border: #d9e2df;
+      --shadow: 0 4px 18px rgba(15, 92, 77, 0.05);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { min-height: 100vh; background: #f6f8f7; color: #141918; font-family: 'Noto Sans Myanmar', sans-serif; line-height: 1.7; }
-    header { background: #ffffff; border-bottom: 1px solid #dce4e1; padding: 16px 24px; }
-    .header-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .back-link { color: #0f5c4d; text-decoration: none; font-size: 14px; font-weight: 600; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Noto Sans Myanmar', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.8;
+    }
+
+    /* Sticky Top Nav */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--jade);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
     .back-link:hover { text-decoration: underline; }
-    h1 { font-family: 'Noto Serif Myanmar', serif; font-size: 19px; font-weight: 700; }
-    main { max-width: 980px; margin: 0 auto; padding: 40px 24px; }
+
+    .header-nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--muted);
+      background: #f0f4f3;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .nav-pill:hover,
+    .nav-pill.active {
+      color: var(--jade);
+      background: var(--jade-soft);
+      border-color: rgba(15, 92, 77, 0.25);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--jade);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--jade-soft);
+      color: var(--jade);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: 'Noto Serif Myanmar', Georgia, serif;
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.4;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 15.5px;
+      max-width: 760px;
+      margin-bottom: 20px;
+    }
+
+    /* Section Block */
+    section.chapter-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px 28px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 76px;
+    }
+
+    .chapter-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      border-bottom: 2px solid var(--jade-soft);
+    }
+
+    .chapter-head.crimson { border-bottom-color: var(--crimson-soft); }
+    .chapter-head.slate { border-bottom-color: var(--slate-soft); }
+
+    h2.chapter-title {
+      font-family: 'Noto Serif Myanmar', Georgia, serif;
+      font-size: clamp(20px, 3vw, 24px);
+      line-height: 1.4;
+      color: var(--jade);
+    }
+    .chapter-head.crimson h2.chapter-title { color: var(--crimson); }
+    .chapter-head.slate h2.chapter-title { color: var(--slate); }
+
+    .page-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      background: #f2f5f4;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    h3.lesson-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 26px 0 10px;
+      padding-left: 12px;
+      border-left: 4px solid var(--jade);
+    }
+    h3.lesson-title:first-of-type { margin-top: 8px; }
+    h3.lesson-title.crimson { border-left-color: var(--crimson); }
+    h3.lesson-title.slate { border-left-color: var(--slate); }
+
+    p.body-text {
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    /* Diagram Box */
+    .diagram-box {
+      background: #fafcfb;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin: 16px 0 20px;
+      overflow-x: auto;
+    }
+
+    .diagram-box svg {
+      display: block;
+      width: 100%;
+      max-width: 820px;
+      height: auto;
+      margin: 0 auto;
+      font-family: 'Noto Sans Myanmar', sans-serif;
+    }
+
+    .diagram-caption {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Info Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .info-card {
+      background: #f9fbfa;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .info-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--jade);
+      margin-bottom: 6px;
+    }
+    .info-card.crimson h4 { color: var(--crimson); }
+    .info-card.slate h4 { color: var(--slate); }
+    .info-card.amber h4 { color: var(--amber); }
+
+    .info-card p,
+    .info-card li {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.68;
+    }
+
+    .info-card ul {
+      padding-left: 18px;
+      margin-top: 4px;
+    }
+
+    /* Interactive Stress Explorer */
+    .interactive-box {
+      background: var(--jade-soft);
+      border: 1px solid rgba(15, 92, 77, 0.22);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 16px 0 22px;
+    }
+
+    .interactive-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--jade);
+      margin-bottom: 10px;
+    }
+
+    .word-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .word-btn {
+      font-family: 'Noto Sans Myanmar', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(15, 92, 77, 0.3);
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .word-btn:hover { border-color: var(--jade); }
+    .word-btn.active {
+      background: var(--jade);
+      color: #ffffff;
+      border-color: var(--jade);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(15, 92, 77, 0.2);
+    }
+
+    .stress-result {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14.5px;
+      color: var(--ink);
+      border-left: 4px solid var(--jade);
+    }
+
+    /* Interactive WPM Slider */
+    .wpm-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .wpm-slider {
+      flex: 1;
+      min-width: 180px;
+      accent-color: var(--jade);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    .wpm-badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 15px;
+      font-weight: 600;
+      background: var(--jade);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 8px;
+      min-width: 110px;
+      text-align: center;
+    }
+
+    /* Factor Pills */
+    .factor-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .factor-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #f0f4f3;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    /* Callout Note */
+    .callout {
+      background: var(--amber-soft);
+      border-left: 4px solid var(--amber);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #4e3000;
+      margin: 14px 0;
+    }
+
+    /* Exercise Accordion */
+    .ex-group-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--jade);
+      margin: 18px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    details.ex-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: #fafcfb;
+      overflow: hidden;
+    }
+
+    details.ex-item summary {
+      list-style: none;
+      padding: 12px 16px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    details.ex-item summary::-webkit-details-marker { display: none; }
+
+    .ex-num {
+      display: inline-block;
+      min-width: 30px;
+      color: var(--jade);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .ex-toggle-hint {
+      font-size: 12px;
+      color: var(--jade);
+      background: var(--jade-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    details.ex-item[open] summary {
+      border-bottom: 1px solid var(--border);
+      background: var(--jade-soft);
+    }
+
+    .ex-body {
+      padding: 12px 16px;
+      font-size: 14px;
+      color: var(--muted);
+      background: #ffffff;
+      line-height: 1.75;
+    }
+
+    .ex-body strong { color: var(--ink); }
+
+    footer {
+      text-align: center;
+      padding: 16px 20px 36px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 720px) {
+      .hero,
+      section.chapter-section {
+        padding: 22px 18px;
+      }
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .header-inner {
+        padding: 10px 14px;
+      }
+    }
   </style>
 </head>
 <body>
-  <header>
+
+  <header class="site-header">
     <div class="header-inner">
       <a class="back-link" href="lesson.html">← သင်ခန်းစာများသို့</a>
-      <h1>အပိုင်း (၁) · အပြောသင်ခန်းစာ</h1>
+      <nav class="header-nav" aria-label="အခန်းအညွှန်း">
+        <a class="nav-pill" href="#ch1">အခန်း (၁)</a>
+        <a class="nav-pill" href="#ch2">အခန်း (၂)</a>
+        <a class="nav-pill" href="#ch3">အခန်း (၃)</a>
+        <a class="nav-pill" href="#exercises">လေ့ကျင့်ခန်း ၁၆ ပုဒ်</a>
+      </nav>
     </div>
   </header>
+
   <main>
-    <!-- အပိုင်း (၁) အကြောင်းအရာကို ဤနေရာတွင် ထပ်မံထည့်သွင်းနိုင်ပါသည်။ -->
+    <!-- Hero + Overview Diagram -->
+    <div class="hero">
+      <span class="badge">အပိုင်း (၁) · စာအုပ်စာမျက်နှာ ၁–၂၂</span>
+      <h1>အပြောသင်ခန်းစာ (Speaking)</h1>
+      <p>စကားပြောရာတွင် အသံ၏အရည်အသွေး (မွမ်းမံသံများ) မှသည် ထိရောက်သော ပြောဆိုနည်းလမ်းများနှင့် လူမှုယဉ်ကျေးမှုဆိုင်ရာ ပရိယာယ်များအထိ အခန်း ၃ ခန်းကို ပုံနှင့် Diagram များဖြင့် လွယ်ကူစွာ လေ့လာနိုင်ပါတယ်။</p>
+
+      <div class="diagram-box" style="margin-bottom: 0;">
+        <svg viewBox="0 0 820 120" role="img" aria-label="အပိုင်း ၁ အပြောသင်ခန်းစာ အဆင့် ၃ ဆင့်">
+          <!-- Step 1 -->
+          <rect x="10" y="18" width="235" height="84" rx="14" fill="#e6f2ef" stroke="#0f5c4d" stroke-width="2" />
+          <text x="127" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#0f5c4d">အခန်း (၁) · မွမ်းမံသံများ</text>
+          <text x="127" y="70" text-anchor="middle" font-size="12.5" fill="#141918">အနိမ့်အမြင့် · အလေးအပေါ့</text>
+          <text x="127" y="88" text-anchor="middle" font-size="12.5" fill="#141918">အနှေးအမြန် (Voice)</text>
+
+          <!-- Arrow 1 -->
+          <path d="M255 60 L282 60" stroke="#0f5c4d" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M275 53 L284 60 L275 67" fill="none" stroke="#0f5c4d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Step 2 -->
+          <rect x="292" y="18" width="235" height="84" rx="14" fill="#f8ecee" stroke="#8b2635" stroke-width="2" />
+          <text x="410" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#8b2635">အခန်း (၂) · ပြောနည်းလမ်း</text>
+          <text x="410" y="70" text-anchor="middle" font-size="12.5" fill="#141918">ထိထိရောက်ရောက် ပြောဆိုခြင်း</text>
+          <text x="410" y="88" text-anchor="middle" font-size="12.5" fill="#141918">နားထောင်တတ်ခြင်း (Skill)</text>
+
+          <!-- Arrow 2 -->
+          <path d="M537 60 L564 60" stroke="#8b2635" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M557 53 L566 60 L557 67" fill="none" stroke="#8b2635" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Step 3 -->
+          <rect x="574" y="18" width="235" height="84" rx="14" fill="#eaf0f6" stroke="#355070" stroke-width="2" />
+          <text x="692" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#355070">အခန်း (၃) · ပရိယာယ်များ</text>
+          <text x="692" y="70" text-anchor="middle" font-size="12.5" fill="#141918">နည်းပရိယာယ် ၃ မျိုး</text>
+          <text x="692" y="88" text-anchor="middle" font-size="12.5" fill="#141918">ယဉ်ကျေးချေငံမှု ၆ ရပ် (Politeness)</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- CHAPTER 1 -->
+    <section class="chapter-section" id="ch1">
+      <div class="chapter-head">
+        <h2 class="chapter-title">အခန်း (၁) · စကားပြောရာတွင်ပါဝင်သော မွမ်းမံသံများ</h2>
+        <span class="page-tag">စာ ၁–၆ / PDF 11–16</span>
+      </div>
+
+      <!-- 1.1 Pitch -->
+      <h3 class="lesson-title">၁.၁ အသံအနိမ့်အမြင့်သဘောတရား (Pitch &amp; Intonation)</h3>
+      <p class="body-text">
+        အသံအနိမ့်အမြင့်ဆိုတာ အသံကြိုးများ တုန်ခါမှုအကြိမ်ရေ (Frequency) အပေါ် မူတည်ပြီး ထွက်ပေါ်လာတဲ့ အသံသေး/အသံထူ၊ နိမ့်/မြင့် ကွာခြားမှု ဖြစ်ပါတယ်။ <strong>လည်ချောင်းရှိ အသံကြိုး၏ အလျား၊ အထူနှင့် တင်းအား</strong> ပေါ် မူတည်ပြီး လူတစ်ဦးချင်းစီရဲ့ ပုံမှန်အသံအနိမ့်အမြင့် ကွာခြားပါတယ်။ (အမျိုးသားများထက် အမျိုးသမီးနှင့် ကလေးများက အသံကြိုးတို၍ ပါးသဖြင့် ပိုမြင့်သောအသံ ထွက်ပါတယ်။)
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 820 190" role="img" aria-label="အသံနိမ့်နှင့် အသံမြင့် လှိုင်းပုံ နှိုင်းယှဉ်ချက်">
+          <!-- Low Pitch Box -->
+          <rect x="16" y="16" width="380" height="158" rx="12" fill="#ffffff" stroke="#d9e2df" stroke-width="1.5" />
+          <text x="36" y="44" font-size="14" font-weight="700" fill="#355070">အသံနိမ့် (Low Pitch)</text>
+          <text x="36" y="64" font-size="12" fill="#45514e">တုန်ခါနှုန်း နည်း · အသံကြိုး ရှည် / ထူ / လျော့</text>
+          <line x1="36" y1="114" x2="376" y2="114" stroke="#dce4e1" stroke-width="1" stroke-dasharray="4,4" />
+          <path d="M36 114 Q 78 72, 121 114 T 206 114 T 291 114 T 376 114" fill="none" stroke="#355070" stroke-width="3.5" stroke-linecap="round" />
+          <text x="206" y="158" text-anchor="middle" font-size="12" fill="#355070">ဥပမာ: အမျိုးသားအသံ၊ တည်ငြိမ်လေးနက်သော ပြောဟန်</text>
+
+          <!-- High Pitch Box -->
+          <rect x="424" y="16" width="380" height="158" rx="12" fill="#ffffff" stroke="#d9e2df" stroke-width="1.5" />
+          <text x="444" y="44" font-size="14" font-weight="700" fill="#8b2635">အသံမြင့် (High Pitch)</text>
+          <text x="444" y="64" font-size="12" fill="#45514e">တုန်ခါနှုန်း များ · အသံကြိုး တို / ပါး / တင်း</text>
+          <line x1="444" y1="114" x2="784" y2="114" stroke="#dce4e1" stroke-width="1" stroke-dasharray="4,4" />
+          <path d="M444 114 Q 465 72, 486 114 T 528 114 T 570 114 T 612 114 T 654 114 T 696 114 T 738 114 T 780 114" fill="none" stroke="#8b2635" stroke-width="3.2" stroke-linecap="round" />
+          <text x="614" y="158" text-anchor="middle" font-size="12" fill="#8b2635">ဥပမာ: ကလေး/အမျိုးသမီးအသံ၊ မေးခွန်း/အံ့ဩစိတ် လေသံ</text>
+        </svg>
+      </div>
+
+      <!-- 1.2 Stress -->
+      <h3 class="lesson-title">၁.၂ အသံအလေးအပေါ့သဘောတရား (Stress)</h3>
+      <p class="body-text">
+        အသံအလေးအပေါ့ဆိုတာ စကားလုံး (သို့မဟုတ်) ဝါကျအတွင်း အဓိကအရေးကြီးစေလိုတဲ့ နေရာကို <strong>ရွတ်ဆိုမှုအင်အား/ဖိနှိပ်အား</strong> ပိုထည့်ပြောဆိုခြင်း ဖြစ်ပါတယ်။ ဖိပြောတဲ့ စကားလုံး ပြောင်းသွားတာနဲ့ ဝါကျရဲ့ အဓိပ္ပာယ် အာရုံစိုက်ရာပါ ပြောင်းသွားပါတယ်။
+      </p>
+
+      <div class="interactive-box">
+        <div class="interactive-label">စမ်းသပ်ကြည့်ပါ · ဖိပြောလိုသည့် စကားလုံးကို နှိပ်ပါ (စာအုပ်ဥပမာ)</div>
+        <div class="word-buttons" id="stress-words">
+          <button type="button" class="word-btn active" data-msg="«မောင်မောင်» ကို ဖိပြောပါက — အခြားသူမဟုတ်ဘဲ မောင်မောင်ကိုယ်တိုင် သွားကြောင်း အလေးပေးပြောဆိုခြင်း ဖြစ်ပါတယ်။">မောင်မောင်</button>
+          <button type="button" class="word-btn" data-msg="«မနေ့က» ကို ဖိပြောပါက — ဒီနေ့/နက်ဖြန် မဟုတ်ဘဲ သွားခဲ့တဲ့ အချိန် (မနေ့က) ကို အလေးပေးခြင်း ဖြစ်ပါတယ်။">မနေ့က</button>
+          <button type="button" class="word-btn" data-msg="«မန္တလေးကို» ကို ဖိပြောပါက — အခြားမြို့မဟုတ်ဘဲ သွားရောက်ရာ နေရာ (မန္တလေးမြို့) ကို အလေးပေးခြင်း ဖြစ်ပါတယ်။">မန္တလေးကို</button>
+          <button type="button" class="word-btn" data-msg="«မီးရထားနဲ့» ကို ဖိပြောပါက — ကား/လေယာဉ် မဟုတ်ဘဲ စီးနင်းသွားသော ယာဉ် (မီးရထား) ကို အလေးပေးခြင်း ဖြစ်ပါတယ်။">မီးရထားနဲ့</button>
+          <button type="button" class="word-btn" data-msg="«သွားတယ်။» ကို ဖိပြောပါက — မသွားဘဲနေတာ မဟုတ်၊ တကယ် သွားရောက်ခဲ့ကြောင်း လုပ်ဆောင်ချက်ကို အတည်ပြုခြင်း ဖြစ်ပါတယ်။">သွားတယ်။</button>
+        </div>
+        <div class="stress-result" id="stress-result">«မောင်မောင်» ကို ဖိပြောပါက — အခြားသူမဟုတ်ဘဲ မောင်မောင်ကိုယ်တိုင် သွားကြောင်း အလေးပေးပြောဆိုခြင်း ဖြစ်ပါတယ်။</div>
+      </div>
+
+      <!-- 1.3 Speech Rate -->
+      <h3 class="lesson-title">၁.၃ အသံအနှေးအမြန်သဘောတရား (Speech Rate)</h3>
+      <p class="body-text">
+        တစ်မိနစ်အတွင်း ပြောဆိုနိုင်တဲ့ စကားလုံးအရေအတွက် (words per minute — wpm) ကို အသံအနှေးအမြန်နှုန်းဟု ခေါ်ပါတယ်။
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 820 140" role="img" aria-label="တစ်မိနစ် စကားပြောနှုန်း အတိုင်းအတာ">
+          <!-- Zones (x=40..780, width=740 representing 0..400 wpm) -->
+          <rect x="40" y="42" width="203" height="36" rx="6" fill="#eaf0f6" stroke="#355070" stroke-width="1.5" />
+          <text x="141" y="65" text-anchor="middle" font-size="12.5" font-weight="600" fill="#355070">နှေး (&lt;110 wpm)</text>
+
+          <rect x="247" y="42" width="165" height="36" rx="6" fill="#e6f2ef" stroke="#0f5c4d" stroke-width="1.5" />
+          <text x="329" y="65" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f5c4d">ပုံမှန် (120–200)</text>
+
+          <rect x="416" y="42" width="90" height="36" rx="6" fill="#fdf4e4" stroke="#9a5b00" stroke-width="1.5" />
+          <text x="461" y="65" text-anchor="middle" font-size="11.5" font-weight="600" fill="#9a5b00">ရေဒီယို</text>
+
+          <rect x="510" y="42" width="270" height="36" rx="6" fill="#f8ecee" stroke="#8b2635" stroke-width="1.5" />
+          <text x="645" y="65" text-anchor="middle" font-size="12.5" font-weight="600" fill="#8b2635">အလွန်မြန် / လေလံဆွဲသူ (250–400)</text>
+
+          <!-- Labels below -->
+          <text x="141" y="102" text-anchor="middle" font-size="11.5" fill="#45514e">ရှင်းပြ/သင်ကြား/နားလည်လွယ်</text>
+          <text x="329" y="102" text-anchor="middle" font-size="11.5" fill="#45514e">နေ့စဉ်စကားဝိုင်း</text>
+          <text x="461" y="102" text-anchor="middle" font-size="11.5" fill="#9a5b00">150–160 wpm</text>
+          <text x="645" y="102" text-anchor="middle" font-size="11.5" fill="#45514e">တိုက်ရိုက်အားကစားကြေညာသူ</text>
+
+          <!-- Axis line -->
+          <line x1="40" y1="120" x2="780" y2="120" stroke="#cfd7d5" stroke-width="1" />
+          <text x="40" y="135" font-family="IBM Plex Mono, monospace" font-size="11" fill="#45514e">0</text>
+          <text x="243" y="135" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#45514e">110</text>
+          <text x="412" y="135" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#45514e">200</text>
+          <text x="506" y="135" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#45514e">250</text>
+          <text x="780" y="135" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#45514e">400 wpm</text>
+        </svg>
+      </div>
+
+      <div class="interactive-box">
+        <div class="interactive-label">Interactive · စကားပြောနှုန်း စမ်းသပ်မီတာ (wpm)</div>
+        <div class="wpm-controls">
+          <input type="range" id="wpm-slider" class="wpm-slider" min="80" max="400" value="155" step="5" />
+          <span class="wpm-badge" id="wpm-value">155 wpm</span>
+        </div>
+        <div class="stress-result" id="wpm-desc"><strong>ရေဒီယို / ပေါ့တ်ကတ်စ် နှုန်း (150–160 wpm):</strong> အသံသွင်းတင်ဆက်မှုများနှင့် နားထောင်ရအဆင်ပြေဆုံး စံနှုန်းဖြစ်ပါတယ်။</div>
+      </div>
+
+      <p class="body-text" style="margin-bottom: 8px;"><strong>စကားပြောနှုန်းအပေါ် သက်ရောက်သည့် အချက် ၁၀ ချက်:</strong></p>
+      <div class="factor-pills">
+        <span class="factor-pill">ယဉ်ကျေးမှု</span>
+        <span class="factor-pill">ပထဝီဒေသ</span>
+        <span class="factor-pill">အကြောင်းအရာ</span>
+        <span class="factor-pill">စကားလုံးဝေါဟာရ</span>
+        <span class="factor-pill">အရပ်အနား</span>
+        <span class="factor-pill">အသက်အရွယ်</span>
+        <span class="factor-pill">ကျား/မ</span>
+        <span class="factor-pill">စိတ်ခံစားချက်</span>
+        <span class="factor-pill">ကျန်းမာရေး</span>
+        <span class="factor-pill">ပရိသတ်</span>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section class="chapter-section" id="ch2">
+      <div class="chapter-head crimson">
+        <h2 class="chapter-title">အခန်း (၂) · အပြောအဆိုဆိုင်ရာ နည်းလမ်းများ</h2>
+        <span class="page-tag">စာ ၇–၁၂ / PDF 17–22</span>
+      </div>
+
+      <h3 class="lesson-title crimson">၂.၁ ထိထိရောက်ရောက် စကားပြောဆိုခြင်း</h3>
+      <p class="body-text">
+        စကားပြောဆိုရာမှာ ပြောချင်တဲ့ အကြောင်းအရာကို တစ်ဖက်သား ရှင်းရှင်းလင်းလင်း နားလည်လက်ခံစေဖို့ <strong>အဓိကအခြေခံ ၃ ရပ်</strong> ဟန်ချက်ညီဖို့ လိုအပ်ပါတယ်။
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 820 170" role="img" aria-label="ထိထိရောက်ရောက် စကားပြောခြင်း မဏ္ဍိုင် ၃ ရပ်">
+          <rect x="260" y="14" width="300" height="44" rx="10" fill="#8b2635" />
+          <text x="410" y="42" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">ထိထိရောက်ရောက် စကားပြောဆိုခြင်း</text>
+
+          <!-- Connector lines -->
+          <line x1="410" y1="58" x2="410" y2="78" stroke="#8b2635" stroke-width="2" />
+          <line x1="145" y1="78" x2="675" y2="78" stroke="#8b2635" stroke-width="2" />
+          <line x1="145" y1="78" x2="145" y2="96" stroke="#8b2635" stroke-width="2" />
+          <line x1="410" y1="78" x2="410" y2="96" stroke="#8b2635" stroke-width="2" />
+          <line x1="675" y1="78" x2="675" y2="96" stroke="#8b2635" stroke-width="2" />
+
+          <!-- Pillar 1 -->
+          <rect x="30" y="96" width="230" height="60" rx="12" fill="#f8ecee" stroke="#8b2635" stroke-width="1.5" />
+          <text x="145" y="122" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8b2635">၁။ စကားလုံးအသုံးအနှုန်း</text>
+          <text x="145" y="143" text-anchor="middle" font-size="12" fill="#45514e">ရှင်းလင်း၊ တိကျ၊ ပရိသတ်နှင့်လိုက်ဖက်</text>
+
+          <!-- Pillar 2 -->
+          <rect x="295" y="96" width="230" height="60" rx="12" fill="#e6f2ef" stroke="#0f5c4d" stroke-width="1.5" />
+          <text x="410" y="122" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f5c4d">၂။ အသံအနိမ့်အမြင့်</text>
+          <text x="410" y="143" text-anchor="middle" font-size="12" fill="#45514e">ကြားနိုင်မှု၊ ပီသမှု၊ အနှေးအမြန်၊ အရပ်အနား</text>
+
+          <!-- Pillar 3 -->
+          <rect x="560" y="96" width="230" height="60" rx="12" fill="#eaf0f6" stroke="#355070" stroke-width="1.5" />
+          <text x="675" y="122" text-anchor="middle" font-size="13.5" font-weight="700" fill="#355070">၃။ ကိုယ်ဟန်အမူအရာ</text>
+          <text x="675" y="143" text-anchor="middle" font-size="12" fill="#45514e">မျက်လုံးချင်းဆိုင်မှု၊ မျက်နှာအမူအရာ၊ လက်ဟန်</text>
+        </svg>
+      </div>
+
+      <div class="grid-3">
+        <div class="info-card crimson">
+          <h4>၁။ ကြားနိုင်မှု (Audibility)</h4>
+          <p>အသံကို လည်ချောင်းတစ်ခုတည်းမဟုတ်ဘဲ <strong>ရင်ဝမ်းခြားကြွက်သား (diaphragm)</strong> အားဖြင့် ထိန်းချုပ်ပြောဆိုမှ ကျယ်လောင်ရှင်းလင်းပါတယ်။</p>
+        </div>
+        <div class="info-card crimson">
+          <h4>၂။ ရှင်းလင်းပီသမှု (Clarity)</h4>
+          <p>မေးရိုးနှင့် နှုတ်ခမ်းလှုပ်ရှားမှု မှန်ကန်စွာ အသံထွက်ခြင်းဖြင့် နားထောင်သူ နှုတ်ခမ်းဖတ်၍ပင် နားလည်စေပါတယ်။</p>
+        </div>
+        <div class="info-card crimson">
+          <h4>၃။ ဟန်တစ်မျိုးမျိုးထည့်ခြင်း</h4>
+          <p>တစ်သမတ်တည်း (monotone) မဖြစ်အောင် အသံအနေအထားနှင့် စိတ်ခံစားချက်လေသံ ပေါင်းစပ်ပေးရပါတယ်။</p>
+        </div>
+        <div class="info-card">
+          <h4>၄။ စကားပြောနှုန်း</h4>
+          <p>အလွန်မြန်လွန်း/နှေးလွန်း မဖြစ်ဘဲ ပရိသတ်လိုက်မီအောင် အချိန်ကိုက် ချိန်ညှိပြောဆိုပါ။</p>
+        </div>
+        <div class="info-card">
+          <h4>၅။ အရပ်အနား (Pauses)</h4>
+          <p>အရေးကြီးတဲ့အချက်မပြောခင်နှင့် ပြောပြီးနောက် ခေတ္တရပ်ပေးခြင်းက နားထောင်သူကို စဉ်းစားချိန်ပေးပါတယ်။</p>
+        </div>
+        <div class="info-card">
+          <h4>၆။ အသံအနိမ့်အမြင့် &amp; ၇။ လေသံ</h4>
+          <p>စိတ်လှုပ်ရှားမှုနှင့် အဓိပ္ပာယ်လိုက်၍ အနိမ့်အမြင့်ပြောင်းပါ။ ဒေသလေသံ/ဗန်းစကား (idioms) ကို သတိပြုသုံးပါ။</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>စာမေးပွဲသတိပြုရန်:</strong> လေ့ကျင့်ခန်း (၆) တွင် <em>“အဓိကလိုအပ်ချက် (၇) ချက်”</em> ဟု မေးထားရာ အထက်ပါ အသံနှင့် ပြောဆိုမှုဆိုင်ရာ ခေါင်းစဉ်ခွဲ ၇ ချက်ကို အဓိကထား ဖြေဆိုနိုင်ပါတယ်။
+      </div>
+
+      <h3 class="lesson-title crimson">၂.၂ စကားပြောကောင်းဖြစ်ရန် နည်းတို (ဦးနု · မိတ္တဗလဋီကာ)</h3>
+      <p class="body-text">
+        ဒေးလ်ကာနက်ဂျီ (Dale Carnegie) ၏ <em>How to Win Friends and Influence People</em> မှ <strong>ဦးနု</strong> ဆီလျော်အောင် ဘာသာပြန်ထားသော <strong>နည်းအမှတ် (၄)</strong> မှာ — <em>“စကားပြောကောင်း ဖြစ်လိုပါက နားထောင်ကောင်းဖြစ်အောင် အရင်လုပ်ပါ”</em> ဟူ၍ ဖြစ်ပါတယ်။
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 820 116" role="img" aria-label="စကားပြောကောင်းဖြစ်ရန် နည်းတို စက်ဝိုင်း">
+          <rect x="30" y="20" width="215" height="72" rx="36" fill="#e6f2ef" stroke="#0f5c4d" stroke-width="2" />
+          <text x="137" y="51" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f5c4d">၁။ ဂရုတစိုက် နားထောင်ပါ</text>
+          <text x="137" y="72" text-anchor="middle" font-size="11.5" fill="#45514e">အာရုံစိုက်၍ ဖြတ်မပြောပါနှင့်</text>
+
+          <path d="M255 56 L290 56" stroke="#0f5c4d" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M283 49 L292 56 L283 63" fill="none" stroke="#0f5c4d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+          <rect x="302" y="20" width="215" height="72" rx="36" fill="#fdf4e4" stroke="#9a5b00" stroke-width="2" />
+          <text x="410" y="51" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9a5b00">၂။ သူ့အကြောင်း မေးမြန်းပါ</text>
+          <text x="410" y="72" text-anchor="middle" font-size="11.5" fill="#45514e">သူစိတ်ဝင်စားရာကို အားပေးပါ</text>
+
+          <path d="M527 56 L562 56" stroke="#9a5b00" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M555 49 L564 56 L555 63" fill="none" stroke="#9a5b00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+          <rect x="574" y="20" width="215" height="72" rx="36" fill="#f8ecee" stroke="#8b2635" stroke-width="2" />
+          <text x="681" y="51" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8b2635">၃။ ခင်မင်ယုံကြည်မှု ရရှိမည်</text>
+          <text x="681" y="72" text-anchor="middle" font-size="11.5" fill="#45514e">စကားပြောကောင်းဟု ချီးကျူးခံရ</text>
+        </svg>
+        <p class="diagram-caption">စာအုပ်ဥပမာများ: လိုဝယ်သော်မတ်စ်၏ မန်နေဂျာ (ဘရစ်ချ်ကစားပွဲ) နှင့် ဂျေဒဗလျူဂရန့် ညစာစားပွဲမှ ရုက္ခဗေဒပညာရှင်</p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section class="chapter-section" id="ch3">
+      <div class="chapter-head slate">
+        <h2 class="chapter-title">အခန်း (၃) · အပြောအဆိုဆိုင်ရာ ပရိယာယ်များ</h2>
+        <span class="page-tag">စာ ၁၃–၂၁ / PDF 23–31</span>
+      </div>
+
+      <h3 class="lesson-title slate">၃.၁ စကားပြောခြင်းဆိုင်ရာ နည်းပရိယာယ် ၃ မျိုး (မောင်ခင်မင် · လက်တွေ့အတ္ထဗေဒနိဒါန်း)</h3>
+      <div class="grid-3">
+        <div class="info-card">
+          <h4>၁။ ပေါင်းဖွဲ့စည်းလုံးမှု</h4>
+          <p><strong>Solidarity Strategy:</strong> တစ်ဖက်သားနှင့် ရင်းနှီးတူညီကြောင်း ပြသသော အသုံးအနှုန်း (ငါတို့/မင်းတို့) ဖြင့် စည်းလုံးမှုတည်ဆောက်ခြင်း။</p>
+          <p style="margin-top:6px;"><em>ဥပမာ: ဗီဒီယိုရုံ၊ ဦးပုည၏ ဝိဇယပြဇာတ်၊ အလောင်းမင်းတရား၊ သခင်ဘသောင်း။</em></p>
+        </div>
+        <div class="info-card crimson">
+          <h4>၂။ လေးစားလိုက်လျောမှု</h4>
+          <p><strong>Deference Strategy:</strong> တစ်ဖက်သား၏ လွတ်လပ်ခွင့်ကို မထိပါးစေဘဲ ရိုသေလေးစားစွာ၊ သွယ်ဝိုက်ညင်သာစွာ ပြောဆိုခြင်း။</p>
+          <p style="margin-top:6px;"><em>ဥပမာ: “အားနာပါတယ်”၊ “တောင်းပန်ပါတယ်ဗျာ” ဟု စတင်တောင်းဆိုခြင်း။</em></p>
+        </div>
+        <div class="info-card slate">
+          <h4>၃။ အကြိုလမ်းခင်းစကားများ</h4>
+          <p><strong>Pre-sequences:</strong> လိုရင်းကိစ္စ (အကူအညီတောင်း၊ ငြင်းပယ်၊ ဖိတ်ခေါ်) မပြောမီ အခြေအနေအကဲခတ်သည့် အဖွင့်စကားများ။</p>
+          <p style="margin-top:6px;"><em>ဥပမာ: “မနက်ဖြန် အားလားမသိဘူး” (အဖွင့်) → “ကူညီပါဦး” (လိုရင်း)။</em></p>
+        </div>
+      </div>
+
+      <h3 class="lesson-title slate">၃.၂ ယဉ်ကျေးချေငံမှုဆိုင်ရာ လမ်းညွှန် ၆ ရပ် (Geoffrey Leech)</h3>
+      <p class="body-text">
+        လူမှုဆက်ဆံရေး ချောမွေ့ယဉ်ကျေးစေရန် <strong>“သူ့ဘက်ကို တိုးပေးပြီး၊ ကိုယ့်ဘက်ကို လျှော့ပြောခြင်း”</strong> ဟူသော အခြေခံသဘောတရားဖြင့် လမ်းညွှန် ၆ ရပ်ကို ခွဲခြားထားပါတယ်။
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 820 260" role="img" aria-label="Geoffrey Leech ၏ ယဉ်ကျေးချေငံမှု လမ်းညွှန် ၆ ရပ်">
+          <!-- Center Hub -->
+          <circle cx="410" cy="130" r="58" fill="#355070" />
+          <text x="410" y="124" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">ယဉ်ကျေးချေငံမှု</text>
+          <text x="410" y="146" text-anchor="middle" font-size="13" fill="#eaf0f6">လမ်းညွှန် ၆ ရပ်</text>
+
+          <!-- Spokes -->
+          <line x1="352" y1="115" x2="235" y2="56" stroke="#9ab0c7" stroke-width="2" />
+          <line x1="468" y1="115" x2="585" y2="56" stroke="#9ab0c7" stroke-width="2" />
+          <line x1="352" y1="130" x2="215" y2="130" stroke="#9ab0c7" stroke-width="2" />
+          <line x1="468" y1="130" x2="605" y2="130" stroke="#9ab0c7" stroke-width="2" />
+          <line x1="352" y1="145" x2="235" y2="204" stroke="#9ab0c7" stroke-width="2" />
+          <line x1="468" y1="145" x2="585" y2="204" stroke="#9ab0c7" stroke-width="2" />
+
+          <!-- Left Column (3) -->
+          <rect x="20" y="20" width="215" height="62" rx="12" fill="#e6f2ef" stroke="#0f5c4d" stroke-width="1.5" />
+          <text x="127" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#0f5c4d">၁။ လိမ္မာပါးနပ်မှု (Tact)</text>
+          <text x="127" y="66" text-anchor="middle" font-size="11.5" fill="#45514e">သူ့အတွက် ဝန်ထုပ်လျှော့၊ အကျိုးတိုး</text>
+
+          <rect x="10" y="99" width="205" height="62" rx="12" fill="#fdf4e4" stroke="#9a5b00" stroke-width="1.5" />
+          <text x="112" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#9a5b00">၂။ ရက်ရောမှု (Generosity)</text>
+          <text x="112" y="145" text-anchor="middle" font-size="11.5" fill="#45514e">ကိုယ့်အကျိုးလျှော့၊ ကိုယ့်ဝန်ထုပ်တိုး</text>
+
+          <rect x="20" y="178" width="215" height="62" rx="12" fill="#f8ecee" stroke="#8b2635" stroke-width="1.5" />
+          <text x="127" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="#8b2635">၃။ အသိအမှတ်ပြုမှု (Approbation)</text>
+          <text x="127" y="224" text-anchor="middle" font-size="11.5" fill="#45514e">သူ့ကို အပြစ်တင်လျှော့၊ ချီးကျူးတိုး</text>
+
+          <!-- Right Column (3) -->
+          <rect x="585" y="20" width="215" height="62" rx="12" fill="#eaf0f6" stroke="#355070" stroke-width="1.5" />
+          <text x="692" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#355070">၄။ နှိမ့်ချမှု (Modesty)</text>
+          <text x="692" y="66" text-anchor="middle" font-size="11.5" fill="#45514e">ကိုယ့်ကိုယ်ကို ချီးကျူးလျှော့၊ နှိမ့်ချ</text>
+
+          <rect x="605" y="99" width="205" height="62" rx="12" fill="#e6f2ef" stroke="#0f5c4d" stroke-width="1.5" />
+          <text x="707" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#0f5c4d">၅။ သဘောတူညီမှု (Agreement)</text>
+          <text x="707" y="145" text-anchor="middle" font-size="11.5" fill="#45514e">ငြင်းခုံမှုလျှော့၊ သဘောတူညီမှုတိုး</text>
+
+          <rect x="585" y="178" width="215" height="62" rx="12" fill="#f8ecee" stroke="#8b2635" stroke-width="1.5" />
+          <text x="692" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="#8b2635">၆။ စာနာမှု (Sympathy)</text>
+          <text x="692" y="224" text-anchor="middle" font-size="11.5" fill="#45514e">ဥပေက္ခာလျှော့၊ ဂရုဏာ/ဝမ်းမြောက်တိုး</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- EXERCISES (All 16 Verbatim Questions from PDF 32 / Book p. 22) -->
+    <section class="chapter-section" id="exercises">
+      <div class="chapter-head">
+        <h2 class="chapter-title">အပိုင်း (၁) လေ့ကျင့်ခန်း (၁၆ ပုဒ်လုံး)</h2>
+        <span class="page-tag">စာ ၂၂ / PDF 32</span>
+      </div>
+      <p class="body-text">မေးခွန်းတစ်ခုချင်းစီကို နှိပ်ပြီး ဖြေဆိုရန် အဓိကအချက်များကို စစ်ဆေးကြည့်နိုင်ပါတယ်။</p>
+
+      <div class="ex-group-title">အခန်း (၁) မွမ်းမံသံများ (မေးခွန်း ၁–၄)</div>
+
+      <details class="ex-item">
+        <summary><span><span class="ex-num">၁။</span> အသံအနိမ့်အမြင့်သည် မည်သည့်အတွက်ကြောင့် အတိမ်းအစောင်းမခံနိုင်သော သဘောတရားတစ်ရပ်ဖြစ်နေပါသနည်း။</span><span class="ex-toggle-hint">အချက်အလက်</span></summary>
+        <div class="ex-body"><strong>အဓိကအချက်:</strong> အသံအနိမ့်အမြင့်နှင့် လေသံ ပြောင်းလဲသွားရုံဖြင့် စကား၏ အဓိပ္ပာယ်၊ ရည်ရွယ်ချက်နှင့် ပြောသူ၏ စိတ်ခံစားချက်တို့ လုံးဝပြောင်းလဲသွားနိုင်သဖြင့် အတိမ်းအစောင်းမခံနိုင်သော သဘောတရားဖြစ်ပါတယ်။</div>
+      </details>
+
+      <details class="ex-item">
+        <summary><span><span class="ex-num">၂။</span> စကားသံတစ်ခုချင်း၏ ပုံမှန်နိမ့်မြင့်သံသည် မည်သည့်အပေါ်တွင် မူတည်နေပါသနည်း။</span><span class="ex-toggle-hint">အချက်အလက်</span></summary>
+        <div class="ex-body"><strong>အဓိကအချက်:</strong> လည်ချောင်းရှိ <strong>အသံကြိုး၏ အလျား၊ အထူနှင့် တင်းအား</strong> ပေါ် မူတည်သည့် တုန်ခါမှုအကြိမ်ရေ (Frequency) အပေါ် မူတည်နေပါတယ်။</div>
+      </details>
+
+      <details class="ex-item">
+        <summary><span><span class="ex-num">၃။</span> အပြောစကား၏ နိမ့်မြင့်သံပြောင်းလဲမှုများကို မည်ကဲ့သို့ အပြောင်းအလဲ ပြုလုပ်နိုင်ပါသနည်း။</span><span class="ex-toggle-hint">အချက်အလက်</span></summary>
+        <div class="ex-body"><strong>အဓိကအချက်:</strong> အသံကြိုး၏ တင်းအားနှင့် လေမှုတ်အားကို ထိန်းညှိပြောင်းလဲခြင်း၊ အဓိပ္ပာယ်နှင့် စိတ်ခံစားချက်အလိုက် အလေးအပေါ့ (Stress) နှင့် လေသံကို လိုသလို မြှင့်တင်/နှိမ့်ချ ပြောဆိုခြင်းဖြင့် ပြောင်းလဲနိုင်ပါတယ်။</div>
+      </details>
+
+      <details class="ex-item">
+        <summary><span><span class="ex-num">၄။</span> သိပ္ပံနည်းကျတိုင်းတာတွက်ချက်သိရှိထားသော စကားပြောနှုန်းများသည် မည်သည့်အချက်အလက်များအပေါ်တွင် မူတည်ပါသနည်း။</span><span class="ex-toggle-hint">အချက်အလက်</span></summary>
+        <div class="ex-body"><strong>အဓိကအချက်:</strong> ယဉ်ကျေးမှု၊ ပထဝီဒေသ၊ အကြောင်းအရာ၊ စကားလုံးဝေါဟာရ၊ အရပ်အနား၊ အသက်အရွယ်၊ ကျား/မ၊ စိတ်ခံစားချက်၊ ကျန်းမာရေးနှင့် ပရိသတ် စသည့် အချက် ၁၀ ချက်အပေါ် မူတည်ပါတယ်။</div>
+      </details>
+
+      <div class="ex-group-title">အခန်း (၂) အပြောအဆိုဆိုင်ရာ နည်းလမ်းများ (မေးခွန်း ၅–၇)</div>
+
+      <details class="ex-item">
+        <summary><span><span class="ex-num">၅။</span> ထိထိရောက်ရောက်စကားပြောဆိုခြင်းအကြောင်းကို အကျဉ်းမျှ ဖြေဆိုပါ။</span><span class="ex-toggle-hint">အချက်အလက်</span></summary>
+        <div class="ex-body"><strong>အဓိကအချက်:</strong> ပြောလိုသော အကြောင်းအရာကို နားထောင်သူ ရှင်းလင်းစွာ နားလည်လက်ခံစေရန် <strong>စကားလုံးအသုံးအနှုန်း၊ အသံအနိမ့်အမြင့်နှင့် ကိုယ်ဟန်အမူအရာ</strong> တို့ကို ဟန်ချက်ညီညီ အသုံးပြုပြောဆိုခြင်းဖြစ်ပါတယ်။</div>
+      </details>
+
+      <details class="ex-item">
+        <summary><span><span class="ex-num">၆။</span> ထိထိရောက်ရောက်စကားပြောဆိုခြင်းအတွက် အဓိကလိုအပ်ချက်(၇)ချက်ကို ဖော်ပြပါ။ ထို(၇)ချက်ထဲမှ နှစ်သက်ရာအချက်တစ်ချက်ကို ရှင်းလင်းဖြေဆိုပါ။</span><span class="ex-toggle-hint">အချက်အလက်</span></summary>
+        <div class="ex-body"><strong>အဓိကအချက် ၇ ချက်:</strong> (၁) ကြားနိုင်မှု (ရင်ဝမ်းခြားကြွက်သား)၊ (၂) ရှင်းလင်းပီသမှု၊ (၃) ဟန်တစ်မျိုးမျိုးထည့်ပေးခြင်း၊ (၄) စကားပြောနှုန်း၊ (၅) အရပ်အနား၊ (၆) အသံအနိမ့်အမြင့်၊ (၇) လေသံကို ဂရုပြုခြင်း။ ထိုအထဲမှ ကြိုက်နှစ်သက်ရာ ၁ ချက်ကို ဥပမာဖြင့် အကျယ်ရှင်းပြပါ။</div>
+      </details>
+
+      <details class="ex-item">
+        <summary><span><span class="ex-num">၇။</span> စကားပြောကောင်းဖြစ်ရန်နည်းတိုကို သင်မည်ကဲ့သို့ နားလည်သနည်း။ သင်နားလည်သလို ပြန်ရှင်းပြပါ။</span><span class="ex-toggle-hint">အချက်အလက်</span></summary>
+        <div class="ex-body"><strong>အဓိကအချက်:</strong> မိမိအကြောင်းချည်း ပြောနေခြင်းထက် တစ်ဖက်သားပြောတာကို <strong>စိတ်ပါဝင်စားစွာ နားထောင်တတ်ခြင်းနှင့် သူစိတ်ဝင်စားရာအကြောင်း မေးမြန်းအားပေးခြင်း</strong> (ဦးနု၏ မိတ္တဗလဋီကာ နည်းအမှတ် ၄) သည် စကားပြောကောင်းဖြစ်စေသော အလွယ်ကူဆုံးနည်းလမ်းဖြစ်ပါတယ်။</div>
+      </details>
+
+      <div class="ex-group-title">အခန်း (၃) အပြောအဆိုဆိုင်ရာ ပရိယာယ်များ (မေးခွန်း ၈–၁၆)</div>
+
+      <details class="ex-item">
+        <summary><span><span class="ex-num">၈။</span> စကားပြောခြင်းဆိုင်ရာနည်းပရိယာယ်များထဲမှ ပေါင်းဖွဲ့စည်းလုံးမှုနည်းပရိယာယ်အကြောင်းရှင်းပြပါ။</span><span class="ex-toggle-hint">အချက်အလက်</span></summary>
+        <div class="ex-body"><strong>အဓိကအချက်:</strong> ပြောသူနှင့် နားထောင်သူတို့ ရင်းနှီးမှု၊ တစ်သားတည်းဖြစ်မှုကို ပြသသည့် နည်းပရိယာယ် (ဥပမာ: ဗီဒီယိုရုံ၊ ဝိဇယပြဇာတ်၊ အလောင်းမင်းတရား၊ သခင်ဘသောင်း ဥပမာများ)။</div>
+      </details>
+
+      <details class="ex-item">
+        <summary><span><span class="ex-num">၉။</span> စကားပြောခြင်းဆိုင်ရာနည်းပရိယာယ်များထဲမှ လေးစားလိုက်လျောမှုနည်းပရိယာယ်အကြောင်းကို ရှင်းလင်းဖြေဆိုပါ။</span><span class="ex-toggle-hint">အချက်အလက်</span></summary>
+        <div class="ex-body"><strong>အဓိကအချက်:</strong> တစ်ဖက်သား၏ လွတ်လပ်ခွင့်ကို လေးစားပြီး ဝန်ထုပ်ဝန်ပိုးမဖြစ်စေရန် ညင်သာသွယ်ဝိုက်စွာ ပြောဆိုခြင်း (ဥပမာ: “အားနာပါတယ်” ဟု စတင်တောင်းဆိုခြင်း)။</div>
+      </details>
+
+      <details class="ex-item">
+        <summary><span><span class="ex-num">၁၀။</span> စကားပြောခြင်းဆိုင်ရာနည်းပရိယာယ်များထဲမှ အကြိုလမ်းခင်းစကားများအကြောင်းကို ရှင်းပြပါ။</span><span class="ex-toggle-hint">အချက်အလက်</span></summary>
+        <div class="ex-body"><strong>အဓိကအချက်:</strong> လိုရင်းစကားမပြောမီ တစ်ဖက်သား၏ အခြေအနေကို အကဲခတ်မေးမြန်းသော အဖွင့်စကားများ (စာအုပ်ပါ စကားပြောအတွဲ ၃ စုံမှ ဥပမာပေးဖြေဆိုနိုင်)။</div>
+      </details>
+
+      <details class="ex-item">
+        <summary><span><span class="ex-num">၁၁။</span> ယဉ်ကျေးချေငံမှုလမ်းညွှန် ၆ ရပ်ထဲမှ လိမ္မာပါးနပ်မှုလမ်းညွှန်အကြောင်းကို ရှင်းလင်းဖြေဆိုပါ။</span><span class="ex-toggle-hint">အချက်အလက်</span></summary>
+        <div class="ex-body"><strong>အဓိကအချက် (Tact Maxim):</strong> သူတစ်ပါးအတွက် ကုန်ကျ/ပင်ပန်းမှုကို လျှော့ချပြီး သူတစ်ပါးအတွက် အကျိုးအမြတ်ကို တိုးပွားစေအောင် ပြောဆိုခြင်း။</div>
+      </details>
+
+      <details class="ex-item">
+        <summary><span><span class="ex-num">၁၂။</span> ယဉ်ကျေးချေငံမှုလမ်းညွှန် ၆ ရပ်ထဲမှ ရက်ရောမှုလမ်းညွှန်အကြောင်းကို ရှင်းလင်းဖြေဆိုပါ။</span><span class="ex-toggle-hint">အချက်အလက်</span></summary>
+        <div class="ex-body"><strong>အဓိကအချက် (Generosity Maxim):</strong> မိမိအတွက် အကျိုးအမြတ်ကို လျှော့ချပြီး မိမိတာဝန်ယူ/ပင်ပန်းမှုကို တိုးစေအောင် ပြောဆိုခြင်း။</div>
+      </details>
+
+      <details class="ex-item">
+        <summary><span><span class="ex-num">၁၃။</span> ယဉ်ကျေးချေငံမှုလမ်းညွှန် ၆ ရပ်ထဲမှ အသိအမှတ်ပြုမှုလမ်းညွှန်အကြောင်းကို ရှင်းလင်းဖြေဆိုပါ။</span><span class="ex-toggle-hint">အချက်အလက်</span></summary>
+        <div class="ex-body"><strong>အဓိကအချက် (Approbation Maxim):</strong> သူတစ်ပါးကို အပြစ်တင်ဝေဖန်မှု လျှော့ချပြီး ချီးကျူးဂုဏ်ပြုမှု တိုးပွားစေအောင် ပြောဆိုခြင်း။</div>
+      </details>
+
+      <details class="ex-item">
+        <summary><span><span class="ex-num">၁၄။</span> ယဉ်ကျေးချေငံမှုလမ်းညွှန် ၆ ရပ်ထဲမှ မိမိကိုယ်ကိုနှိမ့်ချမှုလမ်းညွှန်အကြောင်းကို ရှင်းလင်းဖြေဆိုပါ။</span><span class="ex-toggle-hint">အချက်အလက်</span></summary>
+        <div class="ex-body"><strong>အဓိကအချက် (Modesty Maxim):</strong> မိမိကိုယ်ကို ချီးကျူးဂုဏ်ဖော်မှု လျှော့ချပြီး မိမိ၏ အားနည်းချက်ကို ရိုးသားစွာ နှိမ့်ချပြောဆိုခြင်း။</div>
+      </details>
+
+      <details class="ex-item">
+        <summary><span><span class="ex-num">၁၅။</span> ယဉ်ကျေးချေငံမှုလမ်းညွှန် ၆ ရပ်ထဲမှ သဘောတူညီမှုလမ်းညွှန်အကြောင်းကို ရှင်းလင်းဖြေဆိုပါ။</span><span class="ex-toggle-hint">အချက်အလက်</span></summary>
+        <div class="ex-body"><strong>အဓိကအချက် (Agreement Maxim):</strong> တစ်ဖက်သားနှင့် သဘောထားကွဲလွဲ/ငြင်းခုံမှုကို လျှော့ချပြီး သဘောတူညီမှုကို တိုးပွားစေအောင် ပြောဆိုခြင်း။</div>
+      </details>
+
+      <details class="ex-item">
+        <summary><span><span class="ex-num">၁၆။</span> ယဉ်ကျေးချေငံမှုလမ်းညွှန် ၆ ရပ်ထဲမှ စာနာမှုလမ်းညွှန်အကြောင်းကို ရှင်းလင်းဖြေဆိုပါ။</span><span class="ex-toggle-hint">အချက်အလက်</span></summary>
+        <div class="ex-body"><strong>အဓိကအချက် (Sympathy Maxim):</strong> တစ်ဖက်သား၏ ဝမ်းသာ/ဝမ်းနည်းမှုအပေါ် ဥပေက္ခာပြုမှုကို လျှော့ချပြီး စာနာဝမ်းနည်း/ဝမ်းမြောက်ကြောင်း မျှဝေပြောဆိုခြင်း။</div>
+      </details>
+    </section>
   </main>
+
+  <footer>
+    ဒွါဒသမတန်း (Grade 12) မြန်မာစာ · အပိုင်း (၁) အပြောသင်ခန်းစာ · ၂၀၂၃–၂၀၂၄ ပညာသင်နှစ်
+  </footer>
+
+  <script>
+    // Interactive Sentence Stress Explorer
+    const stressBtns = document.querySelectorAll('#stress-words .word-btn');
+    const stressResult = document.getElementById('stress-result');
+    stressBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        stressBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        stressResult.textContent = btn.dataset.msg;
+      });
+    });
+
+    // Interactive Speech Rate Slider
+    const wpmSlider = document.getElementById('wpm-slider');
+    const wpmValue = document.getElementById('wpm-value');
+    const wpmDesc = document.getElementById('wpm-desc');
+
+    function updateWpm(val) {
+      const n = Number(val);
+      wpmValue.textContent = `${n} wpm`;
+      if (n < 110) {
+        wpmDesc.innerHTML = `<strong>နှေးသောနှုန်း (&lt;110 wpm):</strong> ရှင်းလင်းချက်အသေးစိတ် သင်ကြားပေးရန်နှင့် ပရိသတ်နားလည်လွယ်စေရန် သင့်တော်ပါတယ်။`;
+      } else if (n <= 149) {
+        wpmDesc.innerHTML = `<strong>ပုံမှန်စကားဝိုင်းနှုန်း (120–160/200 wpm):</strong> နေ့စဉ်လူမှုဆက်ဆံရေးတွင် သက်တောင့်သက်သာ အသုံးပြုသည့်နှုန်းဖြစ်ပါတယ်။`;
+      } else if (n <= 165) {
+        wpmDesc.innerHTML = `<strong>ရေဒီယို / ပေါ့တ်ကတ်စ် နှုန်း (150–160 wpm):</strong> အသံသွင်းတင်ဆက်မှုများနှင့် နားထောင်ရအဆင်ပြေဆုံး စံနှုန်းဖြစ်ပါတယ်။`;
+      } else if (n <= 249) {
+        wpmDesc.innerHTML = `<strong>သွက်လက်သောနှုန်း (165–249 wpm):</strong> စိတ်လှုပ်ရှားမှုပါသော ဆွေးနွေးမှု သို့မဟုတ် အတွေ့အကြုံရင့် ပြောဆိုသူများသုံးလေ့ရှိသောနှုန်းဖြစ်ပါတယ်။`;
+      } else {
+        wpmDesc.innerHTML = `<strong>အလွန်မြန်သောနှုန်း (250–400 wpm):</strong> လေလံဆွဲသူများနှင့် တိုက်ရိုက်အားကစားကြေညာသူများ အသုံးပြုသည့် အမြန်နှုန်းဖြစ်ပါတယ်။`;
+      }
+    }
+
+    wpmSlider.addEventListener('input', (e) => updateWpm(e.target.value));
+    updateWpm(wpmSlider.value);
+  </script>
 </body>
 </html>
