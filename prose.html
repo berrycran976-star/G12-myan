@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>မြန်မာစကားပြေရွေးချယ်ချက် · Grade 12 မြန်မာစာ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Noto+Serif+Myanmar:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --ink: #141918;
+      --muted: #4b5754;
+      --jade: #0f5c4d;
+      --jade-soft: #e6f2ef;
+      --crimson: #8b2635;
+      --crimson-soft: #f8ecee;
+      --slate: #355070;
+      --slate-soft: #eaf0f6;
+      --amber: #8a5a00;
+      --amber-soft: #fdf4e4;
+      --border: #d9e2df;
+      --shadow: 0 6px 24px rgba(15, 92, 77, 0.06);
+      --shadow-menu: 0 14px 40px rgba(20, 25, 24, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(circle at 10% 8%, rgba(15, 92, 77, 0.06), transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      font-family: 'Noto Sans Myanmar', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.85;
+    }
+
+    /* Sticky Top Bar with 3-Dot Menu on Right */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--jade);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    .topbar-title {
+      font-family: 'Noto Serif Myanmar', Georgia, serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: center;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .menu-anchor { position: relative; }
+
+    .dots-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .dots-btn:hover,
+    .dots-btn[aria-expanded="true"] {
+      background: var(--jade-soft);
+      border-color: var(--jade);
+      color: var(--jade);
+    }
+
+    .dots-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: min(330px, calc(100vw - 24px));
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-menu);
+      padding: 8px;
+      z-index: 60;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+    .dots-dropdown.open { display: block; }
+
+    .dropdown-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 6px 12px 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+
+    .menu-item {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .menu-item:hover { background: #f2f6f5; }
+    .menu-item.active { background: var(--jade-soft); color: var(--jade); }
+
+    .item-num {
+      font-weight: 700;
+      font-size: 13px;
+      min-width: 24px;
+      color: var(--jade);
+      padding-top: 1px;
+    }
+    .item-text { flex: 1; display: flex; flex-direction: column; line-height: 1.4; }
+    .item-title { font-size: 14.5px; font-weight: 600; }
+    .item-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .menu-item.active .item-sub { color: var(--jade); opacity: 0.85; }
+
+    /* Main Card */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--jade);
+      border-radius: 20px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--jade-soft);
+      color: var(--jade);
+    }
+    .pill.neutral {
+      background: #f1f4f3;
+      color: var(--muted);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+    }
+    .pill.crimson {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      font-size: 12px;
+    }
+
+    h1.work-title {
+      font-family: 'Noto Serif Myanmar', Georgia, serif;
+      font-size: clamp(24px, 4vw, 32px);
+      line-height: 1.4;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .work-author {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: #f1f5f4;
+      padding: 6px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      font-family: 'Noto Sans Myanmar', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--jade); }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--jade);
+      box-shadow: 0 2px 8px rgba(15, 92, 77, 0.1);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .panel h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--jade);
+      margin: 20px 0 12px;
+      padding-left: 12px;
+      border-left: 4px solid var(--jade);
+    }
+    .panel h2:first-child { margin-top: 0; }
+
+    .panel p {
+      margin-bottom: 14px;
+      color: var(--ink);
+      line-height: 1.88;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: #fafcfb;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 14px;
+      margin: 16px 0 22px;
+      overflow-x: auto;
+    }
+    .diagram-box svg {
+      display: block;
+      width: 100%;
+      max-width: 820px;
+      height: auto;
+      margin: 0 auto;
+      font-family: 'Noto Sans Myanmar', sans-serif;
+    }
+    .diagram-title {
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--jade);
+      margin-bottom: 10px;
+    }
+
+    .core-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .core-list li {
+      position: relative;
+      padding: 12px 16px 12px 38px;
+      background: #f9fbfa;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--ink);
+      line-height: 1.8;
+    }
+    .core-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      color: var(--jade);
+      font-size: 14px;
+    }
+
+    .key-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .fact-box {
+      background: #f9fbfa;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .fact-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .fact-val {
+      font-size: 14px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .exam-tips {
+      background: var(--slate-soft);
+      border-left: 4px solid var(--slate);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 18px;
+      font-size: 14px;
+      color: #1f3147;
+    }
+    .exam-tips strong { display: block; margin-bottom: 4px; color: var(--slate); }
+
+    .callout-typo {
+      background: var(--crimson-soft);
+      border-left: 4px solid var(--crimson);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #5b1822;
+      margin-top: 16px;
+    }
+
+    /* Pager */
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .pager-btn {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--jade);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pager-btn:hover:not(:disabled) {
+      background: var(--jade-soft);
+      border-color: var(--jade);
+    }
+    .pager-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      color: var(--muted);
+    }
+    .pager-status {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px 20px 32px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .work-card { padding: 22px 18px; }
+      .key-facts { grid-template-columns: 1fr; }
+      .tab-btn { font-size: 14px; padding: 10px 10px; }
+      .topbar-title { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="part2.html">← အပိုင်း (၂) သို့</a>
+      <span class="topbar-title">စကားပြေရွေးချယ်ချက်</span>
+      <div class="menu-anchor">
+        <button type="button" class="dots-btn" id="menuBtn" aria-label="စကားပြေ ၈ ပုဒ် ရွေးချယ်ရန်" aria-expanded="false" aria-haspopup="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="5" r="2.2" />
+            <circle cx="12" cy="12" r="2.2" />
+            <circle cx="12" cy="19" r="2.2" />
+          </svg>
+        </button>
+        <div class="dots-dropdown" id="menuDropdown" role="menu" aria-label="စကားပြေ ၈ ပုဒ် စာရင်း">
+          <div class="dropdown-label">စကားပြေ ၈ ပုဒ် ရွေးချယ်ပါ</div>
+          <div id="menuList"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article class="work-card" id="workCard">
+      <div class="meta-row">
+        <span class="pill" id="workEra"></span>
+        <span class="pill neutral" id="workPages"></span>
+        <span class="pill crimson" id="workCounts"></span>
+      </div>
+      <h1 class="work-title" id="workTitle"></h1>
+      <p class="work-author" id="workAuthor"></p>
+
+      <div class="tabs" role="tablist" aria-label="အတ္ထုပ္ပတ္တိနှင့် ဆိုလိုရင်း">
+        <button type="button" class="tab-btn active" id="tabBio" role="tab" aria-selected="true" aria-controls="panelBio">အတ္ထုပ္ပတ္တိ</button>
+        <button type="button" class="tab-btn" id="tabCore" role="tab" aria-selected="false" aria-controls="panelCore">ဆိုလိုရင်း</button>
+      </div>
+
+      <section class="panel active" id="panelBio" role="tabpanel" aria-labelledby="tabBio"></section>
+      <section class="panel" id="panelCore" role="tabpanel" aria-labelledby="tabCore"></section>
+
+      <div class="pager">
+        <button type="button" class="pager-btn" id="prevBtn">← ယခင်</button>
+        <span class="pager-status" id="pagerStatus">1 / 8</span>
+        <button type="button" class="pager-btn" id="nextBtn">နောက် →</button>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    ဒွါဒသမတန်း (Grade 12) မြန်မာစာ · အပိုင်း (၂) အခန်း (၁) စကားပြေရွေးချယ်ချက်
+  </footer>
+
+  <script>
+    const proseWorks = [
+      {
+        num: "၁",
+        title: "ညောင်ရမ်းကြီးသမီး",
+        genre: "ကျောက်စာစကားပြေ",
+        era: "ပုဂံခေတ် (၁၃ ရာစု)",
+        author: "အလှူရှင်: သခင်ညောင်ရမ်းကြီးသမီး (နရပတိစည်သူမင်း သားတော်ကက်သူ၏ဇနီး)",
+        pages: "စာ 23–26 / PDF 35–38",
+        counts: "ခက်ဆစ် ၂၈ · မေးခွန်း ၅",
+        source: "ပုဂံခေတ်နှောင်း ကျောက်စာ",
+        dateInfo: "မြန်မာနှစ် ၆၀၄ ခုနှစ်",
+        notableWorks: "ကျောက်စာရေးထိုးသူအမည် ဖော်ပြထားခြင်းမရှိ",
+        honors: "ပုဂံခေတ် ဘာသာရေးနှင့် စကားပြေအမှတ်အသား စံပြကျောက်စာ",
+        bioParagraphs: [
+          "ညောင်ရမ်းကြီးသမီး စကားပြေသည် ပုဂံခေတ်နှောင်းပိုင်းတွင် ရေးထိုးခဲ့သော ကျောက်စာဖြစ်သည်။ ကျောက်စာရေးထိုးသူ အလှူရှင်မှာ နရပတိစည်သူမင်း၏ သားတော်ကက်သူ၏ ဇနီး <strong>ညောင်ရမ်းကြီးသမီး</strong> ဖြစ်ပြီး စာရေးဆရာအမည်ကိုမူ ဖော်ပြထားခြင်းမရှိပေ။",
+          "မြန်မာနှစ် ၆၀၄ ခုနှစ်တွင် ခင်ပွန်းကွယ်လွန်ပြီးနောက် အဖေ၊ အမေ၊ ခင်ပွန်းတို့ကို အမျှဝေရန် အလှူပြုလုပ်ခဲ့သည်။ အလှူပစ္စည်းများကို <strong>အတွင်းဥစ္စာ</strong> (အိမ်တွင်းသိမ်းဆည်းနိုင်သောပစ္စည်း) နှင့် <strong>အပြင်ဥစ္စာ</strong> (ကျောင်း/မြေ/စသည်) ဟူ၍ နှစ်မျိုးခွဲလှူဒါန်းကာ ရေစက်သွန်းချ အမျှပေးဝေထားသည်။",
+          "ခင်ပွန်းကွယ်လွန်၍ အနိစ္စရောက်ရာတွင် အပူမီးကိုငြိမ်းသတ်ရန် ဘာသာတရား၏ အဆုံးအမသည်သာ ငြိမ်းအေးရာဖြစ်ကြောင်း နားခိုရာအဖြစ် သိမြင်ကာ သာသနာတော် အရှည်တည်တံ့စေရေးအတွက် လှူဒါန်းခဲ့ခြင်းဖြစ်သည်။"
+        ],
+        coreDiagramTitle: "ပုဂံကျောက်စာ အလှူမှတ်တမ်း စနစ်တကျ ဖွဲ့စည်းပုံ ၄ ဆင့်",
+        coreDiagram: `
+          <svg viewBox="0 0 800 116" role="img" aria-label="အလှူမှတ်တမ်း ဖွဲ့စည်းပုံ ၄ ဆင့်">
+            <rect x="8" y="18" width="175" height="78" rx="12" fill="#e6f2ef" stroke="#0f5c4d" stroke-width="1.8"/>
+            <text x="95" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="#0f5c4d">၁။ အလှူပြုချိန်</text>
+            <text x="95" y="70" text-anchor="middle" font-size="12" fill="#141918">မြန်မာနှစ် ၆၀၄ ခုနှစ်</text>
+            <path d="M188 57 L208 57" stroke="#0f5c4d" stroke-width="2"/><path d="M202 51 L209 57 L202 63" fill="none" stroke="#0f5c4d" stroke-width="2"/>
+
+            <rect x="214" y="18" width="175" height="78" rx="12" fill="#fdf4e4" stroke="#8a5a00" stroke-width="1.8"/>
+            <text x="301" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="#8a5a00">၂။ ရည်ရွယ်ချက်</text>
+            <text x="301" y="70" text-anchor="middle" font-size="12" fill="#141918">အဖေ/အမေ/ခင်ပွန်း အမျှ</text>
+            <path d="M394 57 L414 57" stroke="#8a5a00" stroke-width="2"/><path d="M408 51 L415 57 L408 63" fill="none" stroke="#8a5a00" stroke-width="2"/>
+
+            <rect x="420" y="18" width="175" height="78" rx="12" fill="#f8ecee" stroke="#8b2635" stroke-width="1.8"/>
+            <text x="507" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="#8b2635">၃။ အလှူပစ္စည်း ၂ မျိုး</text>
+            <text x="507" y="70" text-anchor="middle" font-size="12" fill="#141918">အတွင်းဥစ္စာ + အပြင်ဥစ္စာ</text>
+            <path d="M600 57 L620 57" stroke="#8b2635" stroke-width="2"/><path d="M614 51 L621 57 L614 63" fill="none" stroke="#8b2635" stroke-width="2"/>
+
+            <rect x="626" y="18" width="166" height="78" rx="12" fill="#eaf0f6" stroke="#355070" stroke-width="1.8"/>
+            <text x="709" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="#355070">၄။ အမျှပေးဝေ</text>
+            <text x="709" y="70" text-anchor="middle" font-size="12" fill="#141918">ရေစက်သွန်းချ · သက်သေ</text>
+          </svg>`,
+        coreItems: [
+          "ပုဂံခေတ်စကားပြေအရေးအသား ထူးခြားမှုရှိခြင်း",
+          "အလှူပြုချိန်၊ အလှူပြုရသည့်ရည်ရွယ်ချက်၊ အလှူပစ္စည်း၊ အမျှဝေတို့ဖြင့် မှတ်တမ်းတင်ထားပုံ စနစ်ကျခြင်း",
+          "အလှူမှတ်တမ်းမှတစ်ဆင့်တွေ့ရသော ညောင်ရမ်းကြီးသမီး၏ စိတ်နေသဘောထား မြင့်မြတ်မှုနှင့် သဒ္ဓါထက်သန်ပုံတို့ကို ဖော်ပြခြင်းတို့ဖြစ်သည်။"
+        ],
+        examTip: "ခက်ဆစ်အဖွင့် ၂၈ ပုဒ်ပါဝင်သည့် ဒုတိယအများဆုံး စကားပြေဖြစ်သဖြင့် အတွင်းဥစ္စာ/အပြင်ဥစ္စာ၊ ရတနာ ၃ ပါး၊ နဝရတ် ၉ ပါး၊ အရပ်သုံးပါး၊ အသုန္ဓရေ စသည့် ဝေါဟာရများကို သေချာကျက်မှတ်ပါ။"
+      },
+      {
+        num: "၂",
+        title: "သစ္စာနှင့်ပညာ",
+        genre: "ဝတ္ထု (ပါရာယနဝတ္ထု)",
+        era: "အင်းဝခေတ် (၁၅ ရာစု)",
+        author: "ရှင်မဟာသီလဝံသ (ငယ်မည်: မောင်ညို · ပေလေးပင်ရှင်လေးပါး)",
+        pages: "စာ 27–30 / PDF 39–42",
+        counts: "ခက်ဆစ် ၂၁ · မေးခွန်း ၅",
+        source: "ပါရာယနဝတ္ထု",
+        dateInfo: "ကောဇာ ၈၁၅ (၁၄၅၃) – ကောဇာ ၈၈၀ (၁၅၁၈)*",
+        notableWorks: "ပါရမီတော်ခန်းပျို့၊ ဆုတောင်းခန်းပျို့၊ တောင်တွင်းလာပျို့၊ ပါရာယနဝတ္ထု၊ ရာဇဝင်ကျော်",
+        honors: "“သဒ္ဒါမှာ ရှင်မဟာကစ္စည်း၊ ကဗျာမှာ ရှင်မဟာသီလဝံသ” ဟု ကျော်ကြား",
+        bioParagraphs: [
+          "“သစ္စာနှင့်ပညာ” စကားပြေကို ရှင်မဟာသီလဝံသ ရေးသော <strong>ပါရာယနဝတ္ထု</strong> မှ ကောက်နုတ်ထားသည်။ ဆရာတော်သည် အင်းဝခေတ်တွင် ထင်ရှားသည့် <strong>“ပေလေးပင်ရှင်လေးပါး”</strong> အပါအဝင် ပုဂ္ဂိုလ်ကျော်တစ်ဦးဖြစ်ပြီး မြန်မာနှစ် ၈၁၅ (ခရစ်နှစ် ၁၄၅၃) တွင် တောင်တွင်းကြီးမြို့နယ် မြို့လုလင်ရွာ၌ ဖွားမြင်သည်။",
+          "နတ်မိုးလင်းဆရာတော်ထံ ပညာသင်ကြား၍ ရဟန်းပြုပြီးနောက် အင်းဝသို့ ကြွရောက်ကာ ဘုရင်မင်းခေါင် ကြည်ညိုသဖြင့် ရတနာဗိမာန်ကျောင်းကို လှူဒါန်းကိုးကွယ်ခဲ့သည်။ ရှင်မဟာရဋ္ဌသာရနှင့် ခေတ်ပြိုင်စာဆိုဖက်ဖြစ်သည်။",
+          "ပျို့ကဗျာများ ထွန်းကားသည့် အင်းဝခေတ်တွင် <em>ပါရာယနဝတ္ထု</em> နှင့် <em>ရာဇဝင်ကျော်</em> တို့ကို စကားပြေဖြင့် ရေးသားခဲ့ခြင်းမှာ စာပေသမိုင်းတွင် ထူးခြားလှသည်။"
+        ],
+        typoNote: "မှတ်ချက်: ကျောင်းသုံးစာအုပ် စာ 27 (PDF 39) တွင် ဆရာတော်ပျံလွန်နှစ် ကောဇာ ၈၈၀ ကို “(ခရစ်နှစ် ၁၇၁၈)” ဟု ပုံနှိပ်အမှားပါရှိပြီး၊ ကောဇာ + ၆၃၈ = ခရစ်နှစ် ဖြစ်သဖြင့် အမှန်မှာ <strong>၁၅၁၈</strong> ဖြစ်ပါသည်။",
+        coreDiagramTitle: "သစ္စာ ၃ ပါးနှင့် ပညာဖြင့် အသက်မွေးမှု ခွဲခြမ်းပုံ",
+        coreDiagram: `
+          <svg viewBox="0 0 800 170" role="img" aria-label="သစ္စာ ၃ ပါးနှင့် ပညာဖြင့် အသက်မွေးမှု">
+            <rect x="260" y="10" width="280" height="40" rx="10" fill="#0f5c4d"/>
+            <text x="400" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">သစ္စာ ၃ ပါး (ဤသုံးပါးလျှင် သစ္စာမည်)</text>
+            <line x1="400" y1="50" x2="400" y2="68" stroke="#0f5c4d" stroke-width="2"/>
+            <line x1="135" y1="68" x2="665" y2="68" stroke="#0f5c4d" stroke-width="2"/>
+            <line x1="135" y1="68" x2="135" y2="84" stroke="#0f5c4d" stroke-width="2"/>
+            <line x1="400" y1="68" x2="400" y2="84" stroke="#0f5c4d" stroke-width="2"/>
+            <line x1="665" y1="68" x2="665" y2="84" stroke="#0f5c4d" stroke-width="2"/>
+
+            <rect x="20" y="84" width="230" height="72" rx="12" fill="#e6f2ef" stroke="#0f5c4d" stroke-width="1.5"/>
+            <text x="135" y="112" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f5c4d">၁။ အမှန်ဆိုခြင်း</text>
+            <text x="135" y="135" text-anchor="middle" font-size="12" fill="#45514e">အမှန်တရားကို ပြောဆိုခြင်း</text>
+
+            <rect x="285" y="84" width="230" height="72" rx="12" fill="#fdf4e4" stroke="#8a5a00" stroke-width="1.5"/>
+            <text x="400" y="112" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8a5a00">၂။ မမှန်ကို ရှောင်ကြဉ်ခြင်း</text>
+            <text x="400" y="135" text-anchor="middle" font-size="12" fill="#45514e">မုသား/မမှန်စကား ရှောင်ခြင်း</text>
+
+            <rect x="550" y="84" width="230" height="72" rx="12" fill="#f8ecee" stroke="#8b2635" stroke-width="1.5"/>
+            <text x="665" y="112" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8b2635">၃။ အမြိုက်နိဗ္ဗာန်ချမ်းသာ</text>
+            <text x="665" y="135" text-anchor="middle" font-size="12" fill="#45514e">အမြတ်ဆုံး ပရမတ္ထသစ္စာ</text>
+          </svg>`,
+        coreItems: [
+          "အမှန်ဆိုသည်လည်းသစ္စာ၊ မမှန်ကိုရှောင်ကြဉ်သည်လည်းသစ္စာ၊ အမြိုက်နိဗ္ဗာန်ချမ်းသာလည်းသစ္စာ — ဤသုံးပါးလျှင် သစ္စာမည်ကြောင်း",
+          "သစ္စာစကားကြောင့်ရရှိသော အကျိုးကျေးဇူးများရရှိပုံ",
+          "ပညာဖြင့်အသက်မွေးသူနှင့် ပညာဖြင့်အသက်မမွေးသူတို့၏ ခြားနားပုံ",
+          "အင်းဝခေတ် ပါရာယနဝတ္ထုမှ စကားအသုံးအနှုန်းများ",
+          "သစ္စာနှင့်ပညာဝတ္ထုမှပေးသော လူ့အကျင့် ရဟန်းအကျင့်ကိုကျင့်၍ အသက်မွေးသောသူလျှင် အသက်မွေးသောသူဟူသမျှထက် မြတ်သည်ဟူသော ဗဟုသုတများဖြစ်သည်။"
+        ],
+        examTip: "အင်းဝခေတ် စကားအသုံးအနှုန်းများနှင့် ပညာဖြင့်အသက်မွေးသူ vs ပညာမဲ့အသက်မွေးသူ နှိုင်းယှဉ်ချက်ကို မှတ်သားထားပါ။"
+      },
+      {
+        num: "၃",
+        title: "ခေတ်",
+        genre: "သုတစာပေ",
+        era: "ကိုလိုနီခေတ် (၂၀ ရာစု)",
+        author: "တင်မောင်မြင့် / သိပ္ပံမောင်ဝ (အမည်ရင်း: ဦးစိန်တင်)",
+        pages: "စာ 31–36 / PDF 43–48",
+        counts: "ခက်ဆစ် ၁၅ · မေးခွန်း ၅",
+        source: "သုတစာပေဆောင်းပါး",
+        dateInfo: "၁၈၉၉ ဇွန် ၅ – ၁၉၄၂ ဇွန် ၆",
+        notableWorks: "ကလောင်အမည်များ: သိပ္ပံမောင်ဝ၊ တင်မောင်မြင့်၊ ခေတ်စမ်းမောင်၊ မောင်လူအေး",
+        honors: "၁၉၂၇ ပထမဆုံး မြန်မာစာဂုဏ်ထူးဘွဲ့ (B.A. Hons) နှင့် ICS အရာရှိ",
+        bioParagraphs: [
+          "ခေတ်စကားပြေကို <strong>တင်မောင်မြင့် (သိပ္ပံမောင်ဝ)</strong> ရေးသားခဲ့သည်။ ၁၈၉၉ ခုနှစ် ဇွန်လ ၅ ရက်တွင် မော်လမြိုင်မြို့ မုပွန်နတ်ကျွန်းရပ်၌ အဖ ဦးအုန်းရွှေ၊ အမိ ဒေါ်သစ်တို့မှ ဖွားမြင်ပြီး အမည်ရင်းမှာ ဦးစိန်တင်ဖြစ်သည်။",
+          "၁၉၂၄ ခုနှစ် အိုင်အေစာမေးပွဲတွင် မြန်မာဘာသာ ပထမရ၍ “သာဒိုးအောင်” ဆု ရရှိခဲ့ပြီး ၁၉၂၇ ခုနှစ်တွင် <strong>ပထမဆုံး မြန်မာစာဂုဏ်ထူးဘွဲ့ (B.A. Hons)</strong> ရရှိသူဖြစ်သည်။ ၁၉၂၇–၁၉၂၉ အထိ တက္ကသိုလ်နည်းပြတာဝန် ထမ်းဆောင်ပြီး အင်္ဂလန်တွင် အိုင်စီအက်စ် (ICS) စာမေးပွဲအောင်ကာ မြို့အုပ်၊ နယ်ပိုင်ဝန်ထောက်၊ အရေးပိုင်၊ ဒုတိယအတွင်းဝန် စသည့်ရာထူးများဖြင့် တာဝန်ထမ်းဆောင်ခဲ့သည်။",
+          "ကျစ်လျစ်ဆန်းသစ်သော ခေတ်စမ်းစကားပြေ အရေးအသားဖြင့် ဆောင်းပါးများစွာ ရေးသားခဲ့ပြီး ၁၉၄၂ ခုနှစ် ဇွန်လ ၆ ရက်တွင် ကွယ်လွန်ခဲ့သည်။"
+        ],
+        coreDiagramTitle: "“ခေတ်” သဘောတရား ခွဲခြမ်းပြသပုံ",
+        coreDiagram: `
+          <svg viewBox="0 0 800 175" role="img" aria-label="ခေတ်စားခြင်းနှင့် ခေတ်ဆန်ခြင်း နှိုင်းယှဉ်ပုံ">
+            <rect x="20" y="20" width="350" height="135" rx="14" fill="#eaf0f6" stroke="#355070" stroke-width="1.8"/>
+            <text x="195" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="#355070">ခေတ်စားသည် (Trend)</text>
+            <line x1="50" y1="68" x2="340" y2="68" stroke="#c3d2e0" stroke-width="1"/>
+            <text x="195" y="98" text-anchor="middle" font-size="13" fill="#141918">တစ်စုံတစ်ခုသော အရာသည်</text>
+            <text x="195" y="122" text-anchor="middle" font-size="13" fill="#141918">ယခုခဏကာလတွင် ထင်ပေါ်၍</text>
+            <text x="195" y="144" text-anchor="middle" font-size="13" font-weight="600" fill="#355070">လူကြိုက်များခြင်း (ယာယီသဘော)</text>
+
+            <rect x="430" y="20" width="350" height="135" rx="14" fill="#e6f2ef" stroke="#0f5c4d" stroke-width="1.8"/>
+            <text x="605" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="#0f5c4d">ခေတ်ဆန်သည် (Modernity)</text>
+            <rect x="452" y="70" width="144" height="68" rx="10" fill="#ffffff" stroke="#0f5c4d" stroke-width="1.4"/>
+            <text x="524" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#0f5c4d">ကောင်းသော</text>
+            <text x="524" y="120" text-anchor="middle" font-size="11.5" fill="#45514e">တိုးတက်/အကျိုးရှိ</text>
+
+            <rect x="614" y="70" width="144" height="68" rx="10" fill="#f8ecee" stroke="#8b2635" stroke-width="1.4"/>
+            <text x="686" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#8b2635">ဆိုးသော</text>
+            <text x="686" y="120" text-anchor="middle" font-size="11.5" fill="#45514e">အပေါ်ယံ/အတုယူမှား</text>
+          </svg>`,
+        coreItems: [
+          "ခေတ်စားသည်ဆိုသည်မှာ တစ်စုံတစ်ခုသောအရာသည် ယခုခဏကာလတွင် ထင်ပေါ်၍ လူကြိုက်များသည်ကို ဆိုလိုကြောင်း",
+          "ခေတ်ဆန်သည်ဆိုသည်မှာ ယခုကာလနှင့်ဆိုင်သောအရာအမျိုးမျိုး နှစ်သက်ခြင်းကို ဆိုလိုကြောင်း၊ ကောင်းသောခေတ်ဆန်ခြင်းနှင့် ဆိုးသောခေတ်ဆန်ခြင်း နှစ်မျိုးရှိသည်ကို ဖော်ပြထားကြောင်း",
+          "တင်မောင်မြင့်(သိပ္ပံမောင်ဝ)၏ စကားအသုံးအနှုန်းများနှင့် စကားပြေအရေးအသားတို့သည် ကျစ်လျစ်ပြီး ဆန်းသစ်မှုရှိကြောင်း"
+        ],
+        examTip: "ကောင်းသောခေတ်ဆန်ခြင်းကိုသာ တီထွင်အားပေးရန် ဆရာသိပ္ပံမောင်ဝ၏ အကြံပြုချက်ကို ဝါကျတိုအရေးအသားပုံစံနှင့် တွဲဖက်မှတ်ပါ။"
+      },
+      {
+        num: "၄",
+        title: "မလုပ်မစား",
+        genre: "ဝတ္ထုတို",
+        era: "ကိုလိုနီခေတ် (၂၀ ရာစု)",
+        author: "ပီမိုးနင်း (ငယ်မည်: မောင်မိုးနှင်း / မောင်ကျော်ညွန့်)",
+        pages: "စာ 37–44 / PDF 49–56",
+        counts: "ခက်ဆစ် ၂၀ · မေးခွန်း ၅",
+        source: "ပီမိုးနင်း၏ ဝတ္ထုတို",
+        dateInfo: "၁၈၈၃ နိုဝင်ဘာ ၅ – ၁၉၄၀ ဇန်နဝါရီ ၆",
+        notableWorks: "နေရီရီ၊ ပွဲစားကြီးသားအဖနှင့်မြမြ၊ မေတ္တာနှင့်သူရာ (ရုပ်ရှင်ဇာတ်ညွှန်း)",
+        honors: "၁၉၂၀ ပထမဆုံး မြန်မာ့ရုပ်ရှင်ဇာတ်ညွှန်းရေးဆရာ",
+        bioParagraphs: [
+          "ဆရာပီမိုးနင်းကို ၁၈၈၃ ခုနှစ် နိုဝင်ဘာလ ၅ ရက်တွင် သုံးဆယ်မြို့ ရွာမရပ်၌ အဖ ဦးရွှေဝမ်း၊ အမိ ဒေါ်စိန်နုတို့က ဖွားမြင်သည်။ အင်္ဂလိပ်ကျောင်းအမည် Phillip (P) ကို ငယ်မည် မိုးနှင်းနှင့်ပေါင်းကာ <strong>ပီမိုးနင်း</strong> ဟူသော ကလောင်အမည်ကို ယူခဲ့သည်။",
+          "ပြင်သစ်ပြည် ပဲရစ်မြို့ခွဲ ရွှေနယ်ကောလိပ် သိပ္ပံကျောင်းတွင် လက်တင်နှင့် လောကီလောကုတ္တရာပညာများ ဆည်းပူးခဲ့ပြီး ၁၉၁၂ တွင် မြန်မာပြည်ပြန်ရောက်ကာ သူရိယနှင့် ပညာအလင်းသတင်းစာတိုက်တို့တွင် လုပ်ကိုင်ခဲ့သည်။",
+          "၁၉၂၀ ပြည့်နှစ်တွင် ရိုက်ကူးခဲ့သော ပထမဆုံးမြန်မာ့ရုပ်ရှင် <strong>“မေတ္တာနှင့်သူရာ”</strong> ၏ ပထမဆုံးဇာတ်ညွှန်းကို ရေးသားခဲ့သည်။ ၁၉၄၀ ပြည့်နှစ် ဇန်နဝါရီလ ၆ ရက်တွင် ကွယ်လွန်ခဲ့သည်။"
+        ],
+        coreDiagramTitle: "မလုပ်မစား ဝတ္ထုတို ဇာတ်လမ်းနှင့် ဘဝသင်ခန်းစာ စီးဆင်းပုံ",
+        coreDiagram: `
+          <svg viewBox="0 0 800 120" role="img" aria-label="မလုပ်မစား ဇာတ်လမ်းစီးဆင်းပုံ">
+            <rect x="8" y="20" width="175" height="78" rx="12" fill="#f8ecee" stroke="#8b2635" stroke-width="1.8"/>
+            <text x="95" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="#8b2635">ဦးရွှေသာ (ဖခင်)</text>
+            <text x="95" y="72" text-anchor="middle" font-size="11.5" fill="#141918">မရဏလမ်းနီး · သားအတွက်</text>
+            <path d="M188 59 L208 59" stroke="#8b2635" stroke-width="2"/><path d="M202 53 L209 59 L202 65" fill="none" stroke="#8b2635" stroke-width="2"/>
+
+            <rect x="214" y="20" width="175" height="78" rx="12" fill="#fdf4e4" stroke="#8a5a00" stroke-width="1.8"/>
+            <text x="301" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="#8a5a00">ကတိသစ္စာတောင်း</text>
+            <text x="301" y="72" text-anchor="middle" font-size="11.5" fill="#141918">မလုပ်ဘဲ မစားရန် ကတိ</text>
+            <path d="M394 59 L414 59" stroke="#8a5a00" stroke-width="2"/><path d="M408 53 L415 59 L408 65" fill="none" stroke="#8a5a00" stroke-width="2"/>
+
+            <rect x="420" y="20" width="175" height="78" rx="12" fill="#eaf0f6" stroke="#355070" stroke-width="1.8"/>
+            <text x="507" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="#355070">မောင်ရင် ကြိုးစားမှု</text>
+            <text x="507" y="72" text-anchor="middle" font-size="11.5" fill="#141918">ဖခင်ကတိအတိုင်း အလုပ်လုပ်</text>
+            <path d="M600 59 L620 59" stroke="#355070" stroke-width="2"/><path d="M614 53 L621 59 L614 65" fill="none" stroke="#355070" stroke-width="2"/>
+
+            <rect x="626" y="20" width="166" height="78" rx="12" fill="#e6f2ef" stroke="#0f5c4d" stroke-width="1.8"/>
+            <text x="709" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="#0f5c4d">ကျေးဇူးသိခြင်း</text>
+            <text x="709" y="72" text-anchor="middle" font-size="11.5" fill="#141918">အလုပ် = စိတ်ရောဂါဆေး</text>
+          </svg>`,
+        coreItems: [
+          "ဦးရွှေသာသည် မမာမကျန်းဖြစ်ကာ မရဏလမ်းသို့ရောက်ခါနီး ခိုကိုးရာမဲ့မျက်နှာငယ်စွာ ကျန်ရစ်ခဲ့မည့် သားအတွက် ကြံရာမရဖြစ်နေပုံ",
+          "မိမိလုပ်သောအလုပ်နှင့်ထိုက်တန်သည့် အစာကို စားရမည့်အကြောင်းခေါ်၍ ကတိတောင်းပုံ",
+          "မောင်ရင်သည် ကွယ်လွန်သူ ကျေးဇူးရှင်ဖခင်ကြီးကို ပေးထားသည့် ကတိအတိုင်းနေပုံ",
+          "နောက်ဆုံးငါ့အား မဆင်းရဲနိုင်သော ကတိသစ္စာကိုအထားခိုင်း၍ သွားပေခြင်းတကား ဟု စဉ်းစားကာ ဖခင်ကြီးကို ကျေးဇူးတင်လျက်ရှိပုံ",
+          "မလုပ်မစားဝတ္ထုတိုမှပေးသော အလုပ်လုပ်ခြင်းသည် စိတ်ရောဂါအတွက် အကောင်းဆုံးဆေးဖြစ်သည်ဟူသည့် သုတရသများရပါသည်။"
+        ],
+        examTip: "ဇာတ်ကောင် ၄ ဦး (ဦးရွှေသာ၊ မောင်ရင်၊ သူကြီး၊ မယ်လုံ) ၏ စရိုက်ဖွဲ့စည်းပုံနှင့် ဖခင်မေတ္တာကို အလေးထားလေ့လာပါ။"
+      },
+      {
+        num: "၅",
+        title: "စာဘူးတောင်း",
+        genre: "ဆောင်းပါး",
+        era: "လွတ်လပ်ရေးခေတ် (၂၀ ရာစု)",
+        author: "ဒဂုန်ဦးစန်းငွေ",
+        pages: "စာ 45–51 / PDF 57–63",
+        counts: "ခက်ဆစ် ၁၄ · မေးခွန်း ၅",
+        source: "ဒဂုန်ဦးစန်းငွေ၏ စာဘူးတောင်း စာအုပ်",
+        dateInfo: "၁၉၁၀ ဇူလိုင် ၁၉ – ၁၉၉၁ အောက်တိုဘာ ၂၀",
+        notableWorks: "ကလောင်ခွဲ: ပေါက္ကံမောင်တင်၊ သိရိဓမ္မာစာဆို၊ ဒဂုန်မောင်စံသူ · ဇာတ်ညွှန်းများ",
+        honors: "ဒဂုန်မဂ္ဂဇင်း အယ်ဒီတာချုပ်၊ မြန်မာစာအဖွဲ့ အချိန်ပြည့်အဖွဲ့ဝင်",
+        bioParagraphs: [
+          "ဆရာဒဂုန်ဦးစန်းငွေကို ၁၉၁၀ ပြည့်နှစ် ဇူလိုင်လ ၁၉ ရက်တွင် ကျောက်ပန်းတောင်းမြို့နယ် တည်ပင်ရွာ၌ အဖ ဦးအောင်ဇေယျ၊ အမိ ဒေါ်သဲအူတို့က ဖွားမြင်သည်။ အသက် ၂၀ တွင် ရဟန်းတက်၍ မန္တလေးနှင့် မုံရွာတို့တွင် လောကုတ္တရာစာပေများ သင်ကြားခဲ့ပြီး ၂၆ နှစ်တွင် လူဝတ်လဲခဲ့သည်။",
+          "ဒဂုန်မဂ္ဂဇင်း အယ်ဒီတာချုပ်၊ မြန်မာနိုင်ငံစာရေးဆရာအသင်း အမှုဆောင်၊ မြန်မာစာပေကော်မရှင်နှင့် မြန်မာစာအဖွဲ့ ဦးစီးဌာန အချိန်ပြည့်အဖွဲ့ဝင် စသည့်တာဝန်များ ထမ်းဆောင်ခဲ့သည်။",
+          "<em>စာဘူးတောင်း</em> ဆောင်းပါးသည် စာဝတီငှက်ကလေး၏ အသိုက်ဆောက်ပုံကို ဗုဒ္ဓမြတ်စွာ၏ <strong>“ကြီးပွားရေးလမ်းညွှန်” (သမ္ပဒါ ၄ ပါး)</strong> နှင့် ယှဉ်တွဲတင်ပြထားသည်။"
+        ],
+        coreDiagramTitle: "ကြီးပွားရေးလမ်းညွှန် (သမ္ပဒါ ၄ ပါး) နှင့် စာဝတီငှက်",
+        coreDiagram: `
+          <svg viewBox="0 0 800 170" role="img" aria-label="သမ္ပဒါ ၄ ပါး ကြီးပွားရေးလမ်းညွှန်">
+            <rect x="20" y="20" width="180" height="125" rx="14" fill="#e6f2ef" stroke="#0f5c4d" stroke-width="1.8"/>
+            <text x="110" y="52" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f5c4d">၁။ ဥဋ္ဌာနသမ္ပဒါ</text>
+            <text x="110" y="80" text-anchor="middle" font-size="12" fill="#141918">ထကြွလုံ့လဝီရိယ</text>
+            <text x="110" y="102" text-anchor="middle" font-size="11.5" fill="#45514e">(ပျင်းရိခြင်းကို ဖယ်ရှား)</text>
+
+            <rect x="214" y="20" width="180" height="125" rx="14" fill="#eaf0f6" stroke="#355070" stroke-width="1.8"/>
+            <text x="304" y="52" text-anchor="middle" font-size="13.5" font-weight="700" fill="#355070">၂။ အာရက္ခသမ္ပဒါ</text>
+            <text x="304" y="80" text-anchor="middle" font-size="12" fill="#141918">စောင့်ရှောက်ထိန်းသိမ်း</text>
+            <text x="304" y="102" text-anchor="middle" font-size="11.5" fill="#45514e">(စနစ်ကျ/သန့်ရှင်း)</text>
+
+            <rect x="408" y="20" width="180" height="125" rx="14" fill="#fdf4e4" stroke="#8a5a00" stroke-width="1.8"/>
+            <text x="498" y="52" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8a5a00">၃။ ကလျာဏမိတ္တ</text>
+            <text x="498" y="80" text-anchor="middle" font-size="12" fill="#141918">မိတ်ဆွေကောင်းရှိခြင်း</text>
+            <text x="498" y="102" text-anchor="middle" font-size="11.5" fill="#45514e">(ကောင်းသူနှင့် ပေါင်းသင်း)</text>
+
+            <rect x="602" y="20" width="180" height="125" rx="14" fill="#f8ecee" stroke="#8b2635" stroke-width="1.8"/>
+            <text x="692" y="52" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8b2635">၄။ သမဇီဝိတာ</text>
+            <text x="692" y="80" text-anchor="middle" font-size="12" fill="#141918">မျှတစွာ အသက်မွေးခြင်း</text>
+            <text x="692" y="102" text-anchor="middle" font-size="11.5" fill="#45514e">(ဝင်ငွေ/ထွက်ငွေ ချိန်ညှိ)</text>
+          </svg>`,
+        coreItems: [
+          "စာဝတီငှက်ကလေးများသည် နေရာထိုင်ခင်းနှင့်ပတ်သက်၍ လွန်စွာအသန့်အပြန့်ကြိုက်ပြီး အသိုက်အမြုံကိုလည်း မြင့်သောနေရာကိုမှရွေး၍ ဆောက်ခြင်း၊ စနစ်ကျခြင်းနှင့် သန့်ရှင်းခြင်း",
+          "ကြီးပွားမှုကို ကာဆီးဟန့်တားထားတတ်သည်ကား ပျင်းရိခြင်းဖြစ်ပြီး ပျင်းရိခြင်းကြောင့် လူ့ဘဝအညွန့်ကျိုးခြင်းနှင့် လူအထွက်ကျခြင်း",
+          "ချမ်းသာစွာနေထိုင်နည်းများကို တင်ပြထားခြင်း",
+          "ဆရာဦးစန်းငွေ၏ ဆောင်းပါးစကားပြေ အရေးအသားသည် ဗုဒ္ဓ၏အဆိုအမိန့်များနှင့် ယှဉ်တွဲဖော်ပြထားခြင်းဖြစ်သည်။"
+        ],
+        examTip: "စာဝတီငှက်အသိုက်ဆောက်ပုံ အသေးစိတ်နှင့် “ကြီးပွားမှုကို ကာဆီးဟန့်တားတတ်သည်ကား ပျင်းရိခြင်းဖြစ်သည်” ဟူသော အဆိုကို စာစီကုံးနိုင်ရန် လေ့ကျင့်ပါ။"
+      },
+      {
+        num: "၆",
+        title: "ဦးဖေမောင်တင်",
+        genre: "အတ္ထုပ္ပတ္တိ",
+        era: "လွတ်လပ်ရေးခေတ်",
+        author: "မင်းယုဝေ (အမည်ရင်း: ဦးဝင်းမောင်)",
+        pages: "စာ 52–56 / PDF 64–68",
+        counts: "ခက်ဆစ် ၆ · မေးခွန်း ၅",
+        source: "ပထမမြန်မာများ စာအုပ်",
+        dateInfo: "၁၉၂၈ စက်တင်ဘာ ၂၆ – ၂၀၂၁ ဇူလိုင် ၂၉",
+        notableWorks: "အီစွတ်ပုံပြင်များ၊ ရေခပ်ချိန်ကဗျာများ၊ ပထမမြန်မာများ",
+        honors: "အမျိုးသားစာပေတစ်သက်တာဂုဏ်ထူးဆောင်ဆု (၂၀၁၂)",
+        bioParagraphs: [
+          "ဆရာမင်းယုဝေကို ဧရာဝတီတိုင်း ကန်ကြီးထောင့်မြို့တွင် အဖ ဦးထွန်းဆိုင်၊ အမိ ဒေါ်သင်တို့က ၁၉၂၈ ခုနှစ် စက်တင်ဘာလ ၂၆ ရက်တွင် ဖွားမြင်သည်။ ရန်ကုန်တက္ကသိုလ်မှ ဝိဇ္ဇာဘွဲ့ရရှိပြီး လန်ဒန်တက္ကသိုလ် အရှေ့တိုင်းနှင့် အာဖရိကဘာသာရပ်များကျောင်းမှ အဘိဓာန်ပညာရပ် သင်ယူခဲ့သည်။",
+          "စာပေဗိမာန်ဘာသာပြန်အဖွဲ့၊ မြဝတီပုံနှိပ်တိုက် အယ်ဒီတာချုပ်၊ မြန်မာစာအဖွဲ့ဝင်အဖြစ် ဆောင်ရွက်ခဲ့ပြီး ၂၀၂၁ ခုနှစ် ဇူလိုင်လ ၂၉ ရက်တွင် ကွယ်လွန်ခဲ့သည်။",
+          "<em>ဦးဖေမောင်တင်</em> အတ္ထုပ္ပတ္တိတွင် ဆရာကြီးဦးဖေမောင်တင်၏ မြန်မာစာပေထွန်းကားရေးအတွက် အစွမ်းကုန်ကြိုးစားဆောင်ရွက်ချက်များနှင့် မြန်မာစာပေအပေါ် ချစ်မြတ်နိုးမှုကို လေးစားအတုယူဖွယ် တင်ပြထားသည်။"
+        ],
+        coreDiagramTitle: "ဆရာကြီးဦးဖေမောင်တင်၏ သမိုင်းဝင် မှတ်တိုင် ၄ ရပ်",
+        coreDiagram: `
+          <svg viewBox="0 0 800 130" role="img" aria-label="ဦးဖေမောင်တင် မှတ်တိုင် ၄ ရပ်">
+            <line x1="60" y1="54" x2="740" y2="54" stroke="#0f5c4d" stroke-width="3"/>
+            <circle cx="110" cy="54" r="9" fill="#0f5c4d"/>
+            <text x="110" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#0f5c4d">၁၉၁၂ ခုနှစ်</text>
+            <text x="110" y="84" text-anchor="middle" font-size="12" fill="#141918">ပထမဆုံး မြန်မာပါမောက္ခ</text>
+            <text x="110" y="104" text-anchor="middle" font-size="11.5" fill="#45514e">(အသက် ၂၄ နှစ်သာ)</text>
+
+            <circle cx="305" cy="54" r="9" fill="#355070"/>
+            <text x="305" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#355070">အောက်စဖို့ဒ်ကျမ်း ၂ စောင်</text>
+            <text x="305" y="84" text-anchor="middle" font-size="12" fill="#141918">အဋ္ဌသာလိနီ · ဝိသုဒ္ဓိမဂ်</text>
+            <text x="305" y="104" text-anchor="middle" font-size="11.5" fill="#45514e">(ပါဠိ → အင်္ဂလိပ်)</text>
+
+            <circle cx="500" cy="54" r="9" fill="#8b2635"/>
+            <text x="500" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#8b2635">ခေတ်စမ်းစာပေ</text>
+            <text x="500" y="84" text-anchor="middle" font-size="12" fill="#141918">ဝေါဟာရတီထွင်အသုံးပြု</text>
+            <text x="500" y="104" text-anchor="middle" font-size="11.5" fill="#45514e">(မြန်မာစာပေထွန်းကား)</text>
+
+            <circle cx="695" cy="54" r="9" fill="#8a5a00"/>
+            <text x="695" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#8a5a00">ဘက်စုံထူးချွန်</text>
+            <text x="695" y="84" text-anchor="middle" font-size="12" fill="#141918">ပညာ + အားကစား</text>
+            <text x="695" y="104" text-anchor="middle" font-size="11.5" fill="#45514e">+ အနုပညာ</text>
+          </svg>`,
+        coreItems: [
+          "၁၉၁၂ ခုနှစ်တွင် ဆရာကြီးဦးဖေမောင်တင်မှစ၍ မြန်မာလူမျိုး ပါမောက္ခ ဟု စတင်ပေါ်ထွန်းလာပုံ",
+          "ပါမောက္ခဖြစ်ချိန်တွင် ဆရာကြီးသည် အသက် ၂၄ နှစ် အရွယ်သာရှိပုံ",
+          "တက္ကသိုလ်၌ မြန်မာစာပေထွန်းကားရေးကို အစွမ်းကုန်ကြိုးစားဆောင်ရွက်သည်၊ အဋ္ဌသာလိနီ အဋ္ဌကထာကျမ်းနှင့် ဝိသုဒ္ဓိမဂ်ကျမ်း အဋ္ဌကထာကျမ်းတို့ကို ပါဠိဘာသာမှ အင်္ဂလိပ်ဘာသာသို့ ပြန်ဆိုခဲ့သည်။",
+          "“ခေတ်စမ်းစာပေ” ဟူသောဝေါဟာရကို ဆရာကြီး တီထွင်အသုံးပြုခဲ့ပုံ",
+          "ဆရာကြီးသည် ပညာဘက်တွင် ထူးချွန်သကဲ့သို့ အားကစားနှင့်အနုပညာဘက်တွင်လည်း ထူးချွန်သူဖြစ်သည်။"
+        ],
+        examTip: "ခက်ဆစ်အနည်းဆုံး (၆ ပုဒ်) ဖြစ်ပြီး ၁၉၁၂၊ အသက် ၂၄ နှစ်၊ အဋ္ဌသာလိနီ/ဝိသုဒ္ဓိမဂ် နှင့် ၁၉၃၂ ဝိုင်အမ်ဘီအေ မိန့်ခွန်းတို့ကို အတိအကျမှတ်ထားပါ။"
+      },
+      {
+        num: "၇",
+        title: "အဖြူနှင့်အနက်",
+        genre: "ရသစာတမ်း",
+        era: "မျက်မှောက်ခေတ် (၂၁ ရာစု)",
+        author: "မောင်ခင်မင်(ဓနုဖြူ) (အမည်ရင်း: ဦးခင်အေး)",
+        pages: "စာ 57–61 / PDF 69–73",
+        counts: "ခက်ဆစ် ၁၅ · မေးခွန်း ၅",
+        source: "မောင်ရုပ်ဆိုးနှင့် မယ်မဒ္ဒီ ရသစာတမ်းများ",
+        dateInfo: "၁၉၄၀ ဇန်နဝါရီ ၂ – ယခု",
+        notableWorks: "စာအုပ် ၁၀၀ ကျော် · စကားပြေသဘောတရား၊ လက်တွေ့အတ္ထဗေဒနိဒါန်း",
+        honors: "D.Litt (၂၀၀၂) · ဝိဇ္ဇာပညာထူးချွန်တံဆိပ် (ပထမ/ဒုတိယဆင့်)",
+        bioParagraphs: [
+          "ဆရာမောင်ခင်မင်(ဓနုဖြူ) ကို ၁၉၄၀ ပြည့်နှစ် ဇန်နဝါရီလ ၂ ရက်တွင် ဓနုဖြူမြို့နယ် ကျုံတနီးရွာ၌ ဖွားမြင်သည်။ ရန်ကုန်တက္ကသိုလ် မြန်မာစာဌာန ပါမောက္ခ(ဌာနမှူး) အဖြစ်မှ အငြိမ်းစားယူခဲ့ပြီး ၂၀၀၂ ခုနှစ်တွင် ဂုဏ်ထူးဆောင်စာပေပါရဂူဘွဲ့ (D.Litt) ချီးမြှင့်ခံခဲ့ရသည်။",
+          "စာအုပ် ၁၀၀ ကျော် ပြုစုခဲ့ပြီး အမျိုးသားစာပေဆုများ၊ စာပေဗိမာန်ဆုများနှင့် ထွန်းဖောင်ဒေးရှင်းစာပေဆုများ ရရှိခဲ့သည်။ <strong>အပိုင်း-၃ အရေးသင်ခန်းစာ ၆ ပုဒ်လုံး</strong> သည်လည်း ဆရာ၏ စာအုပ်မှ ထုတ်နုတ်ထားခြင်း ဖြစ်သည်။"
+        ],
+        coreDiagramTitle: "အဖြူနှင့်အနက် · မျှော်လင့်ချက်နှင့် ခံစားချက် ၂×၂ ဇယား",
+        coreDiagram: `
+          <svg viewBox="0 0 800 210" role="img" aria-label="အဖြူနှင့်အနက် ခံစားချက် ၂x၂ ဇယား">
+            <!-- Headers -->
+            <text x="315" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#0f5c4d">တကယ်ဖြစ်လာ: ဝမ်းသာစရာ</text>
+            <text x="615" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#8b2635">တကယ်ဖြစ်လာ: ဝမ်းနည်းစရာ</text>
+            <text x="86" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#45514e">မျှော်လင့်ချက်:</text>
+            <text x="86" y="106" text-anchor="middle" font-size="12" fill="#0f5c4d">ဝမ်းသာစရာ (အဖြူ)</text>
+            <text x="86" y="164" text-anchor="middle" font-size="12.5" font-weight="700" fill="#45514e">မျှော်လင့်ချက်:</text>
+            <text x="86" y="182" text-anchor="middle" font-size="12" fill="#8b2635">ဝမ်းနည်းစရာ (အနက်)</text>
+
+            <!-- Cells -->
+            <rect x="170" y="42" width="290" height="72" rx="12" fill="#e6f2ef" stroke="#0f5c4d" stroke-width="1.5"/>
+            <text x="315" y="84" text-anchor="middle" font-size="14" font-weight="600" fill="#0f5c4d">ဝမ်းသာရုံသာ</text>
+
+            <rect x="470" y="42" width="290" height="72" rx="12" fill="#f8ecee" stroke="#8b2635" stroke-width="2"/>
+            <text x="615" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#8b2635">ပို၍ ပို၍ ဝမ်းနည်းရသည်!</text>
+            <text x="615" y="98" text-anchor="middle" font-size="11.5" fill="#5b1822">(အဆိုးကို ကြိုမတွေးထား၍)</text>
+
+            <rect x="170" y="124" width="290" height="72" rx="12" fill="#e6f2ef" stroke="#0f5c4d" stroke-width="2.5"/>
+            <text x="315" y="158" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f5c4d">ပို၍ ပို၍ ဝမ်းသာရသည်!</text>
+            <text x="315" y="180" text-anchor="middle" font-size="11.5" fill="#0f5c4d">(အကောင်းဆုံး စိတ်ဓာတ်ပြင်ဆင်မှု)</text>
+
+            <rect x="470" y="124" width="290" height="72" rx="12" fill="#f1f4f3" stroke="#9aa8a4" stroke-width="1.5"/>
+            <text x="615" y="166" text-anchor="middle" font-size="14" font-weight="600" fill="#45514e">ဝမ်းနည်းရုံသာ (ခံနိုင်ရည်ရှိ)</text>
+          </svg>`,
+        coreItems: [
+          "ဝမ်းသာစရာကို မျှော်လင့်၍ ဝမ်းသာစရာဖြစ်လာသောအခါ ဝမ်းသာရပုံ",
+          "ဝမ်းနည်းစရာကို မျှော်လင့်ထားသော်လည်း ဝမ်းသာစရာ ဖြစ်လာသောအခါတွင်ကား ပို၍ ပို၍ ဝမ်းသာရပုံ",
+          "ဝမ်းနည်းစရာကို မျှော်လင့်ထား၍ ဝမ်းနည်းစရာ ဖြစ်လာသောအခါ ဝမ်းနည်းရပုံ",
+          "ဝမ်းသာစရာကို မျှော်လင့်ထားသော်လည်း ဝမ်းနည်းစရာ ဖြစ်လာသောအခါတွင်ကား ပို၍ ပို၍ ဝမ်းနည်းပုံ",
+          "အကောင်းဆုံးအခြေအနေတွင် ရှိနေစေကာမူ အဆိုးဆုံးကို ကြိုတင်မျှော်လင့်ထားတတ်သည့် စိတ်ဓာတ်မျိုးမွေးမြူနိုင်အောင် အားထုတ်သင့်ပုံ",
+          "ဆရာမောင်ခင်မင်(ဓနုဖြူ)၏ ဤရသစာတမ်းအရေးအသားကို ပဝါဖြူနှင့် ဖဲထီးအနက်တို့ဖြင့် ထင်ရှားအောင် နှိုင်းယှဉ်ဖော်ပြထားသည်"
+        ],
+        examTip: "လက်ကိုင်ပဝါဖြူ (မျှော်လင့်ထားသော အကောင်း) နှင့် ဖဲထီးနက် (ကြိုတင်ပြင်ဆင်ထားသော အဆိုး) တင်စားချက်ကို လေ့ကျင့်ခန်း ၄/၅ စာစီကုံးရာတွင် အသုံးချပါ။"
+      },
+      {
+        num: "၈",
+        title: "စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း",
+        genre: "ဆောင်းပါး",
+        era: "မျက်မှောက်ခေတ်",
+        author: "ဒေါက်တာကျော်စိန်",
+        pages: "စာ 62–72 / PDF 74–84",
+        counts: "ခက်ဆစ် ၃၇ · မေးခွန်း ၅",
+        source: "သင့်ဘဝတွက်တာ အသုံးချစိတ်ပညာ",
+        dateInfo: "၁၉၃၂ –",
+        notableWorks: "သင့်ဘဝတွက်တာ အသုံးချစိတ်ပညာ၊ လူငယ်လမ်းညွှန်၊ တို့ချစ်သည့်တို့နိုင်ငံတော်",
+        honors: "ကိုလံဘီယာတက္ကသိုလ် Ph.D (၁၉၆၆) · စာပေဗိမာန် ပထမဆု (၁၉၇၃)",
+        bioParagraphs: [
+          "ဒေါက်တာကျော်စိန်ကို ၁၉၃၂ ခုနှစ်တွင် အဖ ဦးစိန်ခိုင်၊ အမိ ဒေါ်သက်စုတို့မှ ပဲခူးမြို့၌ ဖွားမြင်သည်။ ၁၉၆၆ ခုနှစ်တွင် အမေရိကန်ပြည်ထောင်စု နယူးယောက်မြို့ ကိုလံဘီယာတက္ကသိုလ်မှ <strong>ပါရဂူဘွဲ့ (Ph.D)</strong> ရရှိခဲ့သည်။",
+          "ရန်ကုန်တက္ကသိုလ် စိတ်ပညာပါမောက္ခ၊ မန္တလေးတက္ကသိုလ် ပါမောက္ခချုပ်နှင့် ၁၉၈၈ ခုနှစ်တွင် ပညာရေးဝန်ကြီးအဆင့်အထိ တာဝန်ထမ်းဆောင်ခဲ့သည်။ ၁၉၇၃ ခုနှစ်တွင် <em>“သင့်ဘဝတွက်တာ အသုံးချစိတ်ပညာ”</em> ဖြင့် စာပေဗိမာန် ပထမဆု ရရှိခဲ့သည်။"
+        ],
+        coreDiagramTitle: "စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်သူ၏ အဓိက လက္ခဏာ ၅ ရပ်",
+        coreDiagram: `
+          <svg viewBox="0 0 800 175" role="img" aria-label="စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်သူ လက္ခဏာ ၅ ရပ်">
+            <rect x="240" y="10" width="320" height="40" rx="10" fill="#0f5c4d"/>
+            <text x="400" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း</text>
+            <line x1="400" y1="50" x2="400" y2="70" stroke="#0f5c4d" stroke-width="2"/>
+            <line x1="80" y1="70" x2="720" y2="70" stroke="#0f5c4d" stroke-width="2"/>
+
+            <rect x="10" y="88" width="144" height="72" rx="10" fill="#e6f2ef" stroke="#0f5c4d" stroke-width="1.5"/>
+            <text x="82" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f5c4d">၁။ ပရဟိတစိတ်</text>
+            <text x="82" y="140" text-anchor="middle" font-size="11.5" fill="#45514e">သူတစ်ပါးအကျိုး</text>
+
+            <rect x="169" y="88" width="144" height="72" rx="10" fill="#f8ecee" stroke="#8b2635" stroke-width="1.5"/>
+            <text x="241" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8b2635">၂။ အဆိုးရင်ဆိုင်ဝံ့</text>
+            <text x="241" y="140" text-anchor="middle" font-size="11.5" fill="#45514e">အခက်အခဲကျော်လွှား</text>
+
+            <rect x="328" y="88" width="144" height="72" rx="10" fill="#eaf0f6" stroke="#355070" stroke-width="1.5"/>
+            <text x="400" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#355070">၃။ ကိုယ့်ကိုယ်ကိုထိန်း</text>
+            <text x="400" y="140" text-anchor="middle" font-size="11.5" fill="#45514e">စိတ်ချုပ်တည်းနိုင်</text>
+
+            <rect x="487" y="88" width="144" height="72" rx="10" fill="#fdf4e4" stroke="#8a5a00" stroke-width="1.5"/>
+            <text x="559" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8a5a00">၄။ တာဝန်သိ/ယူ</text>
+            <text x="559" y="140" text-anchor="middle" font-size="11.5" fill="#45514e">တာဝန်ကျေပွန်ခြင်း</text>
+
+            <rect x="646" y="88" width="144" height="72" rx="10" fill="#e6f2ef" stroke="#0f5c4d" stroke-width="1.5"/>
+            <text x="718" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f5c4d">၅။ ကိုယ့်အားကိုယ်ကိုး</text>
+            <text x="718" y="140" text-anchor="middle" font-size="11.5" fill="#45514e">မိမိကိုယ်တိုင်ရပ်တည်</text>
+          </svg>`,
+        coreItems: [
+          "စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခိုင်မာသူများဖြစ်စေခြင်း",
+          "ဘဝတွင်စစ်မှန်သောခံယူမှုများရှိစေခြင်း (ဘဝခံယူချက် ၆ ချက်)",
+          "ပရဟိတစိတ်မွေးမြူတတ်စေရန် ဘဝတွင်အခက်အခဲများကြုံတွေ့လာပါက ရင်ဆိုင်နိုင်စွမ်းရှိစေခြင်း",
+          "တာဝန်သိခြင်း၊ တာဝန်ယူတတ်ခြင်းတို့ကိုသိရှိပြီး မိမိကိုယ်ကိုအားကိုးတတ်စေခြင်း",
+          "ဘဝတွင် အောင်မြင်မှုရရှိရန်နှင့် စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်မှုရှိရန် လိုအပ်ခြင်း"
+        ],
+        examTip: "စကားပြေ ၈ ပုဒ်အနက် ခက်ဆစ်အများဆုံး (၃၇ ပုဒ်) ဖြစ်သည့်အပြင် ဘဝခံယူချက် ၆ ချက်နှင့် အထက်ပါ လက္ခဏာ ၅ ရပ်ကို ခေါင်းစဉ်အလိုက် ကျက်မှတ်ပါ။"
+      }
+    ];
+
+    let currentIdx = 0;
+    let currentTab = "bio";
+
+    const menuBtn = document.getElementById("menuBtn");
+    const menuDropdown = document.getElementById("menuDropdown");
+    const menuList = document.getElementById("menuList");
+    const workEra = document.getElementById("workEra");
+    const workPages = document.getElementById("workPages");
+    const workCounts = document.getElementById("workCounts");
+    const workTitle = document.getElementById("workTitle");
+    const workAuthor = document.getElementById("workAuthor");
+    const panelBio = document.getElementById("panelBio");
+    const panelCore = document.getElementById("panelCore");
+    const tabBio = document.getElementById("tabBio");
+    const tabCore = document.getElementById("tabCore");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const pagerStatus = document.getElementById("pagerStatus");
+
+    function buildMenu() {
+      menuList.innerHTML = "";
+      proseWorks.forEach((w, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "menu-item" + (idx === currentIdx ? " active" : "");
+        btn.setAttribute("role", "menuitem");
+        btn.innerHTML = `
+          <span class="item-num">${w.num}။</span>
+          <span class="item-text">
+            <span class="item-title">${w.title}</span>
+            <span class="item-sub">${w.era} · ${w.counts}</span>
+          </span>
+        `;
+        btn.addEventListener("click", () => {
+          currentIdx = idx;
+          renderWork();
+          closeMenu();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        menuList.appendChild(btn);
+      });
+    }
+
+    function renderWork() {
+      const w = proseWorks[currentIdx];
+      workEra.textContent = `${w.num}။ ${w.genre} · ${w.era}`;
+      workPages.textContent = w.pages;
+      workCounts.textContent = w.counts;
+      workTitle.textContent = w.title;
+      workAuthor.textContent = w.author;
+
+      panelBio.innerHTML = [
+        `<h2>အတ္ထုပ္ပတ္တိ / နောက်ခံအကြောင်းအရာ</h2>`,
+        ...w.bioParagraphs.map(p => `<p>${p}</p>`),
+        w.typoNote ? `<div class="callout-typo">${w.typoNote}</div>` : "",
+        `<div class="key-facts">
+          <div class="fact-box"><div class="fact-label">ထုတ်နုတ်ရာရင်းမြစ်</div><div class="fact-val">${w.source}</div></div>
+          <div class="fact-box"><div class="fact-label">ကာလ / သက်တမ်း</div><div class="fact-val">${w.dateInfo}</div></div>
+          <div class="fact-box"><div class="fact-label">ထင်ရှားသောလက်ရာများ</div><div class="fact-val">${w.notableWorks}</div></div>
+          <div class="fact-box"><div class="fact-label">ဂုဏ်ထူး / ထူးခြားချက်</div><div class="fact-val">${w.honors}</div></div>
+        </div>`
+      ].join("");
+
+      panelCore.innerHTML = [
+        `<h2>ဆိုလိုရင်း Diagram</h2>`,
+        `<div class="diagram-box"><div class="diagram-title">${w.coreDiagramTitle}</div>${w.coreDiagram}</div>`,
+        `<h2>သင်ခန်းစာဆိုလိုရင်း (စာအုပ်မူရင်း)</h2>`,
+        `<ul class="core-list">${w.coreItems.map(item => `<li>${item}</li>`).join("")}</ul>`,
+        `<div class="exam-tips"><strong>စာမေးပွဲလေ့လာနည်း မှတ်ချက်</strong>${w.examTip}</div>`
+      ].join("");
+
+      prevBtn.disabled = currentIdx === 0;
+      nextBtn.disabled = currentIdx === proseWorks.length - 1;
+      pagerStatus.textContent = `${currentIdx + 1} / ${proseWorks.length}`;
+
+      buildMenu();
+      applyTab(currentTab);
+    }
+
+    function applyTab(tab) {
+      currentTab = tab;
+      const isBio = tab === "bio";
+      tabBio.classList.toggle("active", isBio);
+      tabBio.setAttribute("aria-selected", String(isBio));
+      tabCore.classList.toggle("active", !isBio);
+      tabCore.setAttribute("aria-selected", String(!isBio));
+      panelBio.classList.toggle("active", isBio);
+      panelCore.classList.toggle("active", !isBio);
+    }
+
+    function toggleMenu() {
+      const willOpen = !menuDropdown.classList.contains("open");
+      menuDropdown.classList.toggle("open", willOpen);
+      menuBtn.setAttribute("aria-expanded", String(willOpen));
+    }
+
+    function closeMenu() {
+      menuDropdown.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }
+
+    menuBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleMenu(); });
+    document.addEventListener("click", (e) => {
+      if (!menuDropdown.contains(e.target) && !menuBtn.contains(e.target)) closeMenu();
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
+
+    tabBio.addEventListener("click", () => applyTab("bio"));
+    tabCore.addEventListener("click", () => applyTab("core"));
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIdx > 0) { currentIdx--; renderWork(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    });
+    nextBtn.addEventListener("click", () => {
+      if (currentIdx < proseWorks.length - 1) { currentIdx++; renderWork(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    });
+
+    renderWork();
+  </script>
+</body>
+</html>
